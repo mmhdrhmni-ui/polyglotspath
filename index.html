@@ -351,7 +351,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <label class="f">Language<select id="avlang"></select></label>
     <label class="f">Level<select id="avlevel"></select></label>
    </div>
-   <p class="msg">Paste a YouTube, Vimeo or .mp4 link for each lesson. Leave a box empty if the lesson isn't ready yet. <b id="avcount"></b></p>
+   <p class="msg">Paste the video link for each lesson (Dailymotion, Google Drive, Bunny Stream, Vimeo, YouTube or .mp4). Leave a box empty if the lesson isn't ready yet. <b id="avcount"></b></p>
    <div id="avlist" class="avlist"></div>
    <div class="arow"><button type="button" class="btn blue" id="avsave">Save videos</button><span class="msg" id="avmsg" role="status"></span></div>
   </div>
@@ -564,6 +564,10 @@ function embed(u){
  if(h==='youtube.com'){const id=x.searchParams.get('v')||(x.pathname.match(/\/(embed|shorts|live)\/([^/?]+)/)||[])[2];if(id)return{t:'f',s:'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)}}
  if(h==='vimeo.com'){const p=x.pathname.split('/').filter(Boolean);if(/^\d+$/.test(p[0]||''))return{t:'f',s:'https://player.vimeo.com/video/'+p[0]+(p[1]?'?h='+encodeURIComponent(p[1]):'')}}
  if(h==='player.vimeo.com')return{t:'f',s:x.href};
+ if(h==='iframe.mediadelivery.net'||h==='player.mediadelivery.net')return{t:'f',s:x.href};
+ if(h==='dailymotion.com'){const id=(x.pathname.match(/\/(?:embed\/)?video\/([A-Za-z0-9]+)/)||[])[1];if(id)return{t:'f',s:'https://www.dailymotion.com/embed/video/'+id}}
+ if(h==='dai.ly'){const id=x.pathname.split('/')[1];if(id)return{t:'f',s:'https://www.dailymotion.com/embed/video/'+encodeURIComponent(id)}}
+ if(h==='drive.google.com'){const id=(x.pathname.match(/\/file\/d\/([^/]+)/)||[])[1]||x.searchParams.get('id');if(id)return{t:'f',s:'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview'}}
  if(/\.(mp4|webm)$/i.test(x.pathname))return{t:'v',s:x.href};
  return{t:'l',s:x.href};
 }
@@ -788,7 +792,7 @@ async function loadAdminVideos(){
  let it={};
  try{const s=await fb.F.getDoc(fb.F.doc(fb.db,'lessons',`${lang}_${lvl}`));it=s.exists()?(s.data().items||{}):{};$('avmsg').textContent=''}
  catch(e){$('avmsg').textContent='Could not load: '+(e.code||e.message)}
- $('avlist').innerHTML=Array.from({length:30},(_,i)=>`<label><span>Lesson ${i+1}</span><input type="url" inputmode="url" data-n="${i+1}" value="${esc(it[i+1]||'')}" placeholder="https://youtu.be/…"></label>`).join('');
+ $('avlist').innerHTML=Array.from({length:30},(_,i)=>`<label><span>Lesson ${i+1}</span><input type="url" inputmode="url" data-n="${i+1}" value="${esc(it[i+1]||'')}" placeholder="https://www.dailymotion.com/video/…"></label>`).join('');
  countAV();
 }
 function countAV(){const n=[...document.querySelectorAll('#avlist input')].filter(i=>i.value.trim()).length;$('avcount').textContent=`${n} of 30 filled.`}
