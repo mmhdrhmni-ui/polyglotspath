@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polyglot Path</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Noto+Sans:wght@400;600&family=Noto+Sans+JP:wght@700&family=Noto+Sans+KR:wght@700&family=Noto+Sans+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, confident, clear — a travel-ready school, no jargon.
+   IDEA: a journey map / passport — each language is a stop on one path.
+   PICTURE: a winding road across the hero with 10 greeting "stops" (Hola, Ciao, 你好…).
+   COLOUR and TYPE: cobalt #1d3fd8 dominant, sunny #ffc93c support, coral #ff5a3c accent; Sora + Noto Sans.
+   LAYOUT: nav, hero map, languages grid, 3 steps, 3 plans + compare table, contact band, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1330);--ink:light-dark(#121633,#eef1ff);--mute:light-dark(#545a7a,#a9b0d6);
+--card:light-dark(#f3f5ff,#161d45);--line:light-dark(#dfe3fb,#27306a);
+--blue:#1d3fd8;--blue2:light-dark(#1d3fd8,#6f86ff);--sun:#ffc93c;--coral:#ff5a3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+h3{font-size:20px}
+a{color:inherit}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 32px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Sora,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn.sun{background:var(--sun);color:#121633}
+.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
+.btn.blue{background:var(--blue);color:#fff}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px Sora,sans-serif;text-decoration:none;margin-inline-end:auto}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:600;font-size:15px}
+.nav nav a:hover{background:rgba(255,255,255,.14)}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px)}
+.hero p{font-size:18px;color:#dfe5ff;max-width:46ch;margin:18px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:24px;flex-wrap:wrap;margin:32px 0 8px;padding:0;list-style:none}
+.facts b{display:block;font:800 28px Sora,sans-serif;color:var(--sun)}
+.facts span{font-size:14px;color:#dfe5ff}
+.map{position:relative;aspect-ratio:7/6;width:100%}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.stop text{font-weight:700}
+.walker{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* languages */
+.langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.lang{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:2px}
+.lang .hi{font:700 26px "Noto Sans JP","Noto Sans KR","Noto Sans SC",Sora,sans-serif;color:var(--blue2)}
+.lang h3{margin-top:10px}
+.lang .native{color:var(--mute);font-size:15px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{border-top:4px solid var(--coral);padding-top:16px}
+.step .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);color:#121633;font:800 18px Sora,sans-serif;margin-bottom:12px}
+.step p{color:var(--mute);margin:8px 0 0}
+
+/* plans */
+.plans-band{background:var(--card)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;position:relative}
+.plan.top{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 20px 50px -20px rgba(29,63,216,.6)}
+.tag{position:absolute;top:-14px;left:28px;background:var(--coral);color:#fff;font:700 13px Sora,sans-serif;padding:5px 12px;border-radius:999px}
+.plan .langcount{font-weight:600;color:var(--blue2);margin-top:6px}
+.plan.top .langcount{color:var(--sun)}
+.price{margin:20px 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font:800 clamp(40px,4.2vw,52px)/1 Sora,sans-serif;white-space:nowrap}
+.price span{font-weight:600;white-space:nowrap}
+.per{font-size:14px;color:var(--mute)}
+.plan.top .per{color:#dfe5ff}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex:none;margin-top:3px}
+.plan .btn{width:100%}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+
+table{width:100%;border-collapse:collapse;margin-top:48px;background:var(--bg);border-radius:16px;overflow:hidden}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:start}
+thead th{font-family:Sora,sans-serif;background:var(--blue);color:#fff}
+td.y{color:#1aa055;font-weight:700}td.n{color:var(--mute)}
+.scroll{overflow-x:auto}
+
+/* contact */
+.contact{background:var(--sun);color:#121633}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.contact p{margin:8px 0 0;max-width:52ch}
+.mailbox{background:#fff;border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.25)}
+.mailbox .addr{font:700 clamp(17px,2.2vw,22px) Sora,sans-serif;overflow-wrap:anywhere}
+.mailbox .row{display:flex;gap:10px;flex-wrap:wrap}
+#copied{font-size:14px;min-height:1.2em;color:#1aa055;font-weight:600}
+
+.acts{display:flex;gap:8px}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.more{margin-top:32px}
+
+/* videos */
+.vids{background:#0d1a66;color:#fff}
+.vids .lead{color:#c9d3ff}
+.vstats{list-style:none;padding:0;margin:0 0 32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vstats li{background:rgba(255,255,255,.08);border-radius:18px;padding:18px}
+.vstats b{display:block;font:800 clamp(26px,3vw,36px)/1.1 Sora,sans-serif;color:var(--sun);white-space:nowrap}
+.vstats span{font-size:14px;color:#c9d3ff}
+.player{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;background:#fff;color:#121633;border-radius:24px;padding:24px}
+.lbl{display:block;font:600 14px Sora,sans-serif;color:#545a7a;margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button,.ladder button{font:600 14px "Noto Sans",sans-serif;border:1px solid #dfe3fb;background:#f3f5ff;color:#121633;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+.chips button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.ladder{display:flex;flex-direction:column-reverse;gap:8px}
+.ladder button{border-radius:14px;min-height:48px;display:flex;justify-content:space-between;align-items:center;text-align:start}
+.ladder button small{color:#545a7a;font-weight:400}
+.ladder button[aria-selected=true]{background:var(--sun);border-color:var(--sun)}
+.lhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lhead span{color:#545a7a;font-size:14px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.lgrid button{border:0;border-radius:14px;background:#f3f5ff;min-height:72px;padding:10px;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:#121633;font:600 14px "Noto Sans",sans-serif}
+.lgrid button:hover{background:#e3e8ff}
+.lgrid button small{font-weight:400;color:#545a7a;font-size:13px}
+.lgrid svg{margin-bottom:4px}
+.vids .note{color:#545a7a}
+
+/* auth dialog */
+dialog{border:0;border-radius:24px;padding:28px;width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(10,15,50,.6)}
+.x{position:absolute;top:12px;right:12px;margin:0}
+.close{width:44px;height:44px;border:0;background:transparent;font-size:28px;color:inherit;cursor:pointer;border-radius:50%}
+dialog h3{font-size:24px;margin:0 40px 18px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:999px;padding:4px;margin-bottom:18px}
+.tabs button{min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 15px Sora,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;margin-bottom:14px}
+.f input,.f select{font:16px "Noto Sans",sans-serif;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+.pw{position:relative;display:block}
+.pw button{position:absolute;right:6px;top:6px;height:36px;border:0;background:transparent;color:var(--blue2);font-weight:600;cursor:pointer;padding:0 10px}
+.forgot{display:inline-block;font-size:14px;color:var(--blue2);margin-bottom:12px}
+.btn.full{width:100%}
+.err{color:var(--coral);font-size:14px;min-height:1em;margin:0 0 8px}
+.msg{font-size:14px;color:var(--mute);margin:12px 0 0}
+#auth.up .si,#auth:not(.up) .su{display:none}
+
+footer{background:#0b1030;color:#c9cff2;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .plans{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .player{grid-template-columns:minmax(0,1fr)}
+ .ladder{flex-direction:row;flex-wrap:wrap}
+ .ladder button{flex:1 1 90px}
+ .vstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .nav nav{width:100%;justify-content:space-between;order:3}
+ .player{padding:16px}
+ .ladder button small{display:none}
+ .nav nav a{padding:10px 6px;font-size:14px}
+ table{font-size:13px}th,td{padding:10px 8px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="logo" href="#top" aria-label="Polyglot Path home">
+   <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#ffc93c"/><path d="M8 24c4-10 14-2 18-14" stroke="#1d3fd8" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="26" cy="10" r="3.5" fill="#ff5a3c"/></svg>
+   Polyglot Path
+  </a>
+  <nav aria-label="Main">
+   <a href="#languages">Languages</a>
+   <a href="#videos">Videos</a>
+   <a href="#how">How it works</a>
+   <a href="#plans">Plans</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <div class="acts">
+   <a class="btn sm sun" href="#plans">See plans</a>
+   <button class="btn sm ghost" type="button" data-open="signin" id="signbtn">Sign in</button>
+  </div>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Learn a new language, one clear step at a time.</h1>
+   <p>Polyglot Path teaches 10 world languages through video lessons, digital books, a friendly community and real conversations with teachers. Every plan runs for 5 months.</p>
+   <div class="cta">
+    <a class="btn sun" href="#plans">See the plans</a>
+    <a class="btn ghost" href="#languages">Explore languages</a>
+   </div>
+   <ul class="facts">
+    <li><b>10</b><span>languages</span></li>
+    <li><b>5</b><span>levels each</span></li>
+    <li><b>150</b><span>video lessons per language</span></li>
+    <li><b>449</b><span>SAR starting price</span></li>
+   </ul>
+  </div>
+  <div class="map" aria-hidden="true">
+   <svg viewBox="0 0 700 600" id="mapsvg"></svg>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="languages">
+ <div class="wrap">
+  <h2>10 languages to choose from</h2>
+  <p class="lead">Pick the language you love. Each one includes full video lessons and access to its learning community.</p>
+  <div class="langs" id="langs"></div>
+  <div class="more"><a class="btn blue" href="#plans">See the plans</a></div>
+ </div>
+</section>
+
+<section class="band vids" id="videos">
+ <div class="wrap">
+  <h2>Video lessons: 5 levels for every language</h2>
+  <p class="lead">Every lesson is a real conversation, so you learn to speak and understand from day one. Each language goes from Level 1 to Level 5.</p>
+  <ul class="vstats">
+   <li><b>5</b><span>levels</span></li>
+   <li><b>30</b><span>lessons in each level</span></li>
+   <li><b>30 min</b><span>per lesson</span></li>
+   <li><b>75 hrs</b><span>of conversation per language</span></li>
+  </ul>
+
+  <div class="player">
+   <div class="pick">
+    <span class="lbl">Language</span>
+    <div class="chips" id="vlang" role="tablist" aria-label="Choose a language"></div>
+    <span class="lbl">Level</span>
+    <div class="ladder" id="vlevel" role="tablist" aria-label="Choose a level"></div>
+   </div>
+   <div class="lessons">
+    <div class="lhead"><h3 id="vtitle"></h3><span id="vsum"></span></div>
+    <div class="lgrid" id="vgrid"></div>
+    <p class="note">Lessons unlock after you sign in with an active plan.</p>
+   </div>
+  </div>
+  <div class="more"><a class="btn blue" href="#plans">See the plans</a></div>
+ </div>
+</section>
+
+<section class="band" id="how" style="padding-top:0">
+ <div class="wrap">
+  <h2>How it works</h2>
+  <p class="lead">Three simple steps — no complicated choices.</p>
+  <div class="steps">
+   <div class="step"><div class="n">1</div><h3>Choose your plan</h3><p>Start with one language, pick three, or unlock all ten with Premium.</p></div>
+   <div class="step"><div class="n">2</div><h3>Pick your languages</h3><p>Select the languages you want from our list of 10.</p></div>
+   <div class="step"><div class="n">3</div><h3>Learn for 5 months</h3><p>Watch the videos, read the digital books, join the community and talk with your teacher.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band plans-band" id="plans">
+ <div class="wrap">
+  <h2>Simple plans, clear prices</h2>
+  <p class="lead">All plans last 5 months. Prices are in Saudi riyals (SAR).</p>
+  <div class="plans" id="plans-grid"></div>
+
+  <div class="scroll">
+   <table aria-label="Plan comparison">
+    <thead><tr><th>What you get</th><th>Starter</th><th>Plus</th><th>Premium</th></tr></thead>
+    <tbody id="cmp"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Questions? We're here to help.</h2>
+   <p>Email us to join a plan, ask about a language, or get help choosing the right plan for you.</p>
+  </div>
+  <div class="mailbox">
+   <span style="font-size:14px;font-weight:600">Email us</span>
+   <span class="addr">polyglotpath09@gmail.com</span>
+   <div class="row">
+    <a class="btn blue" href="mailto:polyglotpath09@gmail.com">Send an email</a>
+    <button class="btn ghost" id="copy" type="button">Copy address</button>
+   </div>
+   <span id="copied" role="status"></span>
+  </div>
+ </div>
+</section>
+
+<dialog id="auth" aria-labelledby="authttl">
+ <form method="dialog" class="x"><button class="close" aria-label="Close">×</button></form>
+ <h3 id="authttl">Welcome to Polyglot Path</h3>
+ <div class="tabs" role="tablist">
+  <button type="button" role="tab" id="t-signin" data-tab="signin">Sign in</button>
+  <button type="button" role="tab" id="t-signup" data-tab="signup">Create account</button>
+ </div>
+ <form id="authform" novalidate>
+  <label class="f su">Full name<input id="fname" autocomplete="name"></label>
+  <label class="f">Email<input id="femail" type="email" autocomplete="email" required></label>
+  <label class="f">Password
+   <span class="pw"><input id="fpass" type="password" autocomplete="current-password" required minlength="6"><button type="button" id="showpw">Show</button></span>
+  </label>
+  <label class="f su">Plan
+   <select id="fplan"><option value="Starter">Starter — 449 SAR</option><option value="Plus">Plus — 749 SAR</option><option value="Premium">Premium — 1,799 SAR</option></select>
+  </label>
+  <a class="forgot si" href="#contact" id="forgot">Forgot your password?</a>
+  <p class="err" id="ferr" role="alert"></p>
+  <button class="btn blue full" id="fsubmit">Sign in</button>
+  <p class="msg" id="fmsg" role="status"></p>
+ </form>
+</dialog>
+
+<footer>
+ <div class="wrap">
+  <span>© <span id="yr"></span> Polyglot Path · 10 languages, one path.</span>
+  <span>polyglotpath09@gmail.com</span>
+ </div>
+</footer>
+
+<script>
+{
+const L=[
+ ["Spanish","Español","Hola"],["Portuguese","Português","Olá"],["Italian","Italiano","Ciao"],
+ ["French","Français","Bonjour"],["German","Deutsch","Hallo"],["Russian","Русский","Привет"],
+ ["Turkish","Türkçe","Merhaba"],["Korean","한국어","안녕"],["Japanese","日本語","こんにちは"],["Chinese","中文","你好"]
+];
+document.getElementById('langs').innerHTML=L.map(([n,nat,hi])=>
+ `<article class="lang"><span class="hi">${hi}</span><h3>${n}</h3><span class="native">${nat}</span></article>`).join('');
+
+/* hero map: winding path with 10 greeting stops */
+const pts=[[70,80],[230,60],[390,95],[560,70],[620,200],[470,250],[300,230],[130,290],[200,430],[420,470]];
+const d=pts.map((p,i)=>i?`S ${(pts[i-1][0]+p[0])/2+(i%2?40:-40)} ${p[1]+(i%2?-30:30)} ${p[0]} ${p[1]}`:`M ${p[0]} ${p[1]}`).join(' ');
+const stops=pts.map(([x,y],i)=>{
+ const w=Math.max(70,L[i][2].length*15+28);
+ const c=i===9?'#ff5a3c':'#ffc93c', tc=i===9?'#fff':'#121633';
+ return `<g class="stop"><circle cx="${x}" cy="${y}" r="11" fill="#fff"/><circle cx="${x}" cy="${y}" r="6" fill="${c}"/>
+ <rect x="${x-w/2}" y="${y-50}" width="${w}" height="32" rx="16" fill="${c}"/>
+ <text x="${x}" y="${y-28}" text-anchor="middle" font-size="16" fill="${tc}" font-family="Noto Sans JP,Noto Sans KR,Noto Sans SC,Sora,sans-serif">${L[i][2]}</text></g>`}).join('');
+document.getElementById('mapsvg').innerHTML=`
+ <defs><radialGradient id="g" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#3a5bff"/><stop offset="1" stop-color="#1d3fd8" stop-opacity="0"/></radialGradient></defs>
+ <circle cx="360" cy="280" r="300" fill="url(#g)"/>
+ <path d="${d}" fill="none" stroke="#14307e" stroke-width="30" stroke-linecap="round" transform="translate(0,8)"/>
+ <path d="${d}" fill="none" stroke="#e9edff" stroke-width="26" stroke-linecap="round"/>
+ <path d="${d}" fill="none" stroke="#1d3fd8" stroke-width="3" stroke-dasharray="12 14" stroke-linecap="round"/>
+ ${stops}
+ <g class="walker" transform="translate(520 500)">
+  <ellipse cx="0" cy="62" rx="44" ry="9" fill="#14307e"/>
+  <rect x="-34" y="-6" width="68" height="64" rx="14" fill="#ff5a3c"/>
+  <rect x="-34" y="-6" width="68" height="16" rx="8" fill="#ff8a70"/>
+  <rect x="-20" y="16" width="40" height="26" rx="6" fill="#fff" opacity=".9"/>
+  <text x="0" y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#1d3fd8" font-family="Sora,sans-serif">A·文</text>
+  <path d="M-16 -6v-12a16 16 0 0 1 32 0v12" fill="none" stroke="#ffc93c" stroke-width="7"/>
+ </g>
+ <text x="560" y="590" text-anchor="middle" font-size="15" fill="#c9d3ff" font-family="Sora,sans-serif">Your path · 10 stops</text>`;
+
+/* plans */
+const ck=c=>`<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="${c}"/><path d="M5 9.3l2.6 2.6L13 6.5" stroke="#121633" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
+const P=[
+ {name:"Starter",langs:"1 language",price:"449",feat:["Access to all videos","Access to the community"]},
+ {name:"Plus",langs:"3 languages",price:"749",feat:["Access to all videos","Access to digital books","Access to the community","1 conversation with a teacher every month"]},
+ {name:"Premium",langs:"All 10 languages",price:"1,799",top:1,feat:["Access to all videos for all languages","Access to all digital books for all languages","Access to all communities","1 conversation with a teacher every month","1 private lesson every 2 months"]}
+];
+document.getElementById('plans-grid').innerHTML=P.map(p=>`
+ <article class="plan${p.top?' top':''}">
+  ${p.top?'<span class="tag">Best value</span>':''}
+  <h3>${p.name}</h3>
+  <div class="langcount">${p.langs}</div>
+  <div class="price"><b>${p.price}</b><span>SAR</span></div>
+  <div class="per">for 5 months</div>
+  <ul>${p.feat.map(f=>`<li>${ck(p.top?'#ffc93c':'#c9f2d8')}<span>${f}</span></li>`).join('')}</ul>
+  <button type="button" class="btn ${p.top?'sun':'blue'}" data-plan="${p.name}">Choose ${p.name}</button>
+ </article>`).join('');
+
+const rows=[
+ ["Languages included","1","3","All 10"],
+ ["Plan length","5 months","5 months","5 months"],
+ ["All videos (5 levels × 30 lessons)",1,1,1],["Community access",1,1,1],["Digital books",0,1,1],
+ ["Conversation with a teacher","—","Once a month","Once a month"],
+ ["Private lesson","—","—","Every 2 months"],
+ ["Price (SAR)","449","749","1,799"]
+];
+document.getElementById('cmp').innerHTML=rows.map(r=>`<tr><th scope="row" style="text-align:start;font-weight:600">${r[0]}</th>${r.slice(1).map(v=>
+ v===1?'<td class="y" aria-label="Included">✓</td>':v===0||v==='—'?'<td class="n" aria-label="Not included">—</td>':`<td>${v}</td>`).join('')}</tr>`).join('');
+
+/* videos: 5 levels x 30 lessons x 30 min */
+let vl=0,lv=1;
+const vlang=document.getElementById('vlang'),vlevel=document.getElementById('vlevel'),vgrid=document.getElementById('vgrid');
+const play='<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#1d3fd8"/><path d="M9 7l6 4-6 4z" fill="#fff"/></svg>';
+function drawV(){
+ vlang.innerHTML=L.map((l,i)=>`<button type="button" role="tab" aria-selected="${i===vl}" data-l="${i}">${l[0]}</button>`).join('');
+ vlevel.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="tab" aria-selected="${n===lv}" data-v="${n}"><span>Level ${n}</span><small>30 lessons</small></button>`).join('');
+ document.getElementById('vtitle').textContent=`${L[vl][0]} · Level ${lv}`;
+ document.getElementById('vsum').textContent='30 conversation lessons · 30 min each · 15 hours';
+ vgrid.innerHTML=Array.from({length:30},(_,i)=>`<button type="button" data-open="signin" aria-label="Lesson ${i+1}, 30 minutes, sign in to watch">${play}Lesson ${i+1}<small>30 min · conversation</small></button>`).join('');
+}
+vlang.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){vl=+b.dataset.l;drawV()}});
+vlevel.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){lv=+b.dataset.v;drawV()}});
+drawV();
+
+/* sign in / create account */
+const dlg=document.getElementById('auth'),form=document.getElementById('authform'),err=document.getElementById('ferr'),msg=document.getElementById('fmsg');
+function mode(m){
+ dlg.classList.toggle('up',m==='signup');
+ document.getElementById('t-signin').setAttribute('aria-selected',m!=='signup');
+ document.getElementById('t-signup').setAttribute('aria-selected',m==='signup');
+ document.getElementById('fsubmit').textContent=m==='signup'?'Create account':'Sign in';
+ document.getElementById('fpass').autocomplete=m==='signup'?'new-password':'current-password';
+ err.textContent='';msg.textContent='';
+}
+function openAuth(m,plan){
+ mode(m);if(plan)document.getElementById('fplan').value=plan;
+ try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
+}
+document.addEventListener('click',e=>{
+ const o=e.target.closest('[data-open]');if(o){openAuth('signin');return}
+ const p=e.target.closest('[data-plan]');if(p)openAuth('signup',p.dataset.plan);
+ const t=e.target.closest('[data-tab]');if(t)mode(t.dataset.tab);
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.getElementById('forgot').addEventListener('click',()=>dlg.close());
+document.getElementById('showpw').addEventListener('click',e=>{
+ const i=document.getElementById('fpass');const s=i.type==='password';i.type=s?'text':'password';e.target.textContent=s?'Hide':'Show'});
+form.addEventListener('submit',e=>{
+ e.preventDefault();err.textContent='';msg.textContent='';
+ const up=dlg.classList.contains('up');
+ const em=document.getElementById('femail').value.trim(),pw=document.getElementById('fpass').value;
+ if(up&&!document.getElementById('fname').value.trim()){err.textContent='Please enter your full name.';return}
+ if(!/^\S+@\S+\.\S+$/.test(em)){err.textContent='Please enter a valid email address.';return}
+ if(pw.length<6){err.textContent='Password must be at least 6 characters.';return}
+ msg.textContent=up
+  ?`Online registration is opening soon. To join the ${document.getElementById('fplan').value} plan now, email us at polyglotpath09@gmail.com.`
+  :'Online sign-in is opening soon. For help with your account, email polyglotpath09@gmail.com.';
+});
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+const out=document.getElementById('copied');
+document.getElementById('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText('polyglotpath09@gmail.com');out.textContent='Copied! Paste it into your email app.'}
+ catch(e){out.textContent='Select the address above to copy it.'}
+});
+}
+</script>
+</body>
+</html>
