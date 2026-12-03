@@ -201,6 +201,20 @@ fieldset.f legend{padding:0;margin-bottom:8px}
 .li-why{margin:0;padding-inline-start:20px;display:grid;gap:6px}
 .li-src{font-size:13px;color:var(--mute);margin:14px 0 0}
 
+.why{background:var(--bg)}
+.whys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.wcard h3{margin:12px 0 6px}
+.wcard p{margin:0;color:var(--mute);font-size:15.5px}
+.wcta{margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--blue);color:#fff;border-radius:24px;padding:22px 26px}
+.wcta p{margin:0;font-size:18px;flex:1 1 260px}
+.btn.big{min-height:56px;font-size:18px;padding:0 30px}
+.wsmall{font-size:13px;color:#c9d3ff;flex-basis:100%}
+.lgrid button.free{background:#fff3c4;opacity:1}
+.lgrid button.free small{color:#7a5a00;font-weight:600}
+@media(max-width:900px){.whys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.whys{grid-template-columns:minmax(0,1fr)}.wcta .btn{width:100%}}
+
 /* admin */
 .admin{background:var(--card)}
 .atabs{max-width:480px;grid-template-columns:1fr 1fr 1fr}
@@ -258,6 +272,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
    Polyglot Path
   </a>
   <nav aria-label="القائمة الرئيسية">
+   <a href="#why">لماذا نحن</a>
    <a href="#languages">اللغات</a>
    <a href="#videos">الفيديوهات</a>
    <a href="#books">الكتب</a>
@@ -289,6 +304,24 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
    </ul>
   </div>
   <div class="map" aria-hidden="true"><svg viewBox="0 0 700 600" id="mapsvg"></svg></div>
+ </div>
+</section>
+
+<section class="band why" id="why">
+ <div class="wrap">
+  <h2>لماذا Polyglot Path مختلف؟</h2>
+  <p class="lead">لا حفظ ممل ولا دروس مثل المدرسة. تتعلّم اللغة كما يستخدمها الناس فعلًا.</p>
+  <div class="whys">
+   <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1d3fd8"/><path d="M11 27c3-9 6-13 9-13s4 6 9 6" stroke="#ffc93c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="11" cy="27" r="2.5" fill="#fff"/><circle cx="20" cy="14" r="2.5" fill="#fff"/><circle cx="29" cy="20" r="2.5" fill="#fff"/></svg></span><h3>التكرار المتباعد</h3><p>منهجية مدعومة بالأبحاث العلمية: تعود إليك الكلمات والعبارات في الوقت المناسب قبل أن تنساها، فتثبت في ذاكرتك لمدة طويلة.</p></div>
+   <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff5a3c"/><rect x="9" y="11" width="15" height="11" rx="4" fill="#fff"/><rect x="16" y="18" width="15" height="11" rx="4" fill="#ffc93c"/></svg></span><h3>محادثة عملية من أول يوم</h3><p>كل درس محادثة حقيقية تسمعها وتطبّقها. لا قواعد جافة ولا تلقين، بل لغة تستخدمها في حياتك.</p></div>
+   <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffc93c"/><rect x="10" y="12" width="20" height="17" rx="3" fill="#fff"/><rect x="10" y="12" width="20" height="5" rx="2" fill="#1d3fd8"/><path d="M15 23l3 3 6-6" stroke="#1d3fd8" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span><h3>درس يومي</h3><p>خطوة صغيرة كل يوم، ٣٠ دقيقة فقط، تبني عادة تعلّم ثابتة بدون ضغط.</p></div>
+   <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1aa055"/><rect x="11" y="10" width="8" height="20" rx="1.5" fill="#fff"/><rect x="21" y="10" width="8" height="20" rx="1.5" fill="#ffc93c"/></svg></span><h3>أشهر الكتب العالمية</h3><p>مكتبة رقمية تضم أشهر الكتب العالمية لتعلّم كل لغة من لغاتنا، تقرؤها داخل الموقع.</p></div>
+  </div>
+  <div class="wcta">
+   <p><b>والنتيجة؟</b> تلاحظ تقدّمك من الدروس الأولى.</p>
+   <button type="button" class="btn sun big" id="freebtn">▶ شاهد أول درس مجانًا</button>
+   <span class="wsmall">بدون تسجيل · متاح في كل اللغات العشر</span>
+  </div>
  </div>
 </section>
 
@@ -408,7 +441,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <label class="f">اللغة<select id="avlang"></select></label>
     <label class="f">المستوى<select id="avlevel"></select></label>
    </div>
-   <p class="msg">الصق رابط الفيديو لكل درس (Dailymotion أو Google Drive أو Bunny أو Vimeo أو YouTube). اترك الخانة فارغة إذا لم يجهز الدرس بعد. <b id="avcount"></b></p>
+   <p class="msg">الدرس 1 من المستوى 1 يكون مجانيًا لكل الزوار تلقائيًا. الصق رابط الفيديو لكل درس (Dailymotion أو Google Drive أو Bunny أو Vimeo أو YouTube). اترك الخانة فارغة إذا لم يجهز الدرس بعد. <b id="avcount"></b></p>
    <div id="avlist" class="avlist"></div>
    <div class="arow"><button type="button" class="btn blue" id="avsave">احفظ الفيديوهات</button><span class="msg" id="avmsg" role="status"></span></div>
   </div>
@@ -551,7 +584,7 @@ $('cmp').innerHTML=rows.map(r=>`<tr><th scope="row" style="text-align:start;font
  v===1?'<td class="y" aria-label="متاح">✓</td>':v===0?'<td class="n" aria-label="غير متاح">—</td>':`<td>${v}</td>`).join('')}</tr>`).join('');
 
 /* ---------- state ---------- */
-let fb=null,user=null,profile=null,items={},loadTok=0,books=[],bookTok=0;
+let fb=null,user=null,profile=null,items={},loadTok=0,books=[],bookTok=0,free={};
 const isAdmin=()=>profile?.role==='admin';
 const expDate=p=>p?.expires?.toDate?p.expires.toDate():null;
 const isActive=p=>!!(p&&PLAN[p.plan]&&(p.plan==='Premium'||(expDate(p)&&expDate(p)>new Date())));
@@ -583,6 +616,7 @@ function drawV(){
  $('vsum').textContent=see?`${ready} من 30 درسًا جاهزة · 30 دقيقة لكل درس`:'30 درس محادثة · 30 دقيقة لكل درس · 15 ساعة';
  vgrid.innerHTML=Array.from({length:30},(_,i)=>{
   const n=i+1;
+  if(lv===1&&n===1&&free[k]&&!(see&&items[1]))return `<button type="button" class="free" data-n="1" aria-label="الدرس 1 مجاني">${ic.play}الدرس 1<small>مجاني للجميع ▶</small></button>`;
   if(!see){const why=!user?'سجّل الدخول للمشاهدة':'ليست ضمن باقتك';
    return `<button type="button" class="lock" data-n="${n}" aria-label="الدرس ${n}، ${why}">${ic.lock}الدرس ${n}<small>${why}</small></button>`}
   if(items[n])return `<button type="button" data-n="${n}" aria-label="شغّل الدرس ${n}">${ic.play}الدرس ${n}<small>30 دقيقة · محادثة</small></button>`;
@@ -603,9 +637,22 @@ vlevel.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){l
 vgrid.addEventListener('click',e=>{
  const b=e.target.closest('[data-n]');if(!b)return;
  const n=+b.dataset.n,k=KEYS[vl];
+ if(lv===1&&n===1&&free[k]&&!(user&&canSee(k)&&items[1]))return openMedia(free[k],`${AR[k]} · المستوى 1 · الدرس 1 (مجاني)`,false);
  if(!user)return openAuth('signin');
  if(!canSee(k))return openAccount();
  if(items[n])openMedia(items[n],`${AR[k]} · المستوى ${lv} · الدرس ${n}`,false);
+});
+
+async function loadFree(){
+ if(!fb)return;
+ await Promise.all(KEYS.map(async k=>{try{const s=await fb.F.getDoc(fb.F.doc(fb.db,'free',k));if(s.exists()&&s.data().url)free[k]=s.data().url}catch(e){}}));
+ drawV();
+}
+$('freebtn').addEventListener('click',()=>{
+ let k=KEYS[vl];
+ if(!free[k]){const i=KEYS.findIndex(x=>free[x]);if(i>=0){vl=i;k=KEYS[i]}}
+ lv=1;drawV();loadLessons();$('videos').scrollIntoView({behavior:'smooth'});
+ if(free[k])setTimeout(()=>openMedia(free[k],`${AR[k]} · المستوى 1 · الدرس 1 (مجاني)`,false),500);
 });
 
 /* ---------- books ---------- */
@@ -921,6 +968,7 @@ async function saveAdminVideos(){
  $('avmsg').textContent='جارٍ الحفظ…';
  try{
   await fb.F.setDoc(fb.F.doc(fb.db,'lessons',`${k}_${lvl}`),{lang:k,level:lvl,items:out});
+  if(lvl===1){await fb.F.setDoc(fb.F.doc(fb.db,'free',k),{lang:k,url:out['1']||''});if(out['1'])free[k]=out['1'];else delete free[k]}
   $('avmsg').textContent=`تم الحفظ ✓ ${AR[k]} · المستوى ${lvl}`;
   if(KEYS[vl]===k&&lv===lvl)loadLessons();
  }catch(e){$('avmsg').textContent='لم يُحفظ: '+(e.code||e.message)}
@@ -966,6 +1014,7 @@ try{
  const [A,Au,F]=await Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]);
  const app=A.initializeApp(CFG);
  fb={auth:Au.getAuth(app),db:F.getFirestore(app),Au,F};
+ loadFree();
  Au.onAuthStateChanged(fb.auth,u=>{user=u;refreshProfile()});
 }catch(e){console.warn('Firebase could not load',e)}
 }
