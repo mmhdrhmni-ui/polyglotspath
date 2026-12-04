@@ -445,7 +445,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <p class="lead">ثلاث خطوات بسيطة.</p>
   <div class="steps">
    <div class="step"><div class="n">1</div><h3>اختر باقتك</h3><p>لغة واحدة، أو ثلاث لغات، أو كل اللغات العشر مع Premium.</p></div>
-   <div class="step"><div class="n">2</div><h3>أنشئ حسابك</h3><p>سجّل واختر لغاتك، ثم ادفع بالبطاقة أو Apple Pay، ويتفعّل حسابك خلال 12 ساعة.</p></div>
+   <div class="step"><div class="n">2</div><h3>أنشئ حسابك</h3><p>اضغط على الباقة، وسجّل حسابك، فتنتقل مباشرة إلى صفحة الدفع بالبطاقة أو Apple Pay. يتفعّل حسابك خلال 12 ساعة.</p></div>
    <div class="step"><div class="n">3</div><h3>ابدأ التعلّم</h3><p>شاهد درسًا كل يوم، وكرّر المحادثات، واقرأ الكتب، ولاحظ تقدّمك.</p></div>
   </div>
  </div>
@@ -457,7 +457,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <p class="lead">الأسعار بالريال السعودي. ينتهي الاشتراك تلقائيًا عند انتهاء مدة الباقة، وباقة Premium وصولها غير محدود.</p>
   <div class="plans" id="plans-grid"></div>
   <p class="guar">🎯 <b>ضماننا:</b> تصل إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة.</p>
-  <p class="payline">💳 الدفع بالبطاقة (فيزا، ماستركارد، مدى) أو Apple Pay عبر بوابة دفع آمنة. يظهر لك زر الدفع فور إنشاء حسابك، ونفعّل اشتراكك خلال 12 ساعة.</p>
+  <p class="payline">💳 اضغط على الباقة لتنتقل مباشرة إلى صفحة الدفع بالبطاقة (فيزا، ماستركارد، مدى) أو Apple Pay. يتفعّل اشتراكك خلال 12 ساعة من الدفع.</p>
   <div class="scroll">
    <table aria-label="مقارنة الباقات">
     <thead><tr><th>المزايا</th><th>Starter</th><th>Plus</th><th>Premium</th></tr></thead>
@@ -481,7 +481,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h2>الأسئلة الشائعة</h2>
   <div class="faqs">
    <details><summary>متى يتفعّل حسابي بعد الدفع؟</summary><p>خلال <b>12 ساعة</b> من الدفع. ادفع بنفس الإيميل الذي سجّلت به في الموقع حتى نتعرّف على دفعتك بسرعة.</p></details>
-   <details><summary>كيف أدفع؟</summary><p>بالبطاقة أو Apple Pay. أنشئ حسابك أولًا، وسيظهر لك زر الدفع الخاص بباقتك. الدفع يتم عبر بوابة دفع آمنة (Gumroad).</p></details>
+   <details><summary>كيف أدفع؟</summary><p>اضغط على زر الباقة التي تريدها، وسجّل حسابك (أو ادخل إليه)، فتنتقل مباشرة إلى صفحة الدفع الآمنة بالبطاقة أو Apple Pay.</p></details>
    <details><summary>هل أستطيع تغيير اللغة بعد الاشتراك؟</summary><p>لا. اللغة التي تختارها عند الاشتراك ثابتة ولا يمكن تغييرها، لذلك ننصحك بمشاهدة الدرس الأول المجاني قبل أن تختار.</p></details>
    <details><summary>ماذا أتعلّم في كل مستوى؟</summary><p>كل مستوى عبارة عن محادثات حقيقية مع تكرار مدروس للعبارات بين الدروس (التكرار المتباعد)، بدون عناوين نظرية أو قواعد جافة. 30 درسًا في كل مستوى، مدة كل درس 30 دقيقة.</p></details>
    <details><summary>ما المستوى الذي سأصل إليه؟</summary><p>نضمن لك الوصول إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة.</p></details>
@@ -768,8 +768,8 @@ function statusNote(){
  if(!user)return 'تُفتح الدروس بعد تسجيل الدخول باشتراك مفعّل.';
  if(isAdmin())return 'أنت مسجّل كمدير، وتستطيع مشاهدة كل الدروس. أضف الفيديوهات من لوحة المدير.';
  if(isActive(profile))return profile.plan==='Premium'?'اشتراكك Premium مفعّل بوصول غير محدود.':`اشتراكك ${profile.plan} مفعّل حتى ${fmtDate(expDate(profile))}.`;
- if(profile&&PLAN[profile.plan])return `انتهى اشتراكك. راسلنا على ${EMAIL} للتجديد.`;
- return `حسابك بانتظار التفعيل. راسلنا على ${EMAIL} لإتمام الدفع.`;
+ if(profile&&PLAN[profile.plan])return 'انتهى اشتراكك. جدّده من قسم الباقات.';
+ return 'اختر باقتك من قسم الباقات لفتح الدروس. بعد الدفع يتفعّل حسابك خلال 12 ساعة.';
 }
 const pkey=(k,l,n)=>`${k}_${l}_${n}`;
 const mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
@@ -1109,20 +1109,18 @@ function mode(m){
  $('fpass').autocomplete=m==='signup'?'new-password':'current-password';
  err.textContent='';msg.textContent='';syncLangPick();
 }
-function openAuth(m,plan){if(plan)$('fplan').value=plan;mode(m);showD(dlg)}
+let pendingPlan=null;
+function goPay(plan){
+ const g=(pay&&pay['g'+plan])||GUM[plan];if(!g)return;
+ location.href=g+(g.includes('?')?'&':'?')+'wanted=true';
+}
+function openAuth(m,plan){pendingPlan=plan||null;if(plan)$('fplan').value=plan;mode(m);showD(dlg)}
 function openAccount(){
  const p=profile||{},exp=expDate(p);
  const st=isAdmin()?'<span class="badge on">مدير</span>':isActive(p)?'<span class="badge on">مفعّل</span>':PLAN[p.plan]?'<span class="badge off">منتهي</span>':'<span class="badge wait">بانتظار التفعيل</span>';
  const langs=p.plan==='Premium'?'كل اللغات العشر':arList(p.languages)||'—';
  const ends=p.plan==='Premium'?'غير محدود':fmtDate(exp);
  let help='';
- if(!isAdmin()&&!isActive(p)){
-  const want=PLAN[p.plan]?p.plan:(p.requestedPlan||'Starter');
-  help=`<div class="note-box">${PLAN[p.plan]?'انتهى اشتراكك. للتجديد':'لتفعيل حسابك'}: ادفع مبلغ باقة <b>${esc(want)}</b> بالبطاقة أو Apple Pay من الزر بالأسفل، وسنفعّل دروسك خلال 12 ساعة.</div>`;
-  const g=(pay&&pay['g'+want])||GUM[want];
-  if(g)help+=`<div class="paybox"><h4>💳 ادفع بالبطاقة أو Apple Pay</h4><p style="margin:0 0 10px;color:var(--mute);font-size:14px">ادفع بنفس إيميل حسابك (${esc(user?.email||'')}) حتى نتعرف على دفعتك.</p><a class="btn sun" href="${esc(g)}?wanted=true" target="_blank" rel="noopener">ادفع ${PLAN[want].price} ريال الآن</a></div>`;
-  if(!g)help+=`<div class="paybox">راسلنا على <b class="ltr">${EMAIL}</b> لإتمام الدفع.</div>`;
- }
  $('accbody').innerHTML=`<dl class="kv">
   <dt>الاسم</dt><dd>${esc(p.name||user?.displayName||'—')}</dd>
   <dt>الإيميل</dt><dd class="ltr" style="overflow-wrap:anywhere">${esc(user?.email)}</dd>
@@ -1139,7 +1137,7 @@ function openAccount(){
 $('accadmin').addEventListener('click',()=>$('account').close());
 document.addEventListener('click',e=>{
  const o=e.target.closest('[data-open]');if(o){user?openAccount():openAuth('signin');return}
- const p=e.target.closest('[data-plan]');if(p){user?openAccount():openAuth('signup',p.dataset.plan);return}
+ const p=e.target.closest('[data-plan]');if(p){user&&!isAdmin()?goPay(p.dataset.plan):user?openAccount():openAuth('signup',p.dataset.plan);return}
  const t=e.target.closest('[data-tab]');if(t)mode(t.dataset.tab);
 });
 $('showpw').addEventListener('click',e=>{const i=$('fpass'),s=i.type==='password';i.type=s?'text':'password';e.target.textContent=s?'إخفاء':'إظهار'});
@@ -1182,8 +1180,8 @@ form.addEventListener('submit',async e=>{
    const c=await fb.Au.createUserWithEmailAndPassword(fb.auth,em,pw);
    await fb.Au.updateProfile(c.user,{displayName:name});
    await fb.F.setDoc(fb.F.doc(fb.db,'users',c.user.uid),{name,email:em,role:'student',plan:'none',languages:[],expires:null,requestedPlan:plan,requestedLanguages:langs,createdAt:fb.F.serverTimestamp()});
-   await refreshProfile();dlg.close();openAccount();
-  }else{await fb.Au.signInWithEmailAndPassword(fb.auth,em,pw);dlg.close()}
+   await refreshProfile();dlg.close();form.reset();goPay(plan);return;
+  }else{await fb.Au.signInWithEmailAndPassword(fb.auth,em,pw);dlg.close();if(pendingPlan){const pp=pendingPlan;pendingPlan=null;form.reset();goPay(pp);return}}
   form.reset();
  }catch(x){err.textContent=errText(x)}
  finally{btn.disabled=false}
