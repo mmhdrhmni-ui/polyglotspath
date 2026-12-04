@@ -445,7 +445,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <p class="lead">ثلاث خطوات بسيطة.</p>
   <div class="steps">
    <div class="step"><div class="n">1</div><h3>اختر باقتك</h3><p>لغة واحدة، أو ثلاث لغات، أو كل اللغات العشر مع Premium.</p></div>
-   <div class="step"><div class="n">2</div><h3>أنشئ حسابك</h3><p>اضغط على الباقة، وسجّل حسابك، فتنتقل مباشرة إلى صفحة الدفع بالبطاقة أو Apple Pay. يتفعّل حسابك خلال 12 ساعة.</p></div>
+   <div class="step"><div class="n">2</div><h3>أنشئ حسابك</h3><p>اضغط على الباقة وسجّل حسابك، ثم حوّل المبلغ إلى حسابنا البنكي وأرسل الإيصال على واتساب. يتفعّل حسابك خلال 12 ساعة.</p></div>
    <div class="step"><div class="n">3</div><h3>ابدأ التعلّم</h3><p>شاهد درسًا كل يوم، وكرّر المحادثات، واقرأ الكتب، ولاحظ تقدّمك.</p></div>
   </div>
  </div>
@@ -457,7 +457,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <p class="lead">الأسعار بالريال السعودي. ينتهي الاشتراك تلقائيًا عند انتهاء مدة الباقة، وباقة Premium وصولها غير محدود.</p>
   <div class="plans" id="plans-grid"></div>
   <p class="guar">🎯 <b>ضماننا:</b> تصل إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة.</p>
-  <p class="payline">💳 اضغط على الباقة لتنتقل مباشرة إلى صفحة الدفع بالبطاقة (فيزا، ماستركارد، مدى) أو Apple Pay. يتفعّل اشتراكك خلال 12 ساعة من الدفع.</p>
+  <p class="payline">🏦 الدفع بتحويل بنكي: اضغط على الباقة وسجّل حسابك، فتظهر لك بيانات التحويل. بعد التحويل أرسل الإيصال على واتساب، ويتفعّل اشتراكك خلال 12 ساعة.</p>
   <div class="scroll">
    <table aria-label="مقارنة الباقات">
     <thead><tr><th>المزايا</th><th>Starter</th><th>Plus</th><th>Premium</th></tr></thead>
@@ -480,7 +480,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  <div class="wrap">
   <h2>الأسئلة الشائعة</h2>
   <div class="faqs">
-   <details><summary>متى يتفعّل حسابي بعد الدفع؟</summary><p>خلال <b>12 ساعة</b> من الدفع. ادفع بنفس الإيميل الذي سجّلت به في الموقع حتى نتعرّف على دفعتك بسرعة.</p></details>
+   <details><summary>متى يتفعّل حسابي بعد الدفع؟</summary><p>خلال <b>12 ساعة</b> من إرسال إيصال التحويل على واتساب. اكتب في الرسالة الإيميل الذي سجّلت به في الموقع حتى نتعرّف على دفعتك بسرعة.</p></details>
    <details><summary>كيف أدفع؟</summary><p>اضغط على زر الباقة التي تريدها، وسجّل حسابك (أو ادخل إليه)، فتنتقل مباشرة إلى صفحة الدفع الآمنة بالبطاقة أو Apple Pay.</p></details>
    <details><summary>هل أستطيع تغيير اللغة بعد الاشتراك؟</summary><p>لا. اللغة التي تختارها عند الاشتراك ثابتة ولا يمكن تغييرها، لذلك ننصحك بمشاهدة الدرس الأول المجاني قبل أن تختار.</p></details>
    <details><summary>ماذا أتعلّم في كل مستوى؟</summary><p>كل مستوى عبارة عن محادثات حقيقية مع تكرار مدروس للعبارات بين الدروس (التكرار المتباعد)، بدون عناوين نظرية أو قواعد جافة. 30 درسًا في كل مستوى، مدة كل درس 30 دقيقة.</p></details>
@@ -544,12 +544,13 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   </div>
 
   <div id="a-pay" hidden>
-   <h3 style="margin:0 0 4px">الدفع بالبطاقة / Apple Pay (روابط Gumroad)</h3>
-   <p class="msg" style="margin-top:0">تظهر للطالب بعد إنشاء حسابه، حسب الباقة التي اختارها.</p>
+   <h3 style="margin:0 0 4px">بيانات التحويل البنكي وواتساب</h3>
+   <p class="msg" style="margin-top:0">تظهر للطالب في نافذة «حسابي» بعد إنشاء حسابه، مع زر لإرسال الإيصال على واتساب.</p>
    <div class="paygrid">
-    <label class="f">رابط Starter<input id="gStarter" type="url" placeholder="https://….gumroad.com/l/…"></label>
-    <label class="f">رابط Plus<input id="gPlus" type="url" placeholder="https://….gumroad.com/l/…"></label>
-    <label class="f">رابط Premium<input id="gPremium" type="url" placeholder="https://….gumroad.com/l/…"></label>
+    <label class="f">اسم البنك<input id="pbank" placeholder="مصرف الراجحي"></label>
+    <label class="f">اسم صاحب الحساب<input id="pholder"></label>
+    <label class="f">رقم الآيبان IBAN<input id="piban" class="ltrin" placeholder="SA…"></label>
+    <label class="f">رقم واتساب (مع رمز الدولة)<input id="pwa" class="ltrin" inputmode="tel" placeholder="9665XXXXXXXX"></label>
    </div>
    <div class="arow"><button type="button" class="btn blue" id="psave">احفظ بيانات الدفع</button><span class="msg" id="pmsg" role="status"></span></div>
   </div>
@@ -643,7 +644,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h4>١. مقدّم الخدمة</h4><p>تقدّم الخدمة منصة <b>Polyglot Path</b> (polyglotpath)، المملكة العربية السعودية. للتواصل: <span class="ltr">polyglotepath@gmail.com</span>.</p>
   <h4>٢. الخدمة</h4><p>دروس فيديو لتعلّم اللغات قائمة على المحادثة ومنهجية التكرار المتباعد، وكتب رقمية حسب الباقة، وشهادة إتمام لكل مستوى.</p>
   <h4>٣. الباقات ومدة الاشتراك</h4><p>Starter: لغة واحدة لمدة 6 أشهر. Plus: 3 لغات مع الكتب الرقمية لمدة 18 شهرًا. Premium: كل اللغات مع الكتب بوصول غير محدود. ينتهي الاشتراك تلقائيًا عند انتهاء مدته، ولا يتجدد إلا بطلب ودفع جديد.</p>
-  <h4>٤. الدفع والتفعيل</h4><p>يتم الدفع بالبطاقة أو Apple Pay عبر بوابة الدفع Gumroad. يُفعَّل الحساب خلال 12 ساعة من تأكيد الدفع.</p>
+  <h4>٤. الدفع والتفعيل</h4><p>يتم الدفع بتحويل بنكي إلى حساب Polyglot Path، ثم يُرسل الطالب إيصال التحويل على واتساب. يُفعَّل الحساب خلال 12 ساعة من استلام الإيصال.</p>
   <h4>٥. اختيار اللغة</h4><p>اللغة أو اللغات التي يختارها المشترك عند الاشتراك نهائية، ولا يمكن تغييرها بعد التفعيل.</p>
   <h4>٦. الحساب</h4><p>الحساب شخصي ولا يجوز مشاركته مع غيرك. يحق لنا إيقاف الحساب دون استرجاع المبلغ عند مشاركة الحساب أو نشر المحتوى.</p>
   <h4>٧. حقوق المحتوى</h4><p>جميع الدروس والكتب والمواد ملك لـ Polyglot Path أو لأصحابها، ويُمنع تحميلها أو تسجيلها أو إعادة نشرها أو بيعها بأي شكل.</p>
@@ -657,7 +658,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h4>ما البيانات التي نجمعها؟</h4><p>اسمك، وبريدك الإلكتروني، والباقة واللغات التي تختارها، وتاريخ انتهاء اشتراكك، وتقدّمك في الدروس (الدقيقة التي توقفت عندها والدروس التي أكملتها).</p>
   <h4>لماذا نجمعها؟</h4><p>لإنشاء حسابك وتفعيل اشتراكك، ولحفظ تقدّمك وإكمال الدروس من حيث توقفت، ولإصدار شهادات الإتمام، وللتواصل معك بخصوص حسابك.</p>
   <h4>أين تُحفظ؟</h4><p>تُحفظ بيانات الحساب لدى خدمة Firebase من Google. تُعرض الفيديوهات والكتب عبر خدمات خارجية مثل YouTube وGoogle Drive، ولكل منها سياسة خصوصية خاصة.</p>
-  <h4>بيانات الدفع</h4><p>تتم عمليات الدفع عبر Gumroad، ولا نطّلع على أرقام بطاقاتك ولا نحفظها. نستلم فقط اسم المشتري وإيميله وتفاصيل الطلب لتفعيل اشتراكك.</p>
+  <h4>بيانات الدفع</h4><p>يتم الدفع بتحويل بنكي. نستخدم إيصال التحويل الذي ترسله على واتساب فقط للتأكد من الدفع وتفعيل اشتراكك.</p>
   <h4>مشاركة البيانات</h4><p>لا نبيع بياناتك ولا نشاركها مع أي جهة لأغراض تسويقية.</p>
   <h4>حقوقك</h4><p>يمكنك طلب الاطلاع على بياناتك أو تعديلها أو حذف حسابك بمراسلتنا على <span class="ltr">polyglotepath@gmail.com</span>.</p>
  </div>
@@ -683,7 +684,6 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 {
 /* ---------- data ---------- */
 const EMAIL='polyglotepath@gmail.com';
-const GUM={Starter:'https://polyglotpath1.gumroad.com/l/starter',Plus:'https://polyglotpath1.gumroad.com/l/plus',Premium:'https://polyglotpath1.gumroad.com/l/premium'};
 /* key (stored in database), Arabic name, native name, hello */
 const L=[
  ["Spanish","الإسبانية","Español","Hola"],["Portuguese","البرتغالية","Português","Olá"],["Italian","الإيطالية","Italiano","Ciao"],
@@ -769,7 +769,7 @@ function statusNote(){
  if(isAdmin())return 'أنت مسجّل كمدير، وتستطيع مشاهدة كل الدروس. أضف الفيديوهات من لوحة المدير.';
  if(isActive(profile))return profile.plan==='Premium'?'اشتراكك Premium مفعّل بوصول غير محدود.':`اشتراكك ${profile.plan} مفعّل حتى ${fmtDate(expDate(profile))}.`;
  if(profile&&PLAN[profile.plan])return 'انتهى اشتراكك. جدّده من قسم الباقات.';
- return 'اختر باقتك من قسم الباقات لفتح الدروس. بعد الدفع يتفعّل حسابك خلال 12 ساعة.';
+ return 'لفتح الدروس: حوّل مبلغ باقتك وأرسل الإيصال على واتساب من «حسابي». سيتم تفعيل حسابك خلال 12 ساعة.';
 }
 const pkey=(k,l,n)=>`${k}_${l}_${n}`;
 const mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
@@ -1109,18 +1109,29 @@ function mode(m){
  $('fpass').autocomplete=m==='signup'?'new-password':'current-password';
  err.textContent='';msg.textContent='';syncLangPick();
 }
-let pendingPlan=null;
-function goPay(plan){
- const g=(pay&&pay['g'+plan])||GUM[plan];if(!g)return;
- location.href=g+(g.includes('?')?'&':'?')+'wanted=true';
+const PRICE={Starter:'449',Plus:'749',Premium:'1,999'};
+function payHelp(p){
+ const plan=PLAN[p.requestedPlan]?p.requestedPlan:null;if(!plan)return '';
+ const P=pay||{},wa=(P.wa||'').replace(/\D/g,'');
+ const langs=plan==='Premium'?'كل اللغات':arList(p.requestedLanguages)||'';
+ const txt=`السلام عليكم، حوّلت مبلغ باقة ${plan} (${PRICE[plan]} ريال)\nالاسم: ${p.name||''}\nالإيميل: ${user?.email||''}\nاللغات: ${langs}\nمرفق إيصال التحويل.`;
+ return `<div class="paybox"><h4>لتفعيل حسابك</h4>
+  <p style="margin:0 0 8px">١. حوّل مبلغ <span class="amt">${PRICE[plan]} ريال</span> (باقة ${esc(plan)}) إلى الحساب التالي:</p>
+  ${P.bank?`<div>البنك: <b>${esc(P.bank)}</b></div>`:''}
+  ${P.holder?`<div>اسم صاحب الحساب: <b>${esc(P.holder)}</b></div>`:''}
+  ${P.iban?`<div class="iban"><code id="ibancode">${esc(P.iban)}</code><button type="button" class="btn sm ghost" id="ibancopy">نسخ الآيبان</button></div>`:'<p class="msg">بيانات التحويل ستُضاف قريبًا. تواصل معنا.</p>'}
+  <p style="margin:10px 0 8px">٢. أرسل صورة إيصال التحويل على واتساب:</p>
+  ${wa?`<a class="btn blue" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(txt)}">أرسل الإيصال على واتساب</a>`:`<a class="btn blue" href="mailto:${EMAIL}?subject=${encodeURIComponent('إيصال تحويل - '+plan)}&body=${encodeURIComponent(txt)}">أرسل الإيصال بالإيميل</a>`}
+  <p class="msg" style="margin-top:10px">⏱ سيتم تفعيل حسابك خلال 12 ساعة من استلام الإيصال.</p>
+ </div>`;
 }
-function openAuth(m,plan){pendingPlan=plan||null;if(plan)$('fplan').value=plan;mode(m);showD(dlg)}
+function openAuth(m,plan){if(plan)$('fplan').value=plan;mode(m);showD(dlg)}
 function openAccount(){
  const p=profile||{},exp=expDate(p);
  const st=isAdmin()?'<span class="badge on">مدير</span>':isActive(p)?'<span class="badge on">مفعّل</span>':PLAN[p.plan]?'<span class="badge off">منتهي</span>':'<span class="badge wait">بانتظار التفعيل</span>';
  const langs=p.plan==='Premium'?'كل اللغات العشر':arList(p.languages)||'—';
  const ends=p.plan==='Premium'?'غير محدود':fmtDate(exp);
- let help='';
+ const help=(!isAdmin()&&!isActive(p))?payHelp(p):'';
  $('accbody').innerHTML=`<dl class="kv">
   <dt>الاسم</dt><dd>${esc(p.name||user?.displayName||'—')}</dd>
   <dt>الإيميل</dt><dd class="ltr" style="overflow-wrap:anywhere">${esc(user?.email)}</dd>
@@ -1133,11 +1144,20 @@ function openAccount(){
  </dl>${help}`;
  $('accadmin').hidden=!isAdmin();
  showD($('account'));
+ const cb=$('ibancopy');if(cb)cb.onclick=async()=>{try{await navigator.clipboard.writeText($('ibancode').textContent.replace(/\s/g,''));cb.textContent='تم النسخ ✓'}catch(e){}};
 }
 $('accadmin').addEventListener('click',()=>$('account').close());
+async function choosePlan(plan){
+ if(isAdmin()||isActive(profile)||!fb||!profile){openAccount();return}
+ const n=PLAN[plan].n,cur=(profile.requestedLanguages||[]).filter(k=>KEYS.includes(k));
+ const langs=plan==='Premium'?KEYS.slice():cur.length>=n?cur.slice(0,n):(profile.languages||[]).length?profile.languages.slice(0,n):cur;
+ if(plan!=='Premium'&&langs.length!==n){$('fplan').value=plan;openAccount();return}
+ try{await fb.F.updateDoc(fb.F.doc(fb.db,'users',user.uid),{requestedPlan:plan,requestedLanguages:langs});profile.requestedPlan=plan;profile.requestedLanguages=langs}catch(e){}
+ openAccount();
+}
 document.addEventListener('click',e=>{
  const o=e.target.closest('[data-open]');if(o){user?openAccount():openAuth('signin');return}
- const p=e.target.closest('[data-plan]');if(p){user&&!isAdmin()?goPay(p.dataset.plan):user?openAccount():openAuth('signup',p.dataset.plan);return}
+ const p=e.target.closest('[data-plan]');if(p){user?choosePlan(p.dataset.plan):openAuth('signup',p.dataset.plan);return}
  const t=e.target.closest('[data-tab]');if(t)mode(t.dataset.tab);
 });
 $('showpw').addEventListener('click',e=>{const i=$('fpass'),s=i.type==='password';i.type=s?'text':'password';e.target.textContent=s?'إخفاء':'إظهار'});
@@ -1180,8 +1200,8 @@ form.addEventListener('submit',async e=>{
    const c=await fb.Au.createUserWithEmailAndPassword(fb.auth,em,pw);
    await fb.Au.updateProfile(c.user,{displayName:name});
    await fb.F.setDoc(fb.F.doc(fb.db,'users',c.user.uid),{name,email:em,role:'student',plan:'none',languages:[],expires:null,requestedPlan:plan,requestedLanguages:langs,createdAt:fb.F.serverTimestamp()});
-   await refreshProfile();dlg.close();form.reset();goPay(plan);return;
-  }else{await fb.Au.signInWithEmailAndPassword(fb.auth,em,pw);dlg.close();if(pendingPlan){const pp=pendingPlan;pendingPlan=null;form.reset();goPay(pp);return}}
+   await refreshProfile();dlg.close();form.reset();openAccount();return;
+  }else{await fb.Au.signInWithEmailAndPassword(fb.auth,em,pw);dlg.close();form.reset();if(!isAdmin()&&!isActive(profile))openAccount();return}
   form.reset();
  }catch(x){err.textContent=errText(x)}
  finally{btn.disabled=false}
@@ -1381,13 +1401,14 @@ async function saveAdminBooks(){
  }catch(e){$('abmsg').textContent='لم يُحفظ: '+(e.code||e.message)}
 }
 
-function fillPay(){const p=pay||{};$('gStarter').value=p.gStarter||GUM.Starter;$('gPlus').value=p.gPlus||GUM.Plus;$('gPremium').value=p.gPremium||GUM.Premium}
+function fillPay(){const p=pay||{};$('pbank').value=p.bank||'';$('pholder').value=p.holder||'';$('piban').value=p.iban||'';$('pwa').value=p.wa||''}
 async function savePay(){
- const d={gStarter:$('gStarter').value.trim(),gPlus:$('gPlus').value.trim(),gPremium:$('gPremium').value.trim()};
- for(const k of ['gStarter','gPlus','gPremium'])if(d[k]&&!/^https:\/\/[a-z0-9-]+\.gumroad\.com\/l\/[A-Za-z0-9_-]+/i.test(d[k])){$('pmsg').textContent='رابط Gumroad غير صالح: '+k.slice(1);return}
- $('pmsg').textContent='جارٍ الحفظ…';
+ const d={bank:$('pbank').value.trim(),holder:$('pholder').value.trim(),iban:$('piban').value.replace(/\s/g,'').toUpperCase(),wa:$('pwa').value.replace(/\D/g,'')};
+ if(d.iban&&!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(d.iban)){$('pmsg').textContent='رقم الآيبان غير صحيح.';return}
+ if(d.wa&&d.wa.length<9){$('pmsg').textContent='اكتب رقم واتساب كاملًا مع رمز الدولة، مثل 9665XXXXXXXX.';return}
+ if(!fb)return;$('pmsg').textContent='جارٍ الحفظ…';
  try{await fb.F.setDoc(fb.F.doc(fb.db,'settings','payment'),d);pay=d;$('pmsg').textContent='تم الحفظ ✓ ستظهر للطلاب الآن.'}
- catch(e){$('pmsg').textContent='لم يُحفظ: '+(e.code||e.message)}
+ catch(e){$('pmsg').textContent='تعذّر الحفظ: '+(e.code||e.message)}
 }
 async function loadSite(){if(!fb)return;try{const s=await fb.F.getDoc(fb.F.doc(fb.db,'settings','site'));if(s.exists())site=s.data()||{}}catch(e){}}
 async function loadPay(){if(!fb)return;try{const s=await fb.F.getDoc(fb.F.doc(fb.db,'settings','payment'));if(s.exists())pay=s.data()}catch(e){}}
