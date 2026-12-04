@@ -445,7 +445,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <p class="lead">ثلاث خطوات بسيطة.</p>
   <div class="steps">
    <div class="step"><div class="n">1</div><h3>اختر باقتك</h3><p>لغة واحدة، أو ثلاث لغات، أو كل اللغات العشر مع Premium.</p></div>
-   <div class="step"><div class="n">2</div><h3>أنشئ حسابك</h3><p>سجّل واختر لغاتك، ثم حوّل مبلغ الباقة على حسابنا البنكي وأرسل الإيصال، فنفعّل حسابك.</p></div>
+   <div class="step"><div class="n">2</div><h3>أنشئ حسابك</h3><p>سجّل واختر لغاتك، ثم ادفع بالبطاقة أو Apple Pay، ويتفعّل حسابك خلال 12 ساعة.</p></div>
    <div class="step"><div class="n">3</div><h3>ابدأ التعلّم</h3><p>شاهد درسًا كل يوم، وكرّر المحادثات، واقرأ الكتب، ولاحظ تقدّمك.</p></div>
   </div>
  </div>
@@ -457,7 +457,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <p class="lead">الأسعار بالريال السعودي. ينتهي الاشتراك تلقائيًا عند انتهاء مدة الباقة، وباقة Premium وصولها غير محدود.</p>
   <div class="plans" id="plans-grid"></div>
   <p class="guar">🎯 <b>ضماننا:</b> تصل إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة.</p>
-  <p class="payline">💳 طرق الدفع: بالبطاقة أو Apple Pay، أو تحويل بنكي على حسابنا في بنك سعودي. تظهر لك خيارات الدفع فور إنشاء حسابك، ونفعّل اشتراكك خلال 12 ساعة من الدفع.</p>
+  <p class="payline">💳 الدفع بالبطاقة (فيزا، ماستركارد، مدى) أو Apple Pay عبر بوابة دفع آمنة. يظهر لك زر الدفع فور إنشاء حسابك، ونفعّل اشتراكك خلال 12 ساعة.</p>
   <div class="scroll">
    <table aria-label="مقارنة الباقات">
     <thead><tr><th>المزايا</th><th>Starter</th><th>Plus</th><th>Premium</th></tr></thead>
@@ -480,8 +480,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  <div class="wrap">
   <h2>الأسئلة الشائعة</h2>
   <div class="faqs">
-   <details><summary>متى يتفعّل حسابي بعد الدفع؟</summary><p>خلال <b>12 ساعة</b> من وصول المبلغ. بعد التحويل أرسل صورة الإيصال مع إيميل حسابك إلى polyglotepath@gmail.com.</p></details>
-   <details><summary>كيف أدفع؟</summary><p>بتحويل بنكي على حسابنا في بنك سعودي. تظهر لك بيانات التحويل والمبلغ فور إنشاء حسابك.</p></details>
+   <details><summary>متى يتفعّل حسابي بعد الدفع؟</summary><p>خلال <b>12 ساعة</b> من الدفع. ادفع بنفس الإيميل الذي سجّلت به في الموقع حتى نتعرّف على دفعتك بسرعة.</p></details>
+   <details><summary>كيف أدفع؟</summary><p>بالبطاقة أو Apple Pay. أنشئ حسابك أولًا، وسيظهر لك زر الدفع الخاص بباقتك. الدفع يتم عبر بوابة دفع آمنة (Gumroad).</p></details>
    <details><summary>هل أستطيع تغيير اللغة بعد الاشتراك؟</summary><p>لا. اللغة التي تختارها عند الاشتراك ثابتة ولا يمكن تغييرها، لذلك ننصحك بمشاهدة الدرس الأول المجاني قبل أن تختار.</p></details>
    <details><summary>ماذا أتعلّم في كل مستوى؟</summary><p>كل مستوى عبارة عن محادثات حقيقية مع تكرار مدروس للعبارات بين الدروس (التكرار المتباعد)، بدون عناوين نظرية أو قواعد جافة. 30 درسًا في كل مستوى، مدة كل درس 30 دقيقة.</p></details>
    <details><summary>ما المستوى الذي سأصل إليه؟</summary><p>نضمن لك الوصول إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة.</p></details>
@@ -544,15 +544,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   </div>
 
   <div id="a-pay" hidden>
-   <p class="msg">هذه البيانات تظهر للطالب بعد إنشاء حسابه، حتى يحوّل لك مبلغ الباقة.</p>
-   <div class="paygrid">
-    <label class="f">اسم البنك<input id="pbank" placeholder="بنك D360"></label>
-    <label class="f">اسم صاحب الحساب<input id="pholder" placeholder="الاسم كما يظهر في البنك"></label>
-    <label class="f">رقم الآيبان (IBAN)<input id="piban" class="ltrin" placeholder="SA00 0000 0000 0000 0000 0000"></label>
-    <label class="f">ملاحظة للطالب (اختياري)<input id="pnote" placeholder="مثال: اكتب إيميل حسابك في وصف التحويل"></label>
-   </div>
-   <h3 style="margin:18px 0 4px">الدفع بالبطاقة / Apple Pay (روابط Gumroad)</h3>
-   <p class="msg" style="margin-top:0">الصق رابط كل باقة من Gumroad. اترك الخانة فارغة إذا لم تجهز الباقة بعد.</p>
+   <h3 style="margin:0 0 4px">الدفع بالبطاقة / Apple Pay (روابط Gumroad)</h3>
+   <p class="msg" style="margin-top:0">تظهر للطالب بعد إنشاء حسابه، حسب الباقة التي اختارها.</p>
    <div class="paygrid">
     <label class="f">رابط Starter<input id="gStarter" type="url" placeholder="https://….gumroad.com/l/…"></label>
     <label class="f">رابط Plus<input id="gPlus" type="url" placeholder="https://….gumroad.com/l/…"></label>
@@ -650,7 +643,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h4>١. مقدّم الخدمة</h4><p>تقدّم الخدمة منصة <b>Polyglot Path</b> (polyglotpath)، المملكة العربية السعودية. للتواصل: <span class="ltr">polyglotepath@gmail.com</span>.</p>
   <h4>٢. الخدمة</h4><p>دروس فيديو لتعلّم اللغات قائمة على المحادثة ومنهجية التكرار المتباعد، وكتب رقمية حسب الباقة، وشهادة إتمام لكل مستوى.</p>
   <h4>٣. الباقات ومدة الاشتراك</h4><p>Starter: لغة واحدة لمدة 6 أشهر. Plus: 3 لغات مع الكتب الرقمية لمدة 18 شهرًا. Premium: كل اللغات مع الكتب بوصول غير محدود. ينتهي الاشتراك تلقائيًا عند انتهاء مدته، ولا يتجدد إلا بطلب ودفع جديد.</p>
-  <h4>٤. الدفع والتفعيل</h4><p>يتم الدفع بتحويل بنكي أو بطرق الدفع المعروضة في الموقع. يُفعَّل الحساب خلال 12 ساعة من تأكيد وصول المبلغ.</p>
+  <h4>٤. الدفع والتفعيل</h4><p>يتم الدفع بالبطاقة أو Apple Pay عبر بوابة الدفع Gumroad. يُفعَّل الحساب خلال 12 ساعة من تأكيد الدفع.</p>
   <h4>٥. اختيار اللغة</h4><p>اللغة أو اللغات التي يختارها المشترك عند الاشتراك نهائية، ولا يمكن تغييرها بعد التفعيل.</p>
   <h4>٦. الحساب</h4><p>الحساب شخصي ولا يجوز مشاركته مع غيرك. يحق لنا إيقاف الحساب دون استرجاع المبلغ عند مشاركة الحساب أو نشر المحتوى.</p>
   <h4>٧. حقوق المحتوى</h4><p>جميع الدروس والكتب والمواد ملك لـ Polyglot Path أو لأصحابها، ويُمنع تحميلها أو تسجيلها أو إعادة نشرها أو بيعها بأي شكل.</p>
@@ -664,7 +657,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h4>ما البيانات التي نجمعها؟</h4><p>اسمك، وبريدك الإلكتروني، والباقة واللغات التي تختارها، وتاريخ انتهاء اشتراكك، وتقدّمك في الدروس (الدقيقة التي توقفت عندها والدروس التي أكملتها).</p>
   <h4>لماذا نجمعها؟</h4><p>لإنشاء حسابك وتفعيل اشتراكك، ولحفظ تقدّمك وإكمال الدروس من حيث توقفت، ولإصدار شهادات الإتمام، وللتواصل معك بخصوص حسابك.</p>
   <h4>أين تُحفظ؟</h4><p>تُحفظ بيانات الحساب لدى خدمة Firebase من Google. تُعرض الفيديوهات والكتب عبر خدمات خارجية مثل YouTube وGoogle Drive، ولكل منها سياسة خصوصية خاصة.</p>
-  <h4>بيانات الدفع</h4><p>لا نحفظ أرقام بطاقاتك أو بياناتك البنكية. نحتفظ فقط بإيصال التحويل الذي ترسله لنا لتأكيد الدفع.</p>
+  <h4>بيانات الدفع</h4><p>تتم عمليات الدفع عبر Gumroad، ولا نطّلع على أرقام بطاقاتك ولا نحفظها. نستلم فقط اسم المشتري وإيميله وتفاصيل الطلب لتفعيل اشتراكك.</p>
   <h4>مشاركة البيانات</h4><p>لا نبيع بياناتك ولا نشاركها مع أي جهة لأغراض تسويقية.</p>
   <h4>حقوقك</h4><p>يمكنك طلب الاطلاع على بياناتك أو تعديلها أو حذف حسابك بمراسلتنا على <span class="ltr">polyglotepath@gmail.com</span>.</p>
  </div>
@@ -672,8 +665,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h3>سياسة الاسترجاع</h3>
   <p>آخر تحديث: ديسمبر 2026.</p>
   <h4>مدة الاسترجاع</h4><p>يمكنك طلب استرجاع المبلغ كاملًا خلال <b>يومين (48 ساعة)</b> من وقت الدفع.</p>
-  <h4>كيف أطلب الاسترجاع؟</h4><p>راسلنا على <span class="ltr">polyglotepath@gmail.com</span> من الإيميل المسجّل في حسابك، مع صورة إيصال الدفع.</p>
-  <h4>طريقة الإرجاع</h4><p>نعيد المبلغ بنفس طريقة الدفع (مثلًا إلى نفس الحساب البنكي الذي حوّلت منه)، ويُلغى اشتراكك عند الاسترجاع.</p>
+  <h4>كيف أطلب الاسترجاع؟</h4><p>راسلنا على <span class="ltr">polyglotepath@gmail.com</span> من الإيميل الذي دفعت به، مع ذكر الباقة وتاريخ الدفع.</p>
+  <h4>طريقة الإرجاع</h4><p>يُعاد المبلغ إلى نفس البطاقة التي دفعت بها، ويُلغى اشتراكك عند الاسترجاع. قد يستغرق ظهور المبلغ في حسابك عدة أيام حسب البنك.</p>
   <h4>بعد مرور يومين</h4><p>لا يمكن استرجاع المبلغ بعد مرور 48 ساعة من الدفع.</p>
  </div>
 </dialog>
@@ -690,6 +683,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 {
 /* ---------- data ---------- */
 const EMAIL='polyglotepath@gmail.com';
+const GUM={Starter:'https://polyglotpath1.gumroad.com/l/starter',Plus:'https://polyglotpath1.gumroad.com/l/plus',Premium:'https://polyglotpath1.gumroad.com/l/premium'};
 /* key (stored in database), Arabic name, native name, hello */
 const L=[
  ["Spanish","الإسبانية","Español","Hola"],["Portuguese","البرتغالية","Português","Olá"],["Italian","الإيطالية","Italiano","Ciao"],
@@ -1124,17 +1118,10 @@ function openAccount(){
  let help='';
  if(!isAdmin()&&!isActive(p)){
   const want=PLAN[p.plan]?p.plan:(p.requestedPlan||'Starter');
-  help=`<div class="note-box">${PLAN[p.plan]?'انتهى اشتراكك. للتجديد':'لتفعيل حسابك'}: ادفع مبلغ باقة <b>${esc(want)}</b> بإحدى الطريقتين بالأسفل، وسنفعّل دروسك خلال 12 ساعة. إذا حوّلت بنكيًا، أرسل صورة الإيصال مع إيميل حسابك إلى <b class="ltr">${EMAIL}</b>.</div>`;
-  const g=pay&&pay['g'+want];
+  help=`<div class="note-box">${PLAN[p.plan]?'انتهى اشتراكك. للتجديد':'لتفعيل حسابك'}: ادفع مبلغ باقة <b>${esc(want)}</b> بالبطاقة أو Apple Pay من الزر بالأسفل، وسنفعّل دروسك خلال 12 ساعة.</div>`;
+  const g=(pay&&pay['g'+want])||GUM[want];
   if(g)help+=`<div class="paybox"><h4>💳 ادفع بالبطاقة أو Apple Pay</h4><p style="margin:0 0 10px;color:var(--mute);font-size:14px">ادفع بنفس إيميل حسابك (${esc(user?.email||'')}) حتى نتعرف على دفعتك.</p><a class="btn sun" href="${esc(g)}?wanted=true" target="_blank" rel="noopener">ادفع ${PLAN[want].price} ريال الآن</a></div>`;
-  if(pay&&pay.iban)help+=`<div class="paybox"><h4>${g?'أو ':''}بيانات التحويل البنكي</h4>
-   <div>المبلغ: <span class="amt">${PLAN[want].price} ريال</span></div>
-   <div>البنك: <b>${esc(pay.bank||'')}</b></div>
-   <div>صاحب الحساب: <b>${esc(pay.holder||'')}</b></div>
-   <div class="iban">الآيبان: <code id="ibanv">${esc(pay.iban)}</code><button type="button" class="btn sm ghost" id="ibancopy">انسخ</button></div>
-   ${pay.note?`<div style="color:var(--mute);font-size:14px">${esc(pay.note)}</div>`:''}
-   <span class="msg ok" id="ibanmsg" role="status"></span></div>`;
-  else help+=`<div class="paybox">راسلنا على <b class="ltr">${EMAIL}</b> لنرسل لك بيانات التحويل.</div>`;
+  if(!g)help+=`<div class="paybox">راسلنا على <b class="ltr">${EMAIL}</b> لإتمام الدفع.</div>`;
  }
  $('accbody').innerHTML=`<dl class="kv">
   <dt>الاسم</dt><dd>${esc(p.name||user?.displayName||'—')}</dd>
@@ -1150,11 +1137,6 @@ function openAccount(){
  showD($('account'));
 }
 $('accadmin').addEventListener('click',()=>$('account').close());
-$('accbody').addEventListener('click',async e=>{
- if(!e.target.closest('#ibancopy'))return;
- try{await navigator.clipboard.writeText(pay.iban.replace(/\s+/g,''));$('ibanmsg').textContent='تم نسخ الآيبان ✓'}
- catch(x){$('ibanmsg').textContent='حدّد الرقم وانسخه يدويًا.'}
-});
 document.addEventListener('click',e=>{
  const o=e.target.closest('[data-open]');if(o){user?openAccount():openAuth('signin');return}
  const p=e.target.closest('[data-plan]');if(p){user?openAccount():openAuth('signup',p.dataset.plan);return}
@@ -1401,12 +1383,10 @@ async function saveAdminBooks(){
  }catch(e){$('abmsg').textContent='لم يُحفظ: '+(e.code||e.message)}
 }
 
-function fillPay(){const p=pay||{};$('pbank').value=p.bank||'بنك D360';$('pholder').value=p.holder||'';$('piban').value=p.iban||'';$('pnote').value=p.note||'';$('gStarter').value=p.gStarter||'';$('gPlus').value=p.gPlus||'';$('gPremium').value=p.gPremium||''}
+function fillPay(){const p=pay||{};$('gStarter').value=p.gStarter||GUM.Starter;$('gPlus').value=p.gPlus||GUM.Plus;$('gPremium').value=p.gPremium||GUM.Premium}
 async function savePay(){
- const d={bank:$('pbank').value.trim(),holder:$('pholder').value.trim(),iban:$('piban').value.trim().toUpperCase(),note:$('pnote').value.trim(),gStarter:$('gStarter').value.trim(),gPlus:$('gPlus').value.trim(),gPremium:$('gPremium').value.trim()};
+ const d={gStarter:$('gStarter').value.trim(),gPlus:$('gPlus').value.trim(),gPremium:$('gPremium').value.trim()};
  for(const k of ['gStarter','gPlus','gPremium'])if(d[k]&&!/^https:\/\/[a-z0-9-]+\.gumroad\.com\/l\/[A-Za-z0-9_-]+/i.test(d[k])){$('pmsg').textContent='رابط Gumroad غير صالح: '+k.slice(1);return}
- if(!/^SA\d{2}[\sA-Z0-9]{10,}$/.test(d.iban.replace(/\s+/g,' '))){$('pmsg').textContent='اكتب رقم آيبان سعودي صحيح يبدأ بـ SA.';return}
- if(!d.holder){$('pmsg').textContent='اكتب اسم صاحب الحساب.';return}
  $('pmsg').textContent='جارٍ الحفظ…';
  try{await fb.F.setDoc(fb.F.doc(fb.db,'settings','payment'),d);pay=d;$('pmsg').textContent='تم الحفظ ✓ ستظهر للطلاب الآن.'}
  catch(e){$('pmsg').textContent='لم يُحفظ: '+(e.code||e.message)}
