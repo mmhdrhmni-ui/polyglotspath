@@ -265,6 +265,13 @@ fieldset.f legend{padding:0;margin-bottom:8px}
 .pick-stars button{width:44px;height:44px;border:0;background:transparent;font-size:30px;color:#c9cde3;cursor:pointer;padding:0}
 .pick-stars button.on{color:#f5a400}
 
+.streak{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff3e0;border-radius:16px;padding:12px 14px;margin:0 0 14px;color:#5a3300}
+.streak .fire{font-size:30px}
+.streak div{flex:1 1 180px}.streak b{display:block;font-family:var(--fh)}.streak small{color:#8a5a00}
+.streak .btn{color:#5a3300}
+.lgrid button.today{background:#dfe6ff;outline:2px solid #1d3fd8}
+.lgrid button.today small{color:#1d3fd8;font-weight:700}
+
 /* admin */
 .admin{background:var(--card)}
 .atabs{max-width:600px;grid-template-columns:repeat(4,1fr)}
@@ -410,6 +417,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
    </div>
    <div>
     <div class="lhead"><h3 id="vtitle"></h3><span id="vsum"></span></div>
+    <div id="streakbox"></div>
     <div id="certbox"></div>
     <div class="lgrid" id="vgrid"></div>
     <p class="pnote" id="vnote"></p>
@@ -449,7 +457,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <p class="lead">الأسعار بالريال السعودي. ينتهي الاشتراك تلقائيًا عند انتهاء مدة الباقة، وباقة Premium وصولها غير محدود.</p>
   <div class="plans" id="plans-grid"></div>
   <p class="guar">🎯 <b>ضماننا:</b> تصل إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة.</p>
-  <p class="payline">💳 طريقة الدفع: تحويل بنكي على حسابنا في بنك سعودي. تظهر لك بيانات التحويل فور إنشاء حسابك، ونفعّل اشتراكك بعد وصول المبلغ.</p>
+  <p class="payline">💳 طرق الدفع: بالبطاقة أو Apple Pay، أو تحويل بنكي على حسابنا في بنك سعودي. تظهر لك خيارات الدفع فور إنشاء حسابك، ونفعّل اشتراكك خلال 12 ساعة من الدفع.</p>
   <div class="scroll">
    <table aria-label="مقارنة الباقات">
     <thead><tr><th>المزايا</th><th>Starter</th><th>Plus</th><th>Premium</th></tr></thead>
@@ -543,6 +551,13 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <label class="f">رقم الآيبان (IBAN)<input id="piban" class="ltrin" placeholder="SA00 0000 0000 0000 0000 0000"></label>
     <label class="f">ملاحظة للطالب (اختياري)<input id="pnote" placeholder="مثال: اكتب إيميل حسابك في وصف التحويل"></label>
    </div>
+   <h3 style="margin:18px 0 4px">الدفع بالبطاقة / Apple Pay (روابط Gumroad)</h3>
+   <p class="msg" style="margin-top:0">الصق رابط كل باقة من Gumroad. اترك الخانة فارغة إذا لم تجهز الباقة بعد.</p>
+   <div class="paygrid">
+    <label class="f">رابط Starter<input id="gStarter" type="url" placeholder="https://….gumroad.com/l/…"></label>
+    <label class="f">رابط Plus<input id="gPlus" type="url" placeholder="https://….gumroad.com/l/…"></label>
+    <label class="f">رابط Premium<input id="gPremium" type="url" placeholder="https://….gumroad.com/l/…"></label>
+   </div>
    <div class="arow"><button type="button" class="btn blue" id="psave">احفظ بيانات الدفع</button><span class="msg" id="pmsg" role="status"></span></div>
   </div>
 
@@ -592,6 +607,18 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  <ul class="li-why" id="liwhy"></ul>
  <p class="li-src">أعداد المتحدثين: تقديرات Ethnologue لعام 2025، مقرّبة.</p>
  <div class="row2"><button type="button" class="btn blue" id="liwatch">شاهد الدروس</button><a class="btn ghost" href="#plans" id="liplans">الباقات</a></div>
+</dialog>
+
+<dialog id="remind" aria-labelledby="rmttl">
+ <form method="dialog" class="x"><button class="close" aria-label="إغلاق">×</button></form>
+ <h3 id="rmttl">⏰ تذكير يومي بدرس اليوم</h3>
+ <p class="msg" style="margin-top:0">اختر الوقت المناسب لك، وأضف التذكير إلى تقويم جوالك، فيصلك إشعار كل يوم بأن عليك درس اليوم.</p>
+ <label class="f">وقت التذكير<input type="time" id="rmtime" value="20:00"></label>
+ <div class="row2" style="margin-top:4px">
+  <button type="button" class="btn blue" id="rmics">أضف إلى تقويم الجوال</button>
+  <a class="btn ghost" id="rmgcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
+ </div>
+ <p class="msg">آيفون: اضغط «أضف إلى تقويم الجوال» ثم «إضافة الكل». أندرويد: اختر Google Calendar.</p>
 </dialog>
 
 <dialog id="account" aria-labelledby="accttl">
@@ -752,6 +779,32 @@ function statusNote(){
 }
 const pkey=(k,l,n)=>`${k}_${l}_${n}`;
 const mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+/* ---------- daily unlock & streak ---------- */
+const todayStr=()=>ymd(new Date());
+const seqKey=(k,i)=>pkey(k,Math.floor((i-1)/30)+1,(i-1)%30+1);
+function unlockedMax(k){
+ let i=1;
+ while(i<150){const p=prog[seqKey(k,i)];if(p&&p.done&&(!p.at||p.at<todayStr()))i++;else break}
+ return i;
+}
+function lockReason(k,i){
+ const p=prog[seqKey(k,i-1)];
+ return p&&p.done?'يُفتح غدًا':'أكمل الدرس السابق';
+}
+function streak(){
+ const days=new Set(Object.values(prog).filter(p=>p&&p.done&&p.at).map(p=>p.at));
+ const d=new Date();if(!days.has(ymd(d)))d.setDate(d.getDate()-1);
+ let n=0;while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1)}
+ return {n,today:days.has(todayStr())};
+}
+const dayWord=n=>n===1?'يوم واحد':n===2?'يومان':n<=10?n+' أيام':n+' يومًا';
+function drawStreak(){
+ const box=$('streakbox');if(!box)return;
+ if(!(user&&(isActive(profile)||isAdmin()))){box.textContent='';return}
+ const s=streak();
+ box.innerHTML=`<div class="streak"><span class="fire">🔥</span><div><b>${s.n?'سلسلتك: '+dayWord(s.n):'ابدأ سلسلتك اليوم'}</b><small>${s.today?'أنهيت درس اليوم ✓ نراك غدًا':'شاهد درس اليوم كاملًا لتحافظ على سلسلتك'}</small></div><button type="button" class="btn sm ghost" id="remindbtn">⏰ تذكير يومي</button></div>`;
+}
+
 function lessonBtn(k,n,cls,sub){
  const p=prog[pkey(k,lv,n)];let st='',bar='',c=cls;
  if(p&&p.done){c+=' done';st=`<small class="st ok">✓ تمت المشاهدة</small>`}
@@ -770,12 +823,42 @@ function drawV(){
   if(lv===1&&n===1&&free[k]&&!(see&&items[1]))return lessonBtn(k,1,'free','مجاني للجميع ▶');
   if(!see){const why=!user?'سجّل الدخول للمشاهدة':'ليست ضمن باقتك';
    return `<button type="button" class="lock" data-n="${n}" aria-label="الدرس ${n}، ${why}">${ic.lock}الدرس ${n}<small>${why}</small></button>`}
-  if(items[n])return lessonBtn(k,n,'','30 دقيقة · محادثة');
+  if(items[n]){
+   const i=(lv-1)*30+n,mx=isAdmin()?999:unlockedMax(k);
+   if(i>mx)return `<button type="button" class="lock day" data-n="${n}" aria-label="الدرس ${n}، ${lockReason(k,i)}">${ic.lock}الدرس ${n}<small>🔒 ${i===mx+1?lockReason(k,i):'أكمل الدروس السابقة'}</small></button>`;
+   const p=prog[pkey(k,lv,n)];
+   return lessonBtn(k,n,i===mx&&!(p&&p.done)&&!isAdmin()?'today':'',i===mx&&!isAdmin()?'درس اليوم ▶':'30 دقيقة · محادثة');
+  }
   return `<button type="button" class="soon" data-n="${n}" aria-label="الدرس ${n}، قريبًا">${ic.soon}الدرس ${n}<small>قريبًا</small></button>`;
  }).join('');
  $('vnote').textContent=statusNote();
- drawCert();
+ drawCert();drawStreak();
 }
+/* ---------- daily reminder ---------- */
+const SITE_URL='https://mmhdrhmni-ui.github.io/polyglotspath/';
+function rmStart(){const [h,m]=($('rmtime').value||'20:00').split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);if(d<new Date())d.setDate(d.getDate()+1);return d}
+const icsDate=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+function syncGcal(){
+ const d=rmStart(),e=new Date(d.getTime()+30*60000);
+ const u=new URL('https://calendar.google.com/calendar/render');
+ u.searchParams.set('action','TEMPLATE');u.searchParams.set('text','📚 درس اليوم - Polyglot Path');
+ u.searchParams.set('details','حان وقت درس اليوم! حافظ على سلسلتك 🔥\n'+SITE_URL);
+ u.searchParams.set('dates',icsDate(d)+'/'+icsDate(e));u.searchParams.set('recur','RRULE:FREQ=DAILY');
+ $('rmgcal').href=u.toString();
+}
+document.addEventListener('click',e=>{if(e.target.closest('#remindbtn')){syncGcal();showD($('remind'))}});
+$('rmtime').addEventListener('input',syncGcal);
+$('rmics').addEventListener('click',()=>{
+ const d=rmStart(),e=new Date(d.getTime()+30*60000),now=new Date();
+ const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Polyglot Path//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+  'UID:pp-daily-'+Date.now()+'@polyglotpath','DTSTAMP:'+stamp,'DTSTART:'+icsDate(d),'DTEND:'+icsDate(e),'RRULE:FREQ=DAILY',
+  'SUMMARY:📚 درس اليوم - Polyglot Path','DESCRIPTION:حان وقت درس اليوم! حافظ على سلسلتك 🔥 '+SITE_URL,'URL:'+SITE_URL,
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:درس اليوم - Polyglot Path','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='polyglot-path-daily.ics';document.body.append(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+});
+
 /* ---------- certificates ---------- */
 const levelDone=(k,l)=>Array.from({length:30},(_,i)=>prog[pkey(k,l,i+1)]).every(p=>p&&p.done);
 function drawCert(){
@@ -823,7 +906,11 @@ vgrid.addEventListener('click',e=>{
  if(lv===1&&n===1&&free[k]&&!(user&&canSee(k)&&items[1]))return openMedia(free[k],`${AR[k]} · المستوى 1 · الدرس 1 (مجاني)`,false,pkey(k,1,1));
  if(!user)return openAuth('signin');
  if(!canSee(k))return openAccount();
- if(items[n])openMedia(items[n],`${AR[k]} · المستوى ${lv} · الدرس ${n}`,false,pkey(k,lv,n));
+ if(items[n]){
+  const i=(lv-1)*30+n,mx=isAdmin()?999:unlockedMax(k);
+  if(i>mx){$('vnote').textContent=i===mx+1&&prog[seqKey(k,i-1)]?.done?'أحسنت! أنهيت درس اليوم. الدرس التالي يُفتح غدًا 🔥':'الدروس تُفتح درسًا كل يوم بالترتيب. أكمل الدرس المفتوح أولًا.';return}
+  openMedia(items[n],`${AR[k]} · المستوى ${lv} · الدرس ${n}`,false,pkey(k,lv,n));
+ }
 });
 
 async function loadFree(){
@@ -909,13 +996,13 @@ function onTime(t,d){
  const delta=t-(trk.last==null?t:trk.last);trk.last=t;
  if(delta>0&&delta<=3)p.w=Math.min(d,(p.w||0)+delta);
  p.t=t;p.d=d;
- if(!p.done&&t>=d-60&&p.w>=0.85*d)p.done=true;
+ if(!p.done&&t>=d-60&&p.w>=0.85*d){p.done=true;p.at=ymd(new Date())}
  prog[trk.key]=p;progDirty=true;
  if(!progTimer)progTimer=setTimeout(flushProg,15000);
 }
 function onEnd(){
  if(!trk)return;const p=prog[trk.key];
- if(p&&p.d&&p.w>=0.85*p.d){p.done=true;p.t=p.d}
+ if(p&&p.d&&p.w>=0.85*p.d){if(!p.done)p.at=ymd(new Date());p.done=true;p.t=p.d}
  progDirty=true;flushProg();drawV();
 }
 function startAt(key){const p=key&&prog[key];return p&&!p.done&&p.t>5&&p.t<(p.d||1e9)-5?Math.floor(p.t-3):0}
@@ -1037,8 +1124,10 @@ function openAccount(){
  let help='';
  if(!isAdmin()&&!isActive(p)){
   const want=PLAN[p.plan]?p.plan:(p.requestedPlan||'Starter');
-  help=`<div class="note-box">${PLAN[p.plan]?'انتهى اشتراكك. للتجديد':'لتفعيل حسابك'}: حوّل مبلغ باقة <b>${esc(want)}</b>، ثم أرسل صورة الإيصال مع إيميل حسابك إلى <b class="ltr">${EMAIL}</b>، وسنفعّل دروسك بعد وصول المبلغ.</div>`;
-  if(pay&&pay.iban)help+=`<div class="paybox"><h4>بيانات التحويل</h4>
+  help=`<div class="note-box">${PLAN[p.plan]?'انتهى اشتراكك. للتجديد':'لتفعيل حسابك'}: ادفع مبلغ باقة <b>${esc(want)}</b> بإحدى الطريقتين بالأسفل، وسنفعّل دروسك خلال 12 ساعة. إذا حوّلت بنكيًا، أرسل صورة الإيصال مع إيميل حسابك إلى <b class="ltr">${EMAIL}</b>.</div>`;
+  const g=pay&&pay['g'+want];
+  if(g)help+=`<div class="paybox"><h4>💳 ادفع بالبطاقة أو Apple Pay</h4><p style="margin:0 0 10px;color:var(--mute);font-size:14px">ادفع بنفس إيميل حسابك (${esc(user?.email||'')}) حتى نتعرف على دفعتك.</p><a class="btn sun" href="${esc(g)}?wanted=true" target="_blank" rel="noopener">ادفع ${PLAN[want].price} ريال الآن</a></div>`;
+  if(pay&&pay.iban)help+=`<div class="paybox"><h4>${g?'أو ':''}بيانات التحويل البنكي</h4>
    <div>المبلغ: <span class="amt">${PLAN[want].price} ريال</span></div>
    <div>البنك: <b>${esc(pay.bank||'')}</b></div>
    <div>صاحب الحساب: <b>${esc(pay.holder||'')}</b></div>
@@ -1054,6 +1143,7 @@ function openAccount(){
   <dt>الباقة</dt><dd>${esc(PLAN[p.plan]?p.plan:'—')}</dd>
   <dt>اللغات</dt><dd>${esc(langs)}</dd>
   <dt>ينتهي في</dt><dd>${esc(ends)}</dd>
+  ${isActive(p)?`<dt>السلسلة</dt><dd>🔥 ${streak().n?dayWord(streak().n):'لم تبدأ بعد'}</dd>`:''}
   ${p.requestedPlan&&!isActive(p)?`<dt>طلبت</dt><dd>${esc(p.requestedPlan)}${p.requestedLanguages?.length&&p.requestedPlan!=='Premium'?' · '+esc(arList(p.requestedLanguages)):''}</dd>`:''}
  </dl>${help}`;
  $('accadmin').hidden=!isAdmin();
@@ -1311,9 +1401,10 @@ async function saveAdminBooks(){
  }catch(e){$('abmsg').textContent='لم يُحفظ: '+(e.code||e.message)}
 }
 
-function fillPay(){const p=pay||{};$('pbank').value=p.bank||'بنك D360';$('pholder').value=p.holder||'';$('piban').value=p.iban||'';$('pnote').value=p.note||''}
+function fillPay(){const p=pay||{};$('pbank').value=p.bank||'بنك D360';$('pholder').value=p.holder||'';$('piban').value=p.iban||'';$('pnote').value=p.note||'';$('gStarter').value=p.gStarter||'';$('gPlus').value=p.gPlus||'';$('gPremium').value=p.gPremium||''}
 async function savePay(){
- const d={bank:$('pbank').value.trim(),holder:$('pholder').value.trim(),iban:$('piban').value.trim().toUpperCase(),note:$('pnote').value.trim()};
+ const d={bank:$('pbank').value.trim(),holder:$('pholder').value.trim(),iban:$('piban').value.trim().toUpperCase(),note:$('pnote').value.trim(),gStarter:$('gStarter').value.trim(),gPlus:$('gPlus').value.trim(),gPremium:$('gPremium').value.trim()};
+ for(const k of ['gStarter','gPlus','gPremium'])if(d[k]&&!/^https:\/\/[a-z0-9-]+\.gumroad\.com\/l\/[A-Za-z0-9_-]+/i.test(d[k])){$('pmsg').textContent='رابط Gumroad غير صالح: '+k.slice(1);return}
  if(!/^SA\d{2}[\sA-Z0-9]{10,}$/.test(d.iban.replace(/\s+/g,' '))){$('pmsg').textContent='اكتب رقم آيبان سعودي صحيح يبدأ بـ SA.';return}
  if(!d.holder){$('pmsg').textContent='اكتب اسم صاحب الحساب.';return}
  $('pmsg').textContent='جارٍ الحفظ…';
