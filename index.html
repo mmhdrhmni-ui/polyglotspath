@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polyglot Path | تعلّم اللغات</title>
+<meta name="description" content="تعلّم ١٠ لغات عالمية بدروس فيديو قائمة على المحادثة ومنهجية التكرار المتباعد. شاهد أول درس مجانًا.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Polyglot Path">
+<meta property="og:title" content="Polyglot Path | تعلّم اللغات بالمحادثة">
+<meta property="og:description" content="١٠ لغات · ٥ مستويات · ١٥٠ درس محادثة لكل لغة. شاهد أول درس مجانًا.">
+<meta property="og:url" content="https://mmhdrhmni-ui.github.io/polyglotspath/">
+<meta property="og:image" content="https://mmhdrhmni-ui.github.io/polyglotspath/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3fd8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='17' fill='%23ffc93c'/%3E%3Cpath d='M8 24c4-10 14-2 18-14' stroke='%231d3fd8' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='10' r='3.5' fill='%23ff5a3c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Sora:wght@700;800&family=Noto+Sans+JP:wght@700&family=Noto+Sans+KR:wght@700&family=Noto+Sans+SC:wght@700&display=swap" rel="stylesheet">
@@ -223,6 +234,37 @@ fieldset.f legend{padding:0;margin-bottom:8px}
 @media(max-width:900px){.whys{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.whys{grid-template-columns:minmax(0,1fr)}.wcta .btn{width:100%}}
 
+.faqs{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 18px}
+.faq summary{cursor:pointer;font:700 17px var(--fh);padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--blue2);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 16px;color:var(--mute)}
+.guar{background:#e3f7ea;color:#0e5a2f;border-radius:14px;padding:12px 16px;margin:22px 0 0;font-size:16px}
+.flinks{display:flex;gap:14px;flex-wrap:wrap}.flinks a{color:#c9cff2}
+.ltabs{grid-template-columns:repeat(3,1fr);margin-inline-end:44px}
+.legal h4{margin:16px 0 4px;font-size:16px}.legal p{margin:0 0 6px;color:var(--mute)}
+#legal{max-height:calc(100dvh - 24px);overflow:auto}
+#certbox:not(:empty){margin:0 0 14px}
+.cert{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#e3f7ea;border-radius:14px;padding:12px 14px;color:#0e5a2f;font-weight:600}
+@media(max-width:600px){.ltabs button{font-size:12.5px}}
+
+.reviews{background:var(--card)}
+.rvlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.rv{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.rv .stars{color:#f5a400;font-size:18px;letter-spacing:2px}
+.rv p{margin:0}
+.rv .who{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.rv .del{border:0;background:#ffd5cc;color:#7a1d0c;border-radius:10px;min-height:36px;padding:0 12px;font:600 13px var(--fb);cursor:pointer}
+.rvempty{background:var(--bg);border-radius:16px;padding:18px;color:var(--mute)}
+.rvform{margin-top:22px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:640px}
+.rvform:empty{display:none}
+.rvform textarea{width:100%;min-height:110px;font:16px var(--fb);padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
+.pick-stars{display:flex;gap:4px;margin:6px 0 12px}
+.pick-stars button{width:44px;height:44px;border:0;background:transparent;font-size:30px;color:#c9cde3;cursor:pointer;padding:0}
+.pick-stars button.on{color:#f5a400}
+
 /* admin */
 .admin{background:var(--card)}
 .atabs{max-width:600px;grid-template-columns:repeat(4,1fr)}
@@ -288,11 +330,10 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
    Polyglot Path
   </a>
   <nav aria-label="القائمة الرئيسية">
-   <a href="#why">لماذا نحن</a>
    <a href="#languages">اللغات</a>
    <a href="#videos">الفيديوهات</a>
-   <a href="#books">الكتب</a>
-   <a href="#plans">الباقات</a>
+   <a href="#reviews">آراء الطلاب</a>
+   <a href="#faq">الأسئلة الشائعة</a>
    <a href="#contact">تواصل معنا</a>
    <a href="#admin" id="adminlink" hidden>لوحة المدير</a>
   </nav>
@@ -307,7 +348,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  <div class="wrap">
   <div>
    <h1>تعلّم لغة جديدة، خطوة واضحة في كل مرة.</h1>
-   <p>Polyglot Path يعلّمك ١٠ لغات عالمية من خلال دروس فيديو قائمة على المحادثة، وكتب رقمية، ومجتمع تعلّم ودود.</p>
+   <p>Polyglot Path يعلّمك ١٠ لغات عالمية من خلال دروس فيديو قائمة على المحادثة ومنهجية التكرار المتباعد، مع كتب رقمية لكل لغة.</p>
    <div class="cta">
     <a class="btn sun" href="#plans">اطّلع على الباقات</a>
     <a class="btn ghost" href="#languages">اكتشف اللغات</a>
@@ -328,13 +369,13 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h2>لماذا Polyglot Path مختلف؟</h2>
   <p class="lead">لا حفظ ممل ولا دروس مثل المدرسة. تتعلّم اللغة كما يستخدمها الناس فعلًا.</p>
   <div class="whys">
-   <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1d3fd8"/><path d="M11 27c3-9 6-13 9-13s4 6 9 6" stroke="#ffc93c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="11" cy="27" r="2.5" fill="#fff"/><circle cx="20" cy="14" r="2.5" fill="#fff"/><circle cx="29" cy="20" r="2.5" fill="#fff"/></svg></span><h3>التكرار المتباعد</h3><p>منهجية مدعومة بالأبحاث العلمية: تعود إليك الكلمات والعبارات في الوقت المناسب قبل أن تنساها، فتثبت في ذاكرتك لمدة طويلة.</p></div>
+   <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1d3fd8"/><path d="M11 27c3-9 6-13 9-13s4 6 9 6" stroke="#ffc93c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="11" cy="27" r="2.5" fill="#fff"/><circle cx="20" cy="14" r="2.5" fill="#fff"/><circle cx="29" cy="20" r="2.5" fill="#fff"/></svg></span><h3>التكرار المتباعد</h3><p>منهجية مدعومة بالأبحاث العلمية، وهي أساس دروسنا: نفس العبارات والمحادثات تعود إليك في دروس لاحقة على فترات مدروسة، قبل أن تنساها، فتثبت في ذاكرتك لمدة طويلة.</p></div>
    <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff5a3c"/><rect x="9" y="11" width="15" height="11" rx="4" fill="#fff"/><rect x="16" y="18" width="15" height="11" rx="4" fill="#ffc93c"/></svg></span><h3>محادثة عملية من أول يوم</h3><p>كل درس محادثة حقيقية تسمعها وتطبّقها. لا قواعد جافة ولا تلقين، بل لغة تستخدمها في حياتك.</p></div>
    <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffc93c"/><rect x="10" y="12" width="20" height="17" rx="3" fill="#fff"/><rect x="10" y="12" width="20" height="5" rx="2" fill="#1d3fd8"/><path d="M15 23l3 3 6-6" stroke="#1d3fd8" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span><h3>درس يومي</h3><p>خطوة صغيرة كل يوم، ٣٠ دقيقة فقط، تبني عادة تعلّم ثابتة بدون ضغط.</p></div>
    <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1aa055"/><rect x="11" y="10" width="8" height="20" rx="1.5" fill="#fff"/><rect x="21" y="10" width="8" height="20" rx="1.5" fill="#ffc93c"/></svg></span><h3>أشهر الكتب العالمية</h3><p>مكتبة رقمية تضم أشهر الكتب العالمية لتعلّم كل لغة من لغاتنا، تقرؤها داخل الموقع.</p></div>
   </div>
   <div class="wcta">
-   <p><b>والنتيجة؟</b> تلاحظ تقدّمك من الدروس الأولى.</p>
+   <p><b>والنتيجة؟</b> تلاحظ تقدّمك من الدروس الأولى، و<b>نضمن لك الوصول إلى مستوى B1</b> في المحادثة والتطبيق العملي بعد إنهاء كل المستويات.</p>
    <button type="button" class="btn sun big" id="freebtn">▶ شاهد أول درس مجانًا</button>
    <span class="wsmall">بدون تسجيل · متاح في كل اللغات العشر</span>
   </div>
@@ -344,7 +385,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <section class="band" id="languages">
  <div class="wrap">
   <h2>١٠ لغات تختار منها</h2>
-  <p class="lead">اضغط على أي لغة لتعرف عدد المتحدثين بها وأهميتها. كل لغة فيها دروس فيديو كاملة ومجتمع تعلّم خاص بها.</p>
+  <p class="lead">اضغط على أي لغة لتعرف عدد المتحدثين بها وأهميتها. كل لغة فيها ٥ مستويات من دروس المحادثة.</p>
   <div class="langs" id="langs"></div>
   <div class="more"><a class="btn blue" href="#plans">اطّلع على الباقات</a></div>
  </div>
@@ -353,7 +394,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <section class="band vids" id="videos">
  <div class="wrap">
   <h2>دروس الفيديو: ٥ مستويات لكل لغة</h2>
-  <p class="lead">كل درس محادثة حقيقية، فتتعلّم الفهم والكلام من اليوم الأول. تبدأ كل لغة من المستوى ١ وتنتهي بالمستوى ٥.</p>
+  <p class="lead">كل مستوى محادثات حقيقية مع تكرار مدروس للعبارات بين الدروس، فتتعلّم الفهم والكلام من اليوم الأول. تبدأ كل لغة من المستوى ١ وتنتهي بالمستوى ٥، ومع كل مستوى تكمله تحصل على شهادة إتمام.</p>
   <ul class="vstats">
    <li><b>5</b><span>مستويات</span></li>
    <li><b>30</b><span>درسًا في كل مستوى</span></li>
@@ -369,6 +410,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
    </div>
    <div>
     <div class="lhead"><h3 id="vtitle"></h3><span id="vsum"></span></div>
+    <div id="certbox"></div>
     <div class="lgrid" id="vgrid"></div>
     <p class="pnote" id="vnote"></p>
    </div>
@@ -396,7 +438,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <div class="steps">
    <div class="step"><div class="n">1</div><h3>اختر باقتك</h3><p>لغة واحدة، أو ثلاث لغات، أو كل اللغات العشر مع Premium.</p></div>
    <div class="step"><div class="n">2</div><h3>أنشئ حسابك</h3><p>سجّل واختر لغاتك، ثم حوّل مبلغ الباقة على حسابنا البنكي وأرسل الإيصال، فنفعّل حسابك.</p></div>
-   <div class="step"><div class="n">3</div><h3>ابدأ التعلّم</h3><p>شاهد الدروس، واقرأ الكتب، وتدرّب مع المجتمع.</p></div>
+   <div class="step"><div class="n">3</div><h3>ابدأ التعلّم</h3><p>شاهد درسًا كل يوم، وكرّر المحادثات، واقرأ الكتب، ولاحظ تقدّمك.</p></div>
   </div>
  </div>
 </section>
@@ -406,12 +448,40 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h2>باقات واضحة وأسعار واضحة</h2>
   <p class="lead">الأسعار بالريال السعودي. ينتهي الاشتراك تلقائيًا عند انتهاء مدة الباقة، وباقة Premium وصولها غير محدود.</p>
   <div class="plans" id="plans-grid"></div>
+  <p class="guar">🎯 <b>ضماننا:</b> تصل إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة.</p>
   <p class="payline">💳 طريقة الدفع: تحويل بنكي على حسابنا في بنك سعودي. تظهر لك بيانات التحويل فور إنشاء حسابك، ونفعّل اشتراكك بعد وصول المبلغ.</p>
   <div class="scroll">
    <table aria-label="مقارنة الباقات">
     <thead><tr><th>المزايا</th><th>Starter</th><th>Plus</th><th>Premium</th></tr></thead>
     <tbody id="cmp"></tbody>
    </table>
+  </div>
+ </div>
+</section>
+
+<section class="band reviews" id="reviews">
+ <div class="wrap">
+  <h2>آراء طلابنا</h2>
+  <p class="lead" id="rvsum">آراء حقيقية من طلاب مشتركين في Polyglot Path.</p>
+  <div class="rvlist" id="rvlist"></div>
+  <div class="rvform" id="rvform"></div>
+ </div>
+</section>
+
+<section class="band faq" id="faq">
+ <div class="wrap">
+  <h2>الأسئلة الشائعة</h2>
+  <div class="faqs">
+   <details><summary>متى يتفعّل حسابي بعد الدفع؟</summary><p>خلال <b>12 ساعة</b> من وصول المبلغ. بعد التحويل أرسل صورة الإيصال مع إيميل حسابك إلى polyglotepath@gmail.com.</p></details>
+   <details><summary>كيف أدفع؟</summary><p>بتحويل بنكي على حسابنا في بنك سعودي. تظهر لك بيانات التحويل والمبلغ فور إنشاء حسابك.</p></details>
+   <details><summary>هل أستطيع تغيير اللغة بعد الاشتراك؟</summary><p>لا. اللغة التي تختارها عند الاشتراك ثابتة ولا يمكن تغييرها، لذلك ننصحك بمشاهدة الدرس الأول المجاني قبل أن تختار.</p></details>
+   <details><summary>ماذا أتعلّم في كل مستوى؟</summary><p>كل مستوى عبارة عن محادثات حقيقية مع تكرار مدروس للعبارات بين الدروس (التكرار المتباعد)، بدون عناوين نظرية أو قواعد جافة. 30 درسًا في كل مستوى، مدة كل درس 30 دقيقة.</p></details>
+   <details><summary>ما المستوى الذي سأصل إليه؟</summary><p>نضمن لك الوصول إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة.</p></details>
+   <details><summary>هل أحصل على شهادة؟</summary><p>نعم. عند إنهاء كل دروس المستوى تظهر لك شهادة إتمام باسمك من Polyglot Path، تحمّلها كصورة.</p></details>
+   <details><summary>هل يمكنني استرجاع المبلغ؟</summary><p>نعم، خلال <b>يومين (48 ساعة)</b> من الدفع. راسلنا على polyglotepath@gmail.com وسنعيد المبلغ بنفس طريقة الدفع. اقرأ <a href="#refund">سياسة الاسترجاع</a>.</p></details>
+   <details><summary>كم مدة الاشتراك؟</summary><p>Starter لمدة 6 أشهر، وPlus لمدة 18 شهرًا، وPremium وصول غير محدود. ينتهي الاشتراك تلقائيًا عند انتهاء مدته.</p></details>
+   <details><summary>إذا خرجت من الدرس في منتصفه، هل أبدأ من جديد؟</summary><p>لا. يحفظ الموقع الدقيقة التي توقفت عندها، ويظهرها على مربع الدرس، وعندما تعود يكمل الفيديو من نفس الدقيقة. وعندما تنهي الدرس كاملًا تظهر عليه علامة «تمت المشاهدة».</p></details>
+   <details><summary>هل أستطيع التعلّم من الجوال؟</summary><p>نعم، الموقع يعمل على الجوال والتابلت والكمبيوتر، وتقدّمك محفوظ في حسابك على كل الأجهزة.</p></details>
   </div>
  </div>
 </section>
@@ -459,7 +529,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <label class="f">اللغة<select id="avlang"></select></label>
     <label class="f">المستوى<select id="avlevel"></select></label>
    </div>
-   <p class="msg">الدرس 1 من المستوى 1 يكون مجانيًا لكل الزوار تلقائيًا. الصق رابط الفيديو لكل درس (Dailymotion أو Google Drive أو Bunny أو Vimeo أو YouTube). اترك الخانة فارغة إذا لم يجهز الدرس بعد. <b id="avcount"></b></p>
+   <p class="msg">الدرس 1 من المستوى 1 يكون مجانيًا لكل الزوار تلقائيًا. الصق رابط فيديو YouTube لكل درس (اجعل الفيديو «غير مدرج / Unlisted» وليس «خاص»، حتى يعمل داخل الموقع). اترك الخانة فارغة إذا لم يجهز الدرس بعد. <b id="avcount"></b></p>
+   <div class="arow" hidden><label class="f" style="flex:1 1 260px">Dailymotion Player ID (لتتبّع المشاهدة)<input id="dmpid" class="ltrin" placeholder="x8lr5"></label><button type="button" class="btn sm ghost" id="dmsave">احفظ</button><span class="msg" id="dmmsg" role="status"></span></div>
    <div id="avlist" class="avlist"></div>
    <div class="arow"><button type="button" class="btn blue" id="avsave">احفظ الفيديوهات</button><span class="msg" id="avmsg" role="status"></span></div>
   </div>
@@ -539,9 +610,51 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  <div class="vid" id="pbox"></div>
 </dialog>
 
+<dialog id="legal" class="wide" aria-labelledby="lgtitle">
+ <form method="dialog" class="x"><button class="close" aria-label="إغلاق">×</button></form>
+ <div class="tabs ltabs" role="tablist">
+  <button type="button" role="tab" data-lg="terms">الشروط والأحكام</button>
+  <button type="button" role="tab" data-lg="privacy">سياسة الخصوصية</button>
+  <button type="button" role="tab" data-lg="refund">سياسة الاسترجاع</button>
+ </div>
+ <div class="legal" id="lg-terms">
+  <h3 id="lgtitle">الشروط والأحكام</h3>
+  <p>آخر تحديث: ديسمبر 2026. باستخدامك موقع Polyglot Path أو اشتراكك فيه فأنت توافق على هذه الشروط.</p>
+  <h4>١. مقدّم الخدمة</h4><p>تقدّم الخدمة منصة <b>Polyglot Path</b> (polyglotpath)، المملكة العربية السعودية. للتواصل: <span class="ltr">polyglotepath@gmail.com</span>.</p>
+  <h4>٢. الخدمة</h4><p>دروس فيديو لتعلّم اللغات قائمة على المحادثة ومنهجية التكرار المتباعد، وكتب رقمية حسب الباقة، وشهادة إتمام لكل مستوى.</p>
+  <h4>٣. الباقات ومدة الاشتراك</h4><p>Starter: لغة واحدة لمدة 6 أشهر. Plus: 3 لغات مع الكتب الرقمية لمدة 18 شهرًا. Premium: كل اللغات مع الكتب بوصول غير محدود. ينتهي الاشتراك تلقائيًا عند انتهاء مدته، ولا يتجدد إلا بطلب ودفع جديد.</p>
+  <h4>٤. الدفع والتفعيل</h4><p>يتم الدفع بتحويل بنكي أو بطرق الدفع المعروضة في الموقع. يُفعَّل الحساب خلال 12 ساعة من تأكيد وصول المبلغ.</p>
+  <h4>٥. اختيار اللغة</h4><p>اللغة أو اللغات التي يختارها المشترك عند الاشتراك نهائية، ولا يمكن تغييرها بعد التفعيل.</p>
+  <h4>٦. الحساب</h4><p>الحساب شخصي ولا يجوز مشاركته مع غيرك. يحق لنا إيقاف الحساب دون استرجاع المبلغ عند مشاركة الحساب أو نشر المحتوى.</p>
+  <h4>٧. حقوق المحتوى</h4><p>جميع الدروس والكتب والمواد ملك لـ Polyglot Path أو لأصحابها، ويُمنع تحميلها أو تسجيلها أو إعادة نشرها أو بيعها بأي شكل.</p>
+  <h4>٨. ضمان المستوى</h4><p>نضمن وصول المشترك إلى مستوى B1 في المحادثة والتطبيق العملي، بشرط إكمال جميع دروس المستويات الخمسة في اللغة المشترك فيها.</p>
+  <h4>٩. الاسترجاع</h4><p>يحق للمشترك طلب استرجاع المبلغ خلال يومين (48 ساعة) من الدفع، حسب <a href="#refund">سياسة الاسترجاع</a>.</p>
+  <h4>١٠. التعديلات</h4><p>قد نعدّل هذه الشروط، ونعلن أي تعديل في هذه الصفحة. استمرارك في استخدام الموقع يعني موافقتك على الشروط المعدّلة.</p>
+ </div>
+ <div class="legal" id="lg-privacy" hidden>
+  <h3>سياسة الخصوصية</h3>
+  <p>آخر تحديث: ديسمبر 2026.</p>
+  <h4>ما البيانات التي نجمعها؟</h4><p>اسمك، وبريدك الإلكتروني، والباقة واللغات التي تختارها، وتاريخ انتهاء اشتراكك، وتقدّمك في الدروس (الدقيقة التي توقفت عندها والدروس التي أكملتها).</p>
+  <h4>لماذا نجمعها؟</h4><p>لإنشاء حسابك وتفعيل اشتراكك، ولحفظ تقدّمك وإكمال الدروس من حيث توقفت، ولإصدار شهادات الإتمام، وللتواصل معك بخصوص حسابك.</p>
+  <h4>أين تُحفظ؟</h4><p>تُحفظ بيانات الحساب لدى خدمة Firebase من Google. تُعرض الفيديوهات والكتب عبر خدمات خارجية مثل YouTube وGoogle Drive، ولكل منها سياسة خصوصية خاصة.</p>
+  <h4>بيانات الدفع</h4><p>لا نحفظ أرقام بطاقاتك أو بياناتك البنكية. نحتفظ فقط بإيصال التحويل الذي ترسله لنا لتأكيد الدفع.</p>
+  <h4>مشاركة البيانات</h4><p>لا نبيع بياناتك ولا نشاركها مع أي جهة لأغراض تسويقية.</p>
+  <h4>حقوقك</h4><p>يمكنك طلب الاطلاع على بياناتك أو تعديلها أو حذف حسابك بمراسلتنا على <span class="ltr">polyglotepath@gmail.com</span>.</p>
+ </div>
+ <div class="legal" id="lg-refund" hidden>
+  <h3>سياسة الاسترجاع</h3>
+  <p>آخر تحديث: ديسمبر 2026.</p>
+  <h4>مدة الاسترجاع</h4><p>يمكنك طلب استرجاع المبلغ كاملًا خلال <b>يومين (48 ساعة)</b> من وقت الدفع.</p>
+  <h4>كيف أطلب الاسترجاع؟</h4><p>راسلنا على <span class="ltr">polyglotepath@gmail.com</span> من الإيميل المسجّل في حسابك، مع صورة إيصال الدفع.</p>
+  <h4>طريقة الإرجاع</h4><p>نعيد المبلغ بنفس طريقة الدفع (مثلًا إلى نفس الحساب البنكي الذي حوّلت منه)، ويُلغى اشتراكك عند الاسترجاع.</p>
+  <h4>بعد مرور يومين</h4><p>لا يمكن استرجاع المبلغ بعد مرور 48 ساعة من الدفع.</p>
+ </div>
+</dialog>
+
 <footer>
  <div class="wrap">
   <span>© <span id="yr"></span> Polyglot Path · ١٠ لغات، طريق واحد.</span>
+  <nav class="flinks" aria-label="روابط قانونية"><a href="#terms">الشروط والأحكام</a><a href="#privacy">سياسة الخصوصية</a><a href="#refund">سياسة الاسترجاع</a><a href="#faq">الأسئلة الشائعة</a></nav>
   <span class="ltr">polyglotepath@gmail.com</span>
  </div>
 </footer>
@@ -594,9 +707,9 @@ $('mapsvg').innerHTML=`<defs><radialGradient id="g" cx=".5" cy=".4" r=".7"><stop
 
 /* ---------- plans ---------- */
 const ck=c=>`<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="${c}"/><path d="M5 9.3l2.6 2.6L13 6.5" stroke="#121633" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
-const FEAT={Starter:["الوصول لجميع الفيديوهات","الوصول للمجتمع"],
- Plus:["الوصول لجميع الفيديوهات","الوصول للكتب الرقمية","الوصول للمجتمع"],
- Premium:["جميع الفيديوهات لكل اللغات","جميع الكتب الرقمية لكل اللغات","الوصول لكل المجتمعات","وصول غير محدود بلا تاريخ انتهاء"]};
+const FEAT={Starter:["الوصول لجميع الفيديوهات","شهادة إتمام لكل مستوى"],
+ Plus:["الوصول لجميع الفيديوهات","الوصول للكتب الرقمية","شهادة إتمام لكل مستوى"],
+ Premium:["جميع الفيديوهات لكل اللغات","جميع الكتب الرقمية لكل اللغات","شهادة إتمام لكل مستوى","وصول غير محدود بلا تاريخ انتهاء"]};
 $('plans-grid').innerHTML=Object.entries(PLAN).map(([k,p])=>{const top=k==='Premium';return `
  <article class="plan${top?' top':''}">
   ${top?'<span class="tag">الأفضل قيمة</span>':''}
@@ -608,12 +721,12 @@ $('plans-grid').innerHTML=Object.entries(PLAN).map(([k,p])=>{const top=k==='Prem
   <button type="button" class="btn ${top?'sun':'blue'}" data-plan="${k}">اختر ${k}</button>
  </article>`}).join('');
 const rows=[["عدد اللغات","1","3","كل اللغات العشر"],["مدة الاشتراك","6 أشهر","18 شهرًا","غير محدود"],
- ["جميع الفيديوهات (5 مستويات × 30 درسًا)",1,1,1],["المجتمع",1,1,1],["الكتب الرقمية",0,1,1],["السعر (ريال)","449","749","1,999"]];
+ ["جميع الفيديوهات (5 مستويات × 30 درسًا)",1,1,1],["شهادة إتمام لكل مستوى",1,1,1],["الكتب الرقمية",0,1,1],["السعر (ريال)","449","749","1,999"]];
 $('cmp').innerHTML=rows.map(r=>`<tr><th scope="row" style="text-align:start;font-weight:600">${r[0]}</th>${r.slice(1).map(v=>
  v===1?'<td class="y" aria-label="متاح">✓</td>':v===0?'<td class="n" aria-label="غير متاح">—</td>':`<td>${v}</td>`).join('')}</tr>`).join('');
 
 /* ---------- state ---------- */
-let fb=null,user=null,profile=null,items={},loadTok=0,books=[],bookTok=0,free={},pay=null;
+let fb=null,user=null,profile=null,items={},loadTok=0,books=[],bookTok=0,free={},pay=null,site={};
 const isAdmin=()=>profile?.role==='admin';
 const expDate=p=>p?.expires?.toDate?p.expires.toDate():null;
 const isActive=p=>!!(p&&PLAN[p.plan]&&(p.plan==='Premium'||(expDate(p)&&expDate(p)>new Date())));
@@ -661,7 +774,39 @@ function drawV(){
   return `<button type="button" class="soon" data-n="${n}" aria-label="الدرس ${n}، قريبًا">${ic.soon}الدرس ${n}<small>قريبًا</small></button>`;
  }).join('');
  $('vnote').textContent=statusNote();
+ drawCert();
 }
+/* ---------- certificates ---------- */
+const levelDone=(k,l)=>Array.from({length:30},(_,i)=>prog[pkey(k,l,i+1)]).every(p=>p&&p.done);
+function drawCert(){
+ const k=KEYS[vl],box=$('certbox');
+ if(user&&levelDone(k,lv))box.innerHTML=`<div class="cert">🎓 أكملت ${AR[k]} · المستوى ${lv}! <button type="button" class="btn sm blue" id="certbtn">حمّل شهادتك</button></div>`;
+ else box.textContent='';
+}
+$('certbox').addEventListener('click',e=>{if(e.target.closest('#certbtn'))makeCert(KEYS[vl],lv)});
+async function makeCert(k,l){
+ try{await Promise.all(['800 64px Cairo','700 40px Cairo','600 26px Cairo','800 40px Sora'].map(f=>document.fonts.load(f)))}catch(e){}
+ const W=1600,H=1130,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
+ g.fillStyle='#1d3fd8';g.fillRect(0,0,W,22);g.fillRect(0,H-22,W,22);
+ g.strokeStyle='#ffc93c';g.lineWidth=6;g.strokeRect(50,60,W-100,H-120);
+ g.beginPath();g.arc(W/2,190,46,0,7);g.fillStyle='#ffc93c';g.fill();
+ g.strokeStyle='#1d3fd8';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(W/2-25,212);g.bezierCurveTo(W/2-12,160,W/2+12,215,W/2+26,165);g.stroke();
+ g.beginPath();g.arc(W/2+26,165,9,0,7);g.fillStyle='#ff5a3c';g.fill();
+ g.textAlign='center';g.direction='rtl';
+ g.fillStyle='#1d3fd8';g.font='800 40px Sora, sans-serif';g.direction='ltr';g.fillText('Polyglot Path',W/2,290);g.direction='rtl';
+ g.fillStyle='#121633';g.font='800 70px Cairo, sans-serif';g.fillText('شهادة إتمام',W/2,400);
+ g.fillStyle='#545a7a';g.font='600 30px Cairo, sans-serif';g.fillText('تشهد Polyglot Path بأن',W/2,490);
+ g.fillStyle='#1d3fd8';g.font='800 64px Cairo, sans-serif';g.fillText(String(profile?.name||user?.displayName||user?.email||'').slice(0,60),W/2,590);
+ g.fillStyle='#545a7a';g.font='600 30px Cairo, sans-serif';g.fillText(`أكمل بنجاح جميع دروس المستوى ${l} (30 درس محادثة)`,W/2,680);
+ g.fillStyle='#121633';g.font='700 46px Cairo, sans-serif';g.fillText(`في اللغة ${AR[k]}`,W/2,760);
+ const d=new Date().toLocaleDateString('ar-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+ g.fillStyle='#545a7a';g.font='600 26px Cairo, sans-serif';g.fillText('التاريخ: '+d,W/2,880);
+ g.fillStyle='#ff5a3c';g.fillRect(W/2-90,920,180,5);
+ g.fillStyle='#8a90b3';g.font='600 22px Cairo, sans-serif';g.fillText('Polyglot Path · polyglotepath@gmail.com',W/2,990);
+ c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Polyglot-Path-${k}-Level-${l}.png`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)},'image/png');
+}
+
 async function loadLessons(){
  const tok=++loadTok,k=KEYS[vl];items={};
  if(fb&&user&&canSee(k)){
@@ -784,21 +929,56 @@ let dmLib=null;
 function loadDM(){
  if(dmLib)return dmLib;
  dmLib=new Promise((res,rej)=>{
-  const s=document.createElement('script');s.src='https://geo.dailymotion.com/libs/player.js';s.async=true;
+  const s=document.createElement('script');s.src='https://geo.dailymotion.com/libs/player'+(site.dmPlayer&&/^[A-Za-z0-9]+$/.test(site.dmPlayer)?'/'+site.dmPlayer:'')+'.js';s.async=true;
   s.onload=()=>window.dailymotion?res(window.dailymotion):rej(new Error('no sdk'));
   s.onerror=()=>rej(new Error('load'));document.head.append(s);
   setTimeout(()=>rej(new Error('timeout')),10000);
  }).catch(e=>{dmLib=null;throw e});
  return dmLib;
 }
+function ytId(u){
+ try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,'');
+  if(h==='youtu.be')return x.pathname.split('/')[1]||null;
+  if(h==='youtube.com'||h==='youtube-nocookie.com')return x.searchParams.get('v')||(x.pathname.match(/\/(embed|shorts|live)\/([^/?]+)/)||[])[2]||null;
+ }catch(e){}return null;
+}
+let ytLib=null,ytPlayer=null,ytPoll=null;
+function loadYT(){
+ if(ytLib)return ytLib;
+ ytLib=new Promise((res,rej)=>{
+  if(window.YT&&window.YT.Player)return res(window.YT);
+  const prev=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=()=>{prev&&prev();res(window.YT)};
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.async=true;s.onerror=()=>rej(new Error('load'));document.head.append(s);
+  setTimeout(()=>rej(new Error('timeout')),10000);
+ }).catch(e=>{ytLib=null;throw e});
+ return ytLib;
+}
+function stopYT(){clearInterval(ytPoll);ytPoll=null;try{ytPlayer&&ytPlayer.destroy()}catch(e){}ytPlayer=null}
 function frameEl(src,title){const f=document.createElement('iframe');f.src=src;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title=title;return f}
 function openMedia(url,title,doc,key){
- const box=$('pbox');box.textContent='';box.className='vid'+(doc?' doc':'');$('ptitle').textContent=title;
+ stopYT();const box=$('pbox');box.textContent='';box.className='vid'+(doc?' doc':'');$('ptitle').textContent=title;
  trk=key?{key,last:null}:null;
  const start=startAt(key);
  const v=embed(url,doc);let el;
- const dm=!doc&&key&&dmId(url);
- if(dm){
+ const yt=!doc&&key&&ytId(url);
+ const dm=!doc&&key&&!yt&&dmId(url);
+ if(yt){
+  el=document.createElement('div');el.className='dmh';const inner=document.createElement('div');inner.id='ytp'+Date.now();el.append(inner);
+  const fallback=()=>{if(!el.isConnected)return;el.textContent='';el.append(frameEl('https://www.youtube-nocookie.com/embed/'+encodeURIComponent(yt)+'?rel=0'+(start?'&start='+start:''),title))};
+  loadYT().then(Y=>{
+   if(!inner.isConnected)return;
+   ytPlayer=new Y.Player(inner.id,{videoId:yt,host:'https://www.youtube-nocookie.com',playerVars:{start,rel:0,modestbranding:1,playsinline:1},events:{
+    onStateChange:e=>{
+     clearInterval(ytPoll);ytPoll=null;
+     if(e.data===Y.PlayerState.PLAYING)ytPoll=setInterval(()=>{try{onTime(ytPlayer.getCurrentTime(),ytPlayer.getDuration())}catch(x){}},1000);
+     else if(e.data===Y.PlayerState.ENDED){try{onTime(ytPlayer.getDuration(),ytPlayer.getDuration())}catch(x){}onEnd()}
+     else if(e.data===Y.PlayerState.PAUSED)flushProg();
+    },
+    onError:fallback}});
+  }).catch(fallback);
+ }
+ else if(dm){
   el=document.createElement('div');el.className='dmh';el.id='dmp'+Date.now();
   const fallback=()=>{if(!el.isConnected)return;el.textContent='';el.append(frameEl('https://www.dailymotion.com/embed/video/'+encodeURIComponent(dm)+(start?'?start='+start:''),title))};
   loadDM().then(D=>D.createPlayer(el.id,{video:dm,params:{startTime:start}})).then(pl=>{
@@ -821,7 +1001,7 @@ function openMedia(url,title,doc,key){
  clearInterval(window.__wmT);window.__wmT=setInterval(move,7000);
  showD($('player'));
 }
-$('player').addEventListener('close',()=>{$('pbox').textContent='';clearInterval(window.__wmT);if(trk){trk=null;flushProg();drawV()}});
+$('player').addEventListener('close',()=>{stopYT();$('pbox').textContent='';clearInterval(window.__wmT);if(trk){trk=null;flushProg();drawV()}});
 addEventListener('pagehide',()=>{if(progDirty)saveLocal()});
 $('player').addEventListener('contextmenu',e=>e.preventDefault());
 
@@ -970,7 +1150,7 @@ async function refreshProfile(){
  profile=null;
  if(fb&&user){try{const s=await fb.F.getDoc(fb.F.doc(fb.db,'users',user.uid));profile=s.exists()?s.data():null}catch(e){console.warn(e)}}
  await loadProg();
- renderAuth();loadLessons();loadBooks();
+ renderAuth();loadLessons();loadBooks();drawReviews();
 }
 let adminReady=false,students=[];
 function renderAuth(){
@@ -1005,6 +1185,13 @@ function initAdmin(){
  $('abrows').addEventListener('click',e=>{const b=e.target.closest('.del');if(b)b.closest('.bkrow').remove()});
  $('absave').addEventListener('click',saveAdminBooks);
  $('psave').addEventListener('click',savePay);
+ $('dmpid').value=site.dmPlayer||'';
+ $('dmsave').addEventListener('click',async()=>{
+  const v=$('dmpid').value.trim();
+  if(v&&!/^[A-Za-z0-9]{3,20}$/.test(v)){$('dmmsg').textContent='الرمز غير صالح.';return}
+  try{await fb.F.setDoc(fb.F.doc(fb.db,'settings','site'),{dmPlayer:v},{merge:true});site.dmPlayer=v;dmLib=null;$('dmmsg').textContent='تم الحفظ ✓'}
+  catch(e){$('dmmsg').textContent='لم يُحفظ: '+(e.code||e.message)}
+ });
  $('alist').addEventListener('change',e=>{
   const card=e.target.closest('.stu');if(!card)return;
   if(e.target.classList.contains('sp'))syncCard(card,true);
@@ -1082,7 +1269,7 @@ async function loadAdminVideos(){
  $('avmsg').textContent='جارٍ التحميل…';let it={};
  try{const s=await fb.F.getDoc(fb.F.doc(fb.db,'lessons',`${k}_${lvl}`));it=s.exists()?(s.data().items||{}):{};$('avmsg').textContent=''}
  catch(e){$('avmsg').textContent='تعذّر التحميل: '+(e.code||e.message)}
- $('avlist').innerHTML=Array.from({length:30},(_,i)=>`<label><span>الدرس ${i+1}</span><input type="url" inputmode="url" data-n="${i+1}" value="${esc(it[i+1]||'')}" placeholder="https://www.dailymotion.com/video/…"></label>`).join('');
+ $('avlist').innerHTML=Array.from({length:30},(_,i)=>`<label><span>الدرس ${i+1}</span><input type="url" inputmode="url" data-n="${i+1}" value="${esc(it[i+1]||'')}" placeholder="https://youtu.be/…"></label>`).join('');
  countAV();
 }
 function countAV(){const n=[...document.querySelectorAll('#avlist input')].filter(i=>i.value.trim()).length;$('avcount').textContent=`${n} من 30 جاهزة.`}
@@ -1133,7 +1320,67 @@ async function savePay(){
  try{await fb.F.setDoc(fb.F.doc(fb.db,'settings','payment'),d);pay=d;$('pmsg').textContent='تم الحفظ ✓ ستظهر للطلاب الآن.'}
  catch(e){$('pmsg').textContent='لم يُحفظ: '+(e.code||e.message)}
 }
+async function loadSite(){if(!fb)return;try{const s=await fb.F.getDoc(fb.F.doc(fb.db,'settings','site'));if(s.exists())site=s.data()||{}}catch(e){}}
 async function loadPay(){if(!fb)return;try{const s=await fb.F.getDoc(fb.F.doc(fb.db,'settings','payment'));if(s.exists())pay=s.data()}catch(e){}}
+
+/* ---------- reviews ---------- */
+let reviews=[],rvStars=5;
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+async function loadReviews(){
+ if(!fb)return;
+ try{const s=await fb.F.getDocs(fb.F.collection(fb.db,'reviews'));
+  reviews=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ }catch(e){console.warn(e)}
+ drawReviews();
+}
+function drawReviews(){
+ const n=reviews.length;
+ if(n){const avg=reviews.reduce((a,r)=>a+(+r.rating||0),0)/n;$('rvsum').textContent=`التقييم ${avg.toFixed(1)} من 5 · ${n===1?'رأي واحد':n===2?'رأيان':n+' '+(n<=10?'آراء':'رأيًا')} من طلاب مشتركين`}
+ else $('rvsum').textContent='آراء حقيقية من طلاب مشتركين في Polyglot Path.';
+ const adm=user&&isAdmin();
+ $('rvlist').innerHTML=n?reviews.slice(0,60).map(r=>`<article class="rv"><span class="stars" aria-label="${+r.rating||0} من 5">${starStr(Math.max(0,Math.min(5,+r.rating||0)))}</span><p>${esc(r.text)}</p><div class="who"><b>${esc(r.name||'طالب')}</b><span>${r.lang&&AR[r.lang]?esc(AR[r.lang]):''}</span>${adm||(user&&r.id===user.uid)?`<button type="button" class="del" data-rvdel="${esc(r.id)}">حذف</button>`:''}</div></article>`).join(''):'<div class="rvempty">لا توجد آراء بعد. كن أول من يكتب رأيه بعد تجربة الدروس.</div>';
+ const mine=user&&reviews.find(r=>r.id===user.uid);
+ let f='';
+ if(!user)f='<p class="msg" style="margin:0">لكتابة رأيك، <button type="button" class="forgot" data-open="signin" style="margin:0">سجّل الدخول</button> بحساب مشترك.</p>';
+ else if(!(isActive(profile)||isAdmin()))f='<p class="msg" style="margin:0">يمكن للطلاب المشتركين فقط كتابة رأيهم، حتى تبقى الآراء حقيقية.</p>';
+ else if(!isAdmin()){
+  f=`<h3 style="margin:0 0 4px">${mine?'عدّل رأيك':'اكتب رأيك'}</h3>
+  <div class="pick-stars" id="rvstars">${[1,2,3,4,5].map(i=>`<button type="button" data-st="${i}" aria-label="${i} من 5">★</button>`).join('')}</div>
+  <textarea id="rvtext" maxlength="600" placeholder="كيف كانت تجربتك مع الدروس؟"></textarea>
+  <div class="arow" style="margin:10px 0 0"><button type="button" class="btn blue" id="rvsend">انشر رأيي</button><span class="msg" id="rvmsg" role="status" style="margin:0"></span></div>`;
+ }
+ $('rvform').innerHTML=f;
+ if($('rvtext')){rvStars=mine?+mine.rating||5:5;$('rvtext').value=mine?.text||'';paintStars()}
+}
+function paintStars(){document.querySelectorAll('#rvstars [data-st]').forEach(b=>b.classList.toggle('on',+b.dataset.st<=rvStars))}
+$('rvform').addEventListener('click',async e=>{
+ const st=e.target.closest('[data-st]');if(st){rvStars=+st.dataset.st;paintStars();return}
+ if(!e.target.closest('#rvsend'))return;
+ const text=$('rvtext').value.trim(),m=$('rvmsg');
+ if(text.length<5){m.textContent='اكتب رأيك في جملة على الأقل.';return}
+ const langs=profile?.plan==='Premium'?[]:(profile?.languages||[]);
+ const data={uid:user.uid,name:String(profile?.name||user.displayName||'طالب').slice(0,60),rating:rvStars,text:text.slice(0,600),lang:langs[0]||'',createdAt:fb.F.serverTimestamp()};
+ m.textContent='جارٍ النشر…';
+ try{await fb.F.setDoc(fb.F.doc(fb.db,'reviews',user.uid),data);m.textContent='';await loadReviews();const mm=$('rvmsg');if(mm){mm.textContent='شكرًا! تم نشر رأيك ✓';mm.classList.add('ok')}}
+ catch(x){m.textContent='لم يُنشر: '+(x.code||x.message)}
+});
+$('rvlist').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-rvdel]');if(!b)return;
+ if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='تأكيد الحذف؟';setTimeout(()=>{if(b.isConnected){b.dataset.confirm='';b.textContent='حذف'}},4000);return}
+ try{await fb.F.deleteDoc(fb.F.doc(fb.db,'reviews',b.dataset.rvdel));reviews=reviews.filter(r=>r.id!==b.dataset.rvdel);drawReviews()}
+ catch(x){b.textContent='تعذّر الحذف'}
+});
+
+/* ---------- legal pages ---------- */
+function showLegal(t){
+ ['terms','privacy','refund'].forEach(n=>{$('lg-'+n).hidden=n!==t});
+ document.querySelectorAll('.ltabs [data-lg]').forEach(b=>b.setAttribute('aria-selected',b.dataset.lg===t));
+ const d=$('legal');if(!d.open)showD(d);d.scrollTop=0;
+}
+document.querySelector('.ltabs').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b)showLegal(b.dataset.lg)});
+function routeHash(){const h=location.hash.slice(1);if(['terms','privacy','refund'].includes(h))showLegal(h)}
+addEventListener('hashchange',routeHash);routeHash();
+$('legal').addEventListener('close',()=>{if(['#terms','#privacy','#refund'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 
 /* ---------- init ---------- */
 drawV();drawB();
@@ -1150,7 +1397,7 @@ try{
  const [A,Au,F]=await Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]);
  const app=A.initializeApp(CFG);
  fb={auth:Au.getAuth(app),db:F.getFirestore(app),Au,F};
- loadFree();loadPay();
+ loadFree();loadPay();loadSite();loadReviews();
  Au.onAuthStateChanged(fb.auth,u=>{user=u;refreshProfile()});
 }catch(e){console.warn('Firebase could not load',e)}
 }
