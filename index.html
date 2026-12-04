@@ -98,6 +98,14 @@ header{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
 .lgrid svg{margin-bottom:4px}
 .lgrid button.lock{opacity:.6}
 .lgrid button.soon{background:transparent;border:1px dashed #c3c9ee;cursor:default}
+.lgrid button{position:relative;overflow:hidden}
+.lgrid button.done{background:#e3f7ea}
+.lgrid button.going{background:#fff6dc}
+.lgrid .st{font-weight:700!important;font-size:12.5px!important}
+.lgrid .st.ok{color:#0e7a3c!important}.lgrid .st.go{color:#8a6200!important}
+.lgrid .pbar{position:absolute;inset-inline:0;bottom:0;height:4px;background:#f1e2b0}
+.lgrid .pbar i{display:block;height:100%;background:#ffb020}
+.vid .dmh{position:absolute;inset:0}.vid .dmh>*,.vid .dmh iframe{width:100%!important;height:100%!important;border:0}
 .pnote{font-size:14px;color:#545a7a;margin-top:18px}
 
 .books{background:var(--card)}
@@ -618,6 +626,7 @@ const vlang=$('vlang'),vlevel=$('vlevel'),vgrid=$('vgrid');
 const ic={
  play:'<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#1d3fd8"/><path d="M9 7l6 4-6 4z" fill="#fff"/></svg>',
  lock:'<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#8a90b3"/><rect x="7" y="10" width="8" height="6" rx="1.5" fill="#fff"/><path d="M8.5 10V8.5a2.5 2.5 0 0 1 5 0V10" stroke="#fff" stroke-width="1.6" fill="none"/></svg>',
+ done:'<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#1aa055"/><path d="M6.5 11.3l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
  soon:'<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="#8a90b3" stroke-width="1.6"/><path d="M11 6v5l3 2" stroke="#8a90b3" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
  book:'<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="4" width="22" height="26" rx="3" fill="#1d3fd8"/><rect x="9" y="4" width="3" height="26" fill="#14307e"/><rect x="15" y="10" width="10" height="2.5" rx="1" fill="#ffc93c"/><rect x="15" y="15" width="8" height="2" rx="1" fill="#c9d3ff"/></svg>'
 };
@@ -628,6 +637,14 @@ function statusNote(){
  if(profile&&PLAN[profile.plan])return `انتهى اشتراكك. راسلنا على ${EMAIL} للتجديد.`;
  return `حسابك بانتظار التفعيل. راسلنا على ${EMAIL} لإتمام الدفع.`;
 }
+const pkey=(k,l,n)=>`${k}_${l}_${n}`;
+const mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function lessonBtn(k,n,cls,sub){
+ const p=prog[pkey(k,lv,n)];let st='',bar='',c=cls;
+ if(p&&p.done){c+=' done';st=`<small class="st ok">✓ تمت المشاهدة</small>`}
+ else if(p&&p.t>5){c+=' going';st=`<small class="st go">◐ قيد المشاهدة · ${mmss(p.t)}</small>`;bar=`<span class="pbar"><i style="width:${Math.min(100,Math.round(100*p.t/(p.d||1)))}%"></i></span>`}
+ return `<button type="button" class="${c.trim()}" data-n="${n}" aria-label="الدرس ${n}">${p&&p.done?ic.done:ic.play}الدرس ${n}${st||`<small>${sub}</small>`}${bar}</button>`;
+}
 function drawV(){
  const k=KEYS[vl];
  vlang.innerHTML=L.map((l,i)=>`<button type="button" role="tab" aria-selected="${i===vl}" data-l="${i}">${l[1]}</button>`).join('');
@@ -637,10 +654,10 @@ function drawV(){
  $('vsum').textContent=see?`${ready} من 30 درسًا جاهزة · 30 دقيقة لكل درس`:'30 درس محادثة · 30 دقيقة لكل درس · 15 ساعة';
  vgrid.innerHTML=Array.from({length:30},(_,i)=>{
   const n=i+1;
-  if(lv===1&&n===1&&free[k]&&!(see&&items[1]))return `<button type="button" class="free" data-n="1" aria-label="الدرس 1 مجاني">${ic.play}الدرس 1<small>مجاني للجميع ▶</small></button>`;
+  if(lv===1&&n===1&&free[k]&&!(see&&items[1]))return lessonBtn(k,1,'free','مجاني للجميع ▶');
   if(!see){const why=!user?'سجّل الدخول للمشاهدة':'ليست ضمن باقتك';
    return `<button type="button" class="lock" data-n="${n}" aria-label="الدرس ${n}، ${why}">${ic.lock}الدرس ${n}<small>${why}</small></button>`}
-  if(items[n])return `<button type="button" data-n="${n}" aria-label="شغّل الدرس ${n}">${ic.play}الدرس ${n}<small>30 دقيقة · محادثة</small></button>`;
+  if(items[n])return lessonBtn(k,n,'','30 دقيقة · محادثة');
   return `<button type="button" class="soon" data-n="${n}" aria-label="الدرس ${n}، قريبًا">${ic.soon}الدرس ${n}<small>قريبًا</small></button>`;
  }).join('');
  $('vnote').textContent=statusNote();
@@ -658,10 +675,10 @@ vlevel.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){l
 vgrid.addEventListener('click',e=>{
  const b=e.target.closest('[data-n]');if(!b)return;
  const n=+b.dataset.n,k=KEYS[vl];
- if(lv===1&&n===1&&free[k]&&!(user&&canSee(k)&&items[1]))return openMedia(free[k],`${AR[k]} · المستوى 1 · الدرس 1 (مجاني)`,false);
+ if(lv===1&&n===1&&free[k]&&!(user&&canSee(k)&&items[1]))return openMedia(free[k],`${AR[k]} · المستوى 1 · الدرس 1 (مجاني)`,false,pkey(k,1,1));
  if(!user)return openAuth('signin');
  if(!canSee(k))return openAccount();
- if(items[n])openMedia(items[n],`${AR[k]} · المستوى ${lv} · الدرس ${n}`,false);
+ if(items[n])openMedia(items[n],`${AR[k]} · المستوى ${lv} · الدرس ${n}`,false,pkey(k,lv,n));
 });
 
 async function loadFree(){
@@ -673,7 +690,7 @@ $('freebtn').addEventListener('click',()=>{
  let k=KEYS[vl];
  if(!free[k]){const i=KEYS.findIndex(x=>free[x]);if(i>=0){vl=i;k=KEYS[i]}}
  lv=1;drawV();loadLessons();$('videos').scrollIntoView({behavior:'smooth'});
- if(free[k])setTimeout(()=>openMedia(free[k],`${AR[k]} · المستوى 1 · الدرس 1 (مجاني)`,false),500);
+ if(free[k])setTimeout(()=>openMedia(free[k],`${AR[k]} · المستوى 1 · الدرس 1 (مجاني)`,false,pkey(k,1,1)),500);
 });
 
 /* ---------- books ---------- */
@@ -724,12 +741,79 @@ function embed(u,doc){
  if(/\.(mp4|webm)$/i.test(x.pathname))return{t:'v',s:x.href};
  return{t:'l',s:x.href};
 }
-function openMedia(url,title,doc){
+/* ---------- watch progress ---------- */
+let prog={};
+try{prog=JSON.parse(localStorage.getItem('pp_prog')||'{}')||{}}catch(e){prog={}}
+let progDirty=false,progTimer=null,trk=null;
+function saveLocal(){try{localStorage.setItem('pp_prog',JSON.stringify(prog))}catch(e){}}
+async function flushProg(){
+ clearTimeout(progTimer);progTimer=null;
+ if(!progDirty)return;progDirty=false;saveLocal();
+ if(fb&&user){try{await fb.F.setDoc(fb.F.doc(fb.db,'progress',user.uid),{items:prog},{merge:true})}catch(e){console.warn(e)}}
+}
+async function loadProg(){
+ if(!(fb&&user))return;
+ try{const s=await fb.F.getDoc(fb.F.doc(fb.db,'progress',user.uid));const it=s.exists()?(s.data().items||{}):{};
+  for(const [k,v] of Object.entries(it)){const m=prog[k];if(!m||v.done||(!m.done&&(v.w||0)>(m.w||0)))prog[k]=v}
+  saveLocal();
+ }catch(e){console.warn(e)}
+}
+function onTime(t,d){
+ if(!trk||!(d>0)||!isFinite(t))return;
+ const p=prog[trk.key]||{t:0,d,w:0,done:false};
+ const delta=t-(trk.last==null?t:trk.last);trk.last=t;
+ if(delta>0&&delta<=3)p.w=Math.min(d,(p.w||0)+delta);
+ p.t=t;p.d=d;
+ if(!p.done&&t>=d-60&&p.w>=0.85*d)p.done=true;
+ prog[trk.key]=p;progDirty=true;
+ if(!progTimer)progTimer=setTimeout(flushProg,15000);
+}
+function onEnd(){
+ if(!trk)return;const p=prog[trk.key];
+ if(p&&p.d&&p.w>=0.85*p.d){p.done=true;p.t=p.d}
+ progDirty=true;flushProg();drawV();
+}
+function startAt(key){const p=key&&prog[key];return p&&!p.done&&p.t>5&&p.t<(p.d||1e9)-5?Math.floor(p.t-3):0}
+function dmId(u){
+ try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,'');
+  if(h==='dailymotion.com')return (x.pathname.match(/\/(?:embed\/)?video\/([A-Za-z0-9]+)/)||[])[1]||null;
+  if(h==='dai.ly')return x.pathname.split('/')[1]||null;
+ }catch(e){}return null;
+}
+let dmLib=null;
+function loadDM(){
+ if(dmLib)return dmLib;
+ dmLib=new Promise((res,rej)=>{
+  const s=document.createElement('script');s.src='https://geo.dailymotion.com/libs/player.js';s.async=true;
+  s.onload=()=>window.dailymotion?res(window.dailymotion):rej(new Error('no sdk'));
+  s.onerror=()=>rej(new Error('load'));document.head.append(s);
+  setTimeout(()=>rej(new Error('timeout')),10000);
+ }).catch(e=>{dmLib=null;throw e});
+ return dmLib;
+}
+function frameEl(src,title){const f=document.createElement('iframe');f.src=src;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title=title;return f}
+function openMedia(url,title,doc,key){
  const box=$('pbox');box.textContent='';box.className='vid'+(doc?' doc':'');$('ptitle').textContent=title;
+ trk=key?{key,last:null}:null;
+ const start=startAt(key);
  const v=embed(url,doc);let el;
- if(!v){el=document.createElement('a');el.textContent='الرابط غير صالح.'}
- else if(v.t==='f'){el=document.createElement('iframe');el.src=v.s;el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title=title}
- else if(v.t==='v'){el=document.createElement('video');el.src=v.s;el.controls=true;el.setAttribute('controlslist','nodownload')}
+ const dm=!doc&&key&&dmId(url);
+ if(dm){
+  el=document.createElement('div');el.className='dmh';el.id='dmp'+Date.now();
+  const fallback=()=>{if(!el.isConnected)return;el.textContent='';el.append(frameEl('https://www.dailymotion.com/embed/video/'+encodeURIComponent(dm)+(start?'?start='+start:''),title))};
+  loadDM().then(D=>D.createPlayer(el.id,{video:dm,params:{startTime:start}})).then(pl=>{
+   const E=window.dailymotion.events||{};
+   pl.on(E.VIDEO_TIMECHANGE||'VIDEO_TIMECHANGE',st=>onTime(st.videoTime,st.videoDuration));
+   pl.on(E.VIDEO_END||'VIDEO_END',onEnd);
+   pl.on(E.VIDEO_PAUSE||'VIDEO_PAUSE',flushProg);
+  }).catch(fallback);
+ }
+ else if(!v){el=document.createElement('a');el.textContent='الرابط غير صالح.'}
+ else if(v.t==='f'){el=frameEl(v.s,title)}
+ else if(v.t==='v'){el=document.createElement('video');el.src=v.s;el.controls=true;el.setAttribute('controlslist','nodownload');
+  if(key){const seek=()=>{if(start&&el.currentTime<1)el.currentTime=start};el.addEventListener('loadedmetadata',seek);el.addEventListener('canplay',seek,{once:true});
+   el.addEventListener('timeupdate',()=>onTime(el.currentTime,el.duration));
+   el.addEventListener('ended',onEnd);el.addEventListener('pause',flushProg)}}
  else{el=document.createElement('a');el.href=v.s;el.target='_blank';el.rel='noopener';el.textContent='افتح الملف ↗'}
  box.append(el);
  const wm=document.createElement('div');wm.className='wm';wm.textContent=(user?.email||'')+' · Polyglot Path';box.append(wm);
@@ -737,7 +821,8 @@ function openMedia(url,title,doc){
  clearInterval(window.__wmT);window.__wmT=setInterval(move,7000);
  showD($('player'));
 }
-$('player').addEventListener('close',()=>{$('pbox').textContent='';clearInterval(window.__wmT)});
+$('player').addEventListener('close',()=>{$('pbox').textContent='';clearInterval(window.__wmT);if(trk){trk=null;flushProg();drawV()}});
+addEventListener('pagehide',()=>{if(progDirty)saveLocal()});
 $('player').addEventListener('contextmenu',e=>e.preventDefault());
 
 /* ---------- dialogs ---------- */
@@ -884,6 +969,7 @@ $('liplans').addEventListener('click',()=>$('langinfo').close());
 async function refreshProfile(){
  profile=null;
  if(fb&&user){try{const s=await fb.F.getDoc(fb.F.doc(fb.db,'users',user.uid));profile=s.exists()?s.data():null}catch(e){console.warn(e)}}
+ await loadProg();
  renderAuth();loadLessons();loadBooks();
 }
 let adminReady=false,students=[];
