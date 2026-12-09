@@ -258,6 +258,8 @@ fieldset.f legend{padding:0;margin-bottom:8px}
 .rv .who{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:14px}
 .rv .del{border:0;background:#ffd5cc;color:#7a1d0c;border-radius:10px;min-height:36px;padding:0 12px;font:600 13px var(--fb);cursor:pointer}
 .rvempty{background:var(--bg);border-radius:16px;padding:18px;color:var(--mute)}
+.report{background:var(--bg)}
+.report .rvform{background:var(--card)}
 .rvform{margin-top:22px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:640px}
 .rvform:empty{display:none}
 .rvform textarea{width:100%;min-height:110px;font:16px var(--fb);padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
@@ -274,7 +276,12 @@ fieldset.f legend{padding:0;margin-bottom:8px}
 
 /* admin */
 .admin{background:var(--card)}
-.atabs{max-width:600px;grid-template-columns:repeat(4,1fr)}
+.atabs{max-width:750px;grid-template-columns:repeat(5,1fr)}
+.rp{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.rp.done{opacity:.6}
+.rp p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rp .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute)}
+.rp .acts{display:flex;gap:8px;flex-wrap:wrap}
 .paygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;max-width:900px}
 @media(max-width:600px){.paygrid{grid-template-columns:minmax(0,1fr)}}
 .paybox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
@@ -482,7 +489,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h2>الأسئلة الشائعة</h2>
   <div class="faqs">
    <details><summary>متى يتفعّل حسابي بعد الدفع؟</summary><p>خلال <b>12 ساعة</b> من إرسال إيصال التحويل على واتساب. اكتب في الرسالة الإيميل الذي سجّلت به في الموقع حتى نتعرّف على دفعتك بسرعة.</p></details>
-   <details><summary>كيف أدفع؟</summary><p>اضغط على زر الباقة التي تريدها، وسجّل حسابك (أو ادخل إليه)، فتنتقل مباشرة إلى صفحة الدفع الآمنة بالبطاقة أو Apple Pay.</p></details>
+   <details><summary>كيف أدفع؟</summary><p>اضغط على زر الباقة التي تريدها وسجّل حسابك، فتظهر لك بيانات التحويل البنكي. حوّل المبلغ، ثم أرسل صورة الإيصال على واتساب <span dir="ltr">+966 59 701 8454</span>.</p></details>
+   <details><summary>هل يمكنني تعلّم لغتين أو 3 لغات في نفس الوقت؟</summary><p>نعم، يمكنك تعلّم لغتين وحتى 3 لغات في نفس الوقت، بشرط أن تكون <b>من عائلات لغوية مختلفة</b>، مثل الإسبانية مع اليابانية مع الألمانية. أما تعلّم لغتين متقاربتين معًا، مثل <b>الإسبانية والبرتغالية</b>، فهو ممكن، لكنه سيأخذ منك وقتًا أطول لأنك ستخلط بين كلماتهما، ولذلك لا ننصح به. الأفضل أن تُتقن واحدة منهما أولًا، ثم تبدأ الأخرى.</p></details>
    <details><summary>هل أستطيع تغيير اللغة بعد الاشتراك؟</summary><p>لا. اللغة التي تختارها عند الاشتراك ثابتة ولا يمكن تغييرها، لذلك ننصحك بمشاهدة الدرس الأول المجاني قبل أن تختار.</p></details>
    <details><summary>ماذا أتعلّم في كل مستوى؟</summary><p>كل مستوى عبارة عن محادثات حقيقية مع تكرار مدروس للعبارات بين الدروس (التكرار المتباعد)، بدون عناوين نظرية أو قواعد جافة. 30 درسًا في كل مستوى، مدة كل درس 30 دقيقة.</p></details>
    <details><summary>ما المستوى الذي سأصل إليه؟</summary><p>نضمن لك الوصول إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة.</p></details>
@@ -492,6 +500,26 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
    <details><summary>إذا خرجت من الدرس في منتصفه، هل أبدأ من جديد؟</summary><p>لا. يحفظ الموقع الدقيقة التي توقفت عندها، ويظهرها على مربع الدرس، وعندما تعود يكمل الفيديو من نفس الدقيقة. وعندما تنهي الدرس كاملًا تظهر عليه علامة «تمت المشاهدة».</p></details>
    <details><summary>هل أستطيع التعلّم من الجوال؟</summary><p>نعم، الموقع يعمل على الجوال والتابلت والكمبيوتر، وتقدّمك محفوظ في حسابك على كل الأجهزة.</p></details>
   </div>
+ </div>
+</section>
+
+<section class="band report" id="report">
+ <div class="wrap">
+  <h2>البلاغات</h2>
+  <p class="lead">واجهت مشكلة في فيديو، أو في حسابك، أو في الدفع؟ أو عندك شكوى أو اقتراح؟ أرسل بلاغك هنا، وسنراجعه ونرد عليك في أقرب وقت.</p>
+  <form class="rvform" id="rpform" novalidate style="display:block">
+   <label class="f">نوع البلاغ<select id="rptype">
+    <option value="video">مشكلة في فيديو أو درس</option>
+    <option value="tech">مشكلة تقنية في الموقع</option>
+    <option value="account">مشكلة في الحساب أو تسجيل الدخول</option>
+    <option value="payment">مشكلة في الدفع أو التفعيل</option>
+    <option value="complaint">شكوى</option>
+    <option value="other">اقتراح أو أخرى</option>
+   </select></label>
+   <label class="f">اشرح المشكلة<textarea id="rptext" maxlength="1000" placeholder="مثال: الدرس 5 من المستوى 1 في الإسبانية لا يعمل."></textarea></label>
+   <label class="f">إيميلك أو رقم واتساب (للرد عليك)<input id="rpcontact" maxlength="120" class="ltrin" dir="ltr"></label>
+   <div class="arow" style="margin:6px 0 0"><button type="submit" class="btn blue" id="rpsend">أرسل البلاغ</button><span class="msg" id="rpmsg" role="status" style="margin:0"></span></div>
+  </form>
  </div>
 </section>
 
@@ -513,6 +541,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
    <span class="addr" dir="ltr">+966 59 701 8454</span>
    <div class="row">
     <a class="btn wa" href="https://wa.me/966597018454" target="_blank" rel="noopener">راسلنا على واتساب</a>
+    <a class="btn ghost" href="#report">أرسل بلاغًا</a>
    </div>
   </div>
  </div>
@@ -527,6 +556,12 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
    <button type="button" role="tab" data-at="videos" aria-selected="false">الفيديوهات</button>
    <button type="button" role="tab" data-at="books" aria-selected="false">الكتب</button>
    <button type="button" role="tab" data-at="pay" aria-selected="false">الدفع</button>
+   <button type="button" role="tab" data-at="reports" aria-selected="false">البلاغات <span id="rpcount"></span></button>
+  </div>
+
+  <div id="a-reports" hidden>
+   <div class="arow"><label class="f">عرض<select id="rpfilter"><option value="new">الجديدة فقط</option><option value="all">الكل</option></select></label><button type="button" class="btn sm blue" id="rpreload">تحديث</button></div>
+   <div id="rplist" class="alist"></div>
   </div>
 
   <div id="a-students">
@@ -681,7 +716,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <footer>
  <div class="wrap">
   <span>© <span id="yr"></span> Polyglot Path · ١٠ لغات، طريق واحد.</span>
-  <nav class="flinks" aria-label="روابط قانونية"><a href="#terms">الشروط والأحكام</a><a href="#privacy">سياسة الخصوصية</a><a href="#refund">سياسة الاسترجاع</a><a href="#faq">الأسئلة الشائعة</a></nav>
+  <nav class="flinks" aria-label="روابط قانونية"><a href="#terms">الشروط والأحكام</a><a href="#privacy">سياسة الخصوصية</a><a href="#refund">سياسة الاسترجاع</a><a href="#faq">الأسئلة الشائعة</a><a href="#report">البلاغات</a></nav>
   <span class="ltr">polyglotepath@gmail.com · <a href="https://wa.me/966597018454" style="color:inherit">WhatsApp +966 59 701 8454</a></span>
  </div>
 </footer>
@@ -1254,7 +1289,7 @@ let adminReady=false,students=[];
 function renderAuth(){
  $('signbtn').textContent=user?'حسابي':'تسجيل الدخول';
  const adm=!!user&&isAdmin();
- $('adminlink').hidden=!adm;$('admin').hidden=!adm;
+ $('adminlink').hidden=!adm;$('admin').hidden=!adm;fillReportContact();
  if(adm&&!adminReady)initAdmin();
 }
 
@@ -1267,7 +1302,8 @@ function initAdmin(){
  document.querySelector('.atabs').addEventListener('click',e=>{
   const t=e.target.closest('[data-at]');if(!t)return;
   document.querySelectorAll('.atabs [data-at]').forEach(x=>x.setAttribute('aria-selected',x===t));
-  ['students','videos','books','pay'].forEach(n=>$('a-'+n).hidden=t.dataset.at!==n);
+  ['students','videos','books','pay','reports'].forEach(n=>$('a-'+n).hidden=t.dataset.at!==n);
+  if(t.dataset.at==='reports')loadReports();
   if(t.dataset.at==='pay')fillPay();
   if(t.dataset.at==='videos')loadAdminVideos();
   if(t.dataset.at==='books')loadAdminBooks();
@@ -1283,6 +1319,10 @@ function initAdmin(){
  $('abrows').addEventListener('click',e=>{const b=e.target.closest('.del');if(b)b.closest('.bkrow').remove()});
  $('absave').addEventListener('click',saveAdminBooks);
  $('psave').addEventListener('click',savePay);
+ $('rpreload').addEventListener('click',loadReports);
+ $('rpfilter').addEventListener('change',drawReports);
+ $('rplist').addEventListener('click',reportAction);
+ loadReports();
  $('dmpid').value=site.dmPlayer||'';
  $('dmsave').addEventListener('click',async()=>{
   const v=$('dmpid').value.trim();
@@ -1468,6 +1508,50 @@ $('rvlist').addEventListener('click',async e=>{
  try{await fb.F.deleteDoc(fb.F.doc(fb.db,'reviews',b.dataset.rvdel));reviews=reviews.filter(r=>r.id!==b.dataset.rvdel);drawReviews()}
  catch(x){b.textContent='تعذّر الحذف'}
 });
+
+/* ---------- reports ---------- */
+const RPT={video:'مشكلة في فيديو',tech:'مشكلة تقنية',account:'الحساب',payment:'الدفع والتفعيل',complaint:'شكوى',other:'اقتراح / أخرى'};
+let reports=[];
+function fillReportContact(){const c=$('rpcontact');if(c&&!c.value&&user?.email)c.value=user.email}
+$('rpform').addEventListener('submit',async e=>{
+ e.preventDefault();const m=$('rpmsg');m.classList.remove('ok');
+ const type=$('rptype').value,text=$('rptext').value.trim(),contact=$('rpcontact').value.trim();
+ if(text.length<5){m.textContent='اشرح المشكلة في جملة على الأقل.';return}
+ if(!user&&contact.length<5){m.textContent='اكتب إيميلك أو رقم واتساب حتى نرد عليك.';return}
+ if(!fb){m.textContent='تعذّر الاتصال الآن. راسلنا على واتساب.';return}
+ const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ const data={type,text:text.slice(0,1000),contact:(contact||user?.email||'').slice(0,120),uid:user?.uid||'',name:String(profile?.name||user?.displayName||'').slice(0,60),status:'new',createdAt:fb.F.serverTimestamp()};
+ const btn=$('rpsend');btn.disabled=true;m.textContent='جارٍ الإرسال…';
+ try{await fb.F.setDoc(fb.F.doc(fb.db,'reports',id),data);$('rptext').value='';m.textContent='شكرًا! وصلنا بلاغك ✓ سنراجعه ونرد عليك قريبًا.';m.classList.add('ok')}
+ catch(x){m.textContent='لم يُرسل: '+(x.code||x.message)+'. راسلنا على واتساب.'}
+ finally{btn.disabled=false}
+});
+async function loadReports(){
+ if(!fb||!isAdmin())return;$('rplist').innerHTML='<p class="msg">جارٍ التحميل…</p>';
+ try{const s=await fb.F.getDocs(fb.F.collection(fb.db,'reports'));
+  reports=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ }catch(e){$('rplist').innerHTML='<p class="msg">تعذّر التحميل: '+esc(e.code||e.message)+'. تأكد أنك نشرت قواعد Firestore الجديدة.</p>';return}
+ drawReports();
+}
+function drawReports(){
+ const open=reports.filter(r=>r.status!=='done').length;
+ $('rpcount').textContent=open?`(${open})`:'';
+ const list=$('rpfilter').value==='new'?reports.filter(r=>r.status!=='done'):reports;
+ $('rplist').innerHTML=list.length?list.map(r=>{
+  const d=r.createdAt?.toDate?r.createdAt.toDate():null,c=String(r.contact||''),wa=c.replace(/\D/g,'');
+  const reply=/@/.test(c)?`<a class="btn sm ghost" href="mailto:${esc(c)}?subject=${encodeURIComponent('رد على بلاغك - Polyglot Path')}">رد بالإيميل</a>`:wa.length>=9?`<a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/${wa}">رد على واتساب</a>`:'';
+  return `<article class="rp${r.status==='done'?' done':''}"><div class="meta"><span class="badge ${r.status==='done'?'on':'wait'}">${r.status==='done'?'تم الحل':'جديد'}</span><b>${esc(RPT[r.type]||r.type)}</b><span>${d?esc(d.toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})):''}</span></div>
+  <p>${esc(r.text)}</p>
+  <div class="meta"><span>${esc(r.name||'زائر')}</span><span dir="ltr">${esc(c)}</span></div>
+  <div class="acts">${reply}<button type="button" class="btn sm ghost" data-rpdone="${esc(r.id)}">${r.status==='done'?'أعِده جديدًا':'تم الحل ✓'}</button><button type="button" class="btn sm ghost" data-rpdel="${esc(r.id)}">حذف</button></div></article>`}).join(''):'<p class="msg">لا توجد بلاغات.</p>';
+}
+async function reportAction(e){
+ const d=e.target.closest('[data-rpdone]'),x=e.target.closest('[data-rpdel]');
+ if(d){const r=reports.find(q=>q.id===d.dataset.rpdone);if(!r)return;const st=r.status==='done'?'new':'done';
+  try{await fb.F.updateDoc(fb.F.doc(fb.db,'reports',r.id),{status:st});r.status=st;drawReports()}catch(err){d.textContent='تعذّر'}return}
+ if(x){if(x.dataset.confirm!=='1'){x.dataset.confirm='1';x.textContent='تأكيد الحذف؟';setTimeout(()=>{if(x.isConnected){x.dataset.confirm='';x.textContent='حذف'}},4000);return}
+  try{await fb.F.deleteDoc(fb.F.doc(fb.db,'reports',x.dataset.rpdel));reports=reports.filter(q=>q.id!==x.dataset.rpdel);drawReports()}catch(err){x.textContent='تعذّر الحذف'}}
+}
 
 /* ---------- legal pages ---------- */
 function showLegal(t){
