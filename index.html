@@ -9,8 +9,8 @@
 <meta property="og:site_name" content="Polyglot Path">
 <meta property="og:title" content="Polyglot Path | تعلّم اللغات بالمحادثة">
 <meta property="og:description" content="١٠ لغات · ٥ مستويات · ١٥٠ درس محادثة لكل لغة. شاهد أول درس مجانًا.">
-<meta property="og:url" content="https://mmhdrhmni-ui.github.io/polyglotspath/">
-<meta property="og:image" content="https://mmhdrhmni-ui.github.io/polyglotspath/og.png">
+<meta property="og:url" content="https://polyglot-path.com/">
+<meta property="og:image" content="https://polyglot-path.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d3fd8">
@@ -142,6 +142,8 @@ header{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
 .plan.top{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 20px 50px -20px rgba(29,63,216,.6)}
 .plan h3{font-family:Sora,sans-serif;direction:ltr;text-align:right}
 .tag{position:absolute;top:-14px;inset-inline-start:28px;background:var(--coral);color:#fff;font:700 13px var(--fh);padding:3px 12px;border-radius:999px}
+.tag.pop{background:var(--sun);color:#121633}
+.plan.popular{border:2px solid var(--sun);box-shadow:0 18px 40px -22px rgba(255,201,60,.9)}
 .plan .langcount{font-weight:600;color:var(--blue2);margin-top:6px}
 .plan.top .langcount{color:var(--sun)}
 .price{margin:20px 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -774,8 +776,8 @@ const FEAT={Starter:["الوصول لجميع الفيديوهات","شهادة 
  Plus:["الوصول لجميع الفيديوهات","الوصول للكتب الرقمية","شهادة إتمام لكل مستوى"],
  Premium:["جميع الفيديوهات لكل اللغات","جميع الكتب الرقمية لكل اللغات","شهادة إتمام لكل مستوى","وصول غير محدود بلا تاريخ انتهاء"]};
 $('plans-grid').innerHTML=Object.entries(PLAN).map(([k,p])=>{const top=k==='Premium';return `
- <article class="plan${top?' top':''}">
-  ${top?'<span class="tag">الأفضل قيمة</span>':''}
+ <article class="plan${top?' top':k==='Plus'?' popular':''}">
+  ${top?'<span class="tag">الأفضل قيمة</span>':k==='Plus'?'<span class="tag pop">⭐ الخطة الأشهر</span>':''}
   <h3>${k}</h3>
   <div class="langcount">${p.langs}</div>
   <div class="price"><b>${p.price}</b><span>ريال</span></div>
@@ -872,7 +874,7 @@ function drawV(){
  drawCert();drawStreak();
 }
 /* ---------- daily reminder ---------- */
-const SITE_URL='https://mmhdrhmni-ui.github.io/polyglotspath/';
+const SITE_URL='https://polyglot-path.com/';
 function rmStart(){const [h,m]=($('rmtime').value||'20:00').split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);if(d<new Date())d.setDate(d.getDate()+1);return d}
 const icsDate=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
 function syncGcal(){
