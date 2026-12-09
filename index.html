@@ -811,7 +811,7 @@ function drawV(){
  vlevel.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="tab" aria-selected="${n===lv}" data-v="${n}"><span>المستوى ${n}</span><small>30 درسًا</small></button>`).join('');
  $('vtitle').textContent=`${AR[k]} · المستوى ${lv}`;
  const see=user&&canSee(k),ready=Object.values(items).filter(Boolean).length;
- $('vsum').textContent=see?`${ready} من 30 درسًا جاهزة · 30 دقيقة لكل درس`:'30 درس محادثة · 30 دقيقة لكل درس · 15 ساعة';
+ $('vsum').textContent=see&&isAdmin()?`${ready} من 30 درسًا مضافة · 30 دقيقة لكل درس`:'30 درس محادثة · 30 دقيقة لكل درس · 15 ساعة';
  vgrid.innerHTML=Array.from({length:30},(_,i)=>{
   const n=i+1;
   if(lv===1&&n===1&&free[k]&&!(see&&items[1]))return lessonBtn(k,1,'free','مجاني للجميع ▶');
@@ -823,7 +823,8 @@ function drawV(){
    const p=prog[pkey(k,lv,n)];
    return lessonBtn(k,n,i===mx&&!(p&&p.done)&&!isAdmin()?'today':'',i===mx&&!isAdmin()?'درس اليوم ▶':'30 دقيقة · محادثة');
   }
-  return `<button type="button" class="soon" data-n="${n}" aria-label="الدرس ${n}، قريبًا">${ic.soon}الدرس ${n}<small>قريبًا</small></button>`;
+  if(isAdmin())return `<button type="button" class="soon" data-n="${n}" aria-label="الدرس ${n}، لم يُضف بعد">${ic.soon}الدرس ${n}<small>لم يُضف بعد</small></button>`;
+  return `<button type="button" class="lock day" data-n="${n}" aria-label="الدرس ${n}، مغلق">${ic.lock}الدرس ${n}<small>🔒 مغلق</small></button>`;
  }).join('');
  $('vnote').textContent=statusNote();
  drawCert();drawStreak();
@@ -904,7 +905,7 @@ vgrid.addEventListener('click',e=>{
   const i=(lv-1)*30+n,mx=isAdmin()?999:unlockedMax(k);
   if(i>mx){$('vnote').textContent=i===mx+1&&prog[seqKey(k,i-1)]?.done?'أحسنت! أنهيت درس اليوم. الدرس التالي يُفتح غدًا 🔥':'الدروس تُفتح درسًا كل يوم بالترتيب. أكمل الدرس المفتوح أولًا.';return}
   openMedia(items[n],`${AR[k]} · المستوى ${lv} · الدرس ${n}`,false,pkey(k,lv,n));
- }
+ }else if(!isAdmin())$('vnote').textContent='هذا الدرس مغلق حاليًا. الدروس تُفتح درسًا كل يوم بالترتيب.';
 });
 
 async function loadFree(){
