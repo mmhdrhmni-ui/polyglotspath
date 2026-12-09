@@ -771,7 +771,7 @@ stage.hidden=false;document.getElementById('ghint').hidden=false;fb.hidden=true;
 
 const LANGS=[
  {k:'es',ar:'الإسبانية',w:'Hola',r:'أولا',m:'مرحبًا',lang:'es-ES',lon:-3.7,lat:40.4,ids:[724]},
- {k:'pt',ar:'البرتغالية',w:'Olá',r:'أولا',m:'مرحبًا',lang:'pt-BR',lon:-47.9,lat:-15.8,ids:[76,620]},
+ {k:'pt',ar:'البرتغالية - البرازيلية',w:'Olá',r:'أولا',m:'مرحبًا',lang:'pt-BR',lon:-47.9,lat:-15.8,ids:[76]},
  {k:'it',ar:'الإيطالية',w:'Ciao',r:'تشاو',m:'أهلًا',lang:'it-IT',lon:12.5,lat:41.9,ids:[380]},
  {k:'fr',ar:'الفرنسية',w:'Bonjour',r:'بونجور',m:'مرحبًا / صباح الخير',lang:'fr-FR',lon:2.35,lat:48.85,ids:[250]},
  {k:'de',ar:'الألمانية',w:'Hallo',r:'هالو',m:'مرحبًا',lang:'de-DE',lon:13.4,lat:52.5,ids:[276]},
@@ -779,7 +779,7 @@ const LANGS=[
  {k:'tr',ar:'التركية',w:'Merhaba',r:'مرحبا',m:'مرحبًا',lang:'tr-TR',lon:32.85,lat:39.93,ids:[792]},
  {k:'ko',ar:'الكورية',w:'안녕하세요',r:'أنيونغ هاسيو',m:'مرحبًا',lang:'ko-KR',lon:126.98,lat:37.57,ids:[410]},
  {k:'ja',ar:'اليابانية',w:'こんにちは',r:'كونيتشيوا',m:'مرحبًا',lang:'ja-JP',lon:139.7,lat:35.7,ids:[392]},
- {k:'zh',ar:'الصينية',w:'你好',r:'ني هاو',m:'مرحبًا',lang:'zh-CN',lon:116.4,lat:39.9,ids:[156]}
+ {k:'zh',ar:'الصينية - الماندرين',w:'你好',r:'ني هاو',m:'مرحبًا',lang:'zh-CN',lon:116.4,lat:39.9,ids:[156]}
 ];
 const HL=new Set(LANGS.flatMap(l=>l.ids));
 const cv=document.getElementById('globe'),ctx=cv.getContext('2d'),wrap=document.getElementById('gbubbles');
@@ -937,9 +937,9 @@ const EMAIL='polyglotepath@gmail.com';
 const WA='966597018454';
 /* key (stored in database), Arabic name, native name, hello */
 const L=[
- ["Spanish","الإسبانية","Español","Hola"],["Portuguese","البرتغالية","Português","Olá"],["Italian","الإيطالية","Italiano","Ciao"],
+ ["Spanish","الإسبانية","Español","Hola"],["Portuguese","البرتغالية - البرازيلية","Português do Brasil","Olá"],["Italian","الإيطالية","Italiano","Ciao"],
  ["French","الفرنسية","Français","Bonjour"],["German","الألمانية","Deutsch","Hallo"],["Russian","الروسية","Русский","Привет"],
- ["Turkish","التركية","Türkçe","Merhaba"],["Korean","الكورية","한국어","안녕"],["Japanese","اليابانية","日本語","こんにちは"],["Chinese","الصينية","中文","你好"]
+ ["Turkish","التركية","Türkçe","Merhaba"],["Korean","الكورية","한국어","안녕"],["Japanese","اليابانية","日本語","こんにちは"],["Chinese","الصينية - الماندرين","普通话","你好"]
 ];
 const KEYS=L.map(l=>l[0]);
 const AR=Object.fromEntries(L.map(l=>[l[0],l[1]]));
@@ -958,7 +958,7 @@ const langBoxes=(name,checked=[],dis=false)=>L.map(([k,ar])=>`<label><input type
 
 /* ---------- languages ---------- */
 $('langs').innerHTML=L.map(([k,ar,nat,hi],i)=>
- `<button type="button" class="lang" data-li="${i}" aria-label="عن اللغة ${ar}"><span class="hi">${hi}</span><h3>${ar}</h3><span class="native">${nat}</span><span class="more-l">تعرّف على ${ar} ←</span></button>`).join('');
+ `<button type="button" class="lang" data-li="${i}" aria-label="عن اللغة ${ar}"><span class="hi">${hi}</span><h3>${ar}</h3><span class="native">${nat}</span><span class="more-l">تعرّف على اللغة ←</span></button>`).join('');
 
 /* hero map (fallback when the globe can't load) */
 window.drawOldMap=()=>{
