@@ -75,6 +75,32 @@ header{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
 .walker{animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
 
+/* hero globe */
+.gwrap{padding-bottom:clamp(24px,4vw,48px)}
+.gwrap .map[hidden],.stage[hidden],.ghint[hidden]{display:none}
+.stage{position:relative;width:100%;max-width:600px;aspect-ratio:1;margin-inline:auto;user-select:none;-webkit-user-select:none}
+.stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.stage canvas:active{cursor:grabbing}
+.halo{position:absolute;inset:4%;border-radius:50%;box-shadow:0 0 90px 10px rgba(120,160,255,.45);pointer-events:none}
+.bubbles{position:absolute;inset:0;pointer-events:none}
+.bub{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:auto;cursor:pointer;background:#fff;color:#121633;border:0;border-radius:16px;padding:7px 12px 8px;font:700 17px var(--fg);white-space:nowrap;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);transition:opacity .25s;display:flex;align-items:center;gap:6px}
+.bub::after{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.bub .spk{font-size:13px;opacity:.55}
+.bub.on{background:var(--sun)}
+.bub.on::after{border-top-color:var(--sun)}
+.bub.talk{animation:pop .5s}
+@keyframes pop{30%{scale:1.18}}
+.gdot{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(255,201,60,.35);pointer-events:none}
+.gcard{position:absolute;inset-inline:6%;bottom:2%;background:rgba(10,20,80,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 16px;display:flex;gap:14px;align-items:center;transition:opacity .3s,translate .3s;color:#fff}
+.gcard.hide{opacity:0;translate:0 10px;pointer-events:none}
+.gcard .big{font:800 26px var(--fg);color:var(--sun);direction:ltr}
+.gcard .t{font-size:14px;color:#dfe5ff;line-height:1.6}
+.gcard .t b{color:#fff;font-family:var(--fh);font-size:16px}
+.gcard .warn{color:#ffd27a;font-size:13px}
+.gcard .again{margin-inline-start:auto;flex:none;background:var(--sun);color:#121633;border:0;border-radius:999px;width:42px;height:42px;font-size:18px;cursor:pointer}
+.ghint{text-align:center;color:#c9d3ff;font-size:14px;margin:10px 0 0}
+@media(max-width:900px){.stage{max-width:460px}.bub{font-size:15px;padding:6px 10px 7px}.gcard{position:relative;inset:auto;margin:-24px 4% 0}}
+
 /* languages */
 .langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .lang{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:2px;font:inherit;color:inherit;text-align:start;cursor:pointer;transition:transform .15s,border-color .15s}
@@ -377,7 +403,16 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <li><b>449</b><span>ريال تبدأ منها الأسعار</span></li>
    </ul>
   </div>
-  <div class="map" aria-hidden="true"><svg viewBox="0 0 700 600" id="mapsvg"></svg></div>
+  <div class="gwrap">
+   <div class="stage" id="gstage" hidden>
+    <div class="halo"></div>
+    <canvas id="globe" aria-label="كرة أرضية تدور، عليها تحيات بعشر لغات"></canvas>
+    <div class="bubbles" id="gbubbles"></div>
+    <div class="gcard hide" id="gcard" role="status" aria-live="polite"><div class="big" id="gbig"></div><div class="t" id="gtxt"></div></div>
+   </div>
+   <p class="ghint" id="ghint" hidden>اسحب الكرة لتديرها · المس الفقاعة لتسمع النطق 🔊</p>
+   <div class="map" id="gfallback" aria-hidden="true"><svg viewBox="0 0 700 600" id="mapsvg"></svg></div>
+  </div>
  </div>
 </section>
 
@@ -723,6 +758,178 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script>
+/* ---------- hero globe: greetings in 10 languages, tap to hear ---------- */
+(function(){
+const stage=document.getElementById('gstage'),fb=document.getElementById('gfallback');
+const fail=()=>{window.globeFailed=true;if(window.drawOldMap)window.drawOldMap();};
+if(!window.d3||!d3.geoOrthographic||!window.topojson||!stage){fail();return}
+stage.hidden=false;document.getElementById('ghint').hidden=false;fb.hidden=true;
+
+const LANGS=[
+ {k:'es',ar:'الإسبانية',w:'Hola',r:'أولا',m:'مرحبًا',lang:'es-ES',lon:-3.7,lat:40.4,ids:[724]},
+ {k:'pt',ar:'البرتغالية',w:'Olá',r:'أولا',m:'مرحبًا',lang:'pt-BR',lon:-47.9,lat:-15.8,ids:[76,620]},
+ {k:'it',ar:'الإيطالية',w:'Ciao',r:'تشاو',m:'أهلًا',lang:'it-IT',lon:12.5,lat:41.9,ids:[380]},
+ {k:'fr',ar:'الفرنسية',w:'Bonjour',r:'بونجور',m:'مرحبًا / صباح الخير',lang:'fr-FR',lon:2.35,lat:48.85,ids:[250]},
+ {k:'de',ar:'الألمانية',w:'Hallo',r:'هالو',m:'مرحبًا',lang:'de-DE',lon:13.4,lat:52.5,ids:[276]},
+ {k:'ru',ar:'الروسية',w:'Привет',r:'بريفيت',m:'مرحبًا',lang:'ru-RU',lon:37.6,lat:55.75,ids:[643]},
+ {k:'tr',ar:'التركية',w:'Merhaba',r:'مرحبا',m:'مرحبًا',lang:'tr-TR',lon:32.85,lat:39.93,ids:[792]},
+ {k:'ko',ar:'الكورية',w:'안녕하세요',r:'أنيونغ هاسيو',m:'مرحبًا',lang:'ko-KR',lon:126.98,lat:37.57,ids:[410]},
+ {k:'ja',ar:'اليابانية',w:'こんにちは',r:'كونيتشيوا',m:'مرحبًا',lang:'ja-JP',lon:139.7,lat:35.7,ids:[392]},
+ {k:'zh',ar:'الصينية',w:'你好',r:'ني هاو',m:'مرحبًا',lang:'zh-CN',lon:116.4,lat:39.9,ids:[156]}
+];
+const HL=new Set(LANGS.flatMap(l=>l.ids));
+const cv=document.getElementById('globe'),ctx=cv.getContext('2d'),wrap=document.getElementById('gbubbles');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let countries=null,size=0,dpr=1,rot=[-20,-18],dragging=false,moved=0,last=null,vel=0,active=null,idle=0,target=null,running=true;
+const proj=d3.geoOrthographic().clipAngle(90).precision(.5);
+const path=d3.geoPath(proj,ctx),grat=d3.geoGraticule10();
+
+/* ---- speech: called directly inside the tap, so phones allow the sound ---- */
+const SS=window.speechSynthesis;let utter=null,voices=[];
+const loadVoices=()=>{try{voices=SS?SS.getVoices():[]}catch(e){}};
+if(SS){loadVoices();if('onvoiceschanged' in SS)SS.onvoiceschanged=loadVoices}
+function speak(l){
+ if(!SS||!window.SpeechSynthesisUtterance){warn('المتصفح لا يدعم النطق. جرّب Chrome أو Safari.');return}
+ try{
+  if(SS.speaking||SS.pending)SS.cancel();
+  SS.resume();
+  const u=new SpeechSynthesisUtterance(l.w);
+  u.lang=l.lang;u.rate=.8;u.pitch=1;u.volume=1;
+  if(!voices.length)loadVoices();
+  const low=l.lang.toLowerCase(),two=low.slice(0,2);
+  const v=voices.find(x=>(x.lang||'').replace('_','-').toLowerCase()===low)||voices.find(x=>(x.lang||'').toLowerCase().startsWith(two));
+  if(v)u.voice=v;
+  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')warn('لم يشتغل الصوت. ارفع صوت الجهاز وأوقف الوضع الصامت، ثم اضغط 🔊.')};
+  utter=u;// keep a reference so the browser doesn't drop it
+  SS.speak(u);
+  // some Chrome versions pause long-idle speech: nudge it
+  setTimeout(()=>{try{if(SS.paused)SS.resume()}catch(e){}},250);
+ }catch(e){warn('لم يشتغل الصوت على هذا الجهاز.')}
+}
+function warn(t){const w=document.querySelector('#gtxt .warn');if(w)w.textContent=t}
+
+/* ---- bubbles ---- */
+const els=LANGS.map(l=>{
+ const b=document.createElement('button');b.type='button';b.className='bub';b.lang=l.lang.slice(0,2);
+ b.setAttribute('aria-label',`${l.ar}: ${l.w}، اضغط لسماع النطق`);
+ b.innerHTML=`${l.w}<span class="spk" aria-hidden="true">🔊</span>`;
+ b.addEventListener('click',e=>{e.stopPropagation();select(l,true)});
+ const d=document.createElement('span');d.className='gdot';
+ wrap.append(d,b);return{l,b,d};
+});
+function select(l,sound){
+ active=l.k;idle=0;
+ els.forEach(e=>e.b.classList.toggle('on',e.l.k===l.k));
+ const b=els.find(e=>e.l.k===l.k).b;
+ if(sound){b.classList.remove('talk');void b.offsetWidth;b.classList.add('talk')}
+ document.getElementById('gbig').textContent=l.w;
+ document.getElementById('gtxt').innerHTML=`<b>${l.ar}</b><br>تُنطق «${l.r}»، ومعناها: ${l.m}<div class="warn"></div>`;
+ const c=document.getElementById('gcard');c.classList.remove('hide');
+ let again=c.querySelector('.again');
+ if(!again){again=document.createElement('button');again.type='button';again.className='again';again.textContent='🔊';c.appendChild(again);
+  again.addEventListener('click',()=>{const L=LANGS.find(x=>x.k===active);if(L)speak(L)})}
+ again.setAttribute('aria-label','استمع إلى '+l.w);
+ target=[-l.lon,-Math.max(-35,Math.min(35,l.lat))+5];
+ if(sound)speak(l);
+}
+
+function resize(){
+ const r=stage.getBoundingClientRect();size=r.width;dpr=Math.min(2,window.devicePixelRatio||1);
+ cv.width=size*dpr;cv.height=size*dpr;proj.translate([size/2,size/2]).scale(size*.43);
+ els.forEach(e=>{e.w=0});
+}
+addEventListener('resize',resize);
+
+function draw(){
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,size,size);
+ proj.rotate(rot);
+ const c=size/2,R=proj.scale();
+ const g=ctx.createRadialGradient(c-R*.35,c-R*.4,R*.1,c,c,R);
+ g.addColorStop(0,'#4f74ff');g.addColorStop(.7,'#2447d9');g.addColorStop(1,'#132e9a');
+ ctx.beginPath();path({type:'Sphere'});ctx.fillStyle=g;ctx.fill();
+ ctx.beginPath();path(grat);ctx.strokeStyle='rgba(255,255,255,.10)';ctx.lineWidth=1;ctx.stroke();
+ if(countries){
+  const act=active&&LANGS.find(l=>l.k===active).ids;
+  for(const f of countries){
+   ctx.beginPath();path(f);
+   ctx.fillStyle=act&&act.includes(+f.id)?'#ffc93c':HL.has(+f.id)?'#c9d6ff':'#7f98ff';
+   ctx.fill();ctx.strokeStyle='rgba(20,48,126,.55)';ctx.lineWidth=.5;ctx.stroke();
+  }
+ }
+ ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1.5;ctx.stroke();
+ // bubbles: nearest first, others pushed aside so they never overlap
+ const center=[-rot[0],-rot[1]],placed=[],lines=[];
+ const vis=els.map(e=>{const p=[e.l.lon,e.l.lat];return{e,xy:proj(p),dist:d3.geoDistance(p,center)}}).sort((a,b)=>a.dist-b.dist);
+ for(const {e,xy,dist} of vis){
+  if(!xy||dist>Math.PI/2-.12){e.b.style.opacity=0;e.b.style.pointerEvents='none';e.d.style.opacity=0;continue}
+  const depth=Math.cos(dist),sc=(.72+.32*depth)*(size<440?.86:1);
+  if(!e.w){e.w=e.b.offsetWidth;e.h=e.b.offsetHeight}
+  const w=e.w*sc,h=e.h*sc,bx=xy[0]-w/2,by=xy[1]-h-12;
+  const C=[[0,0],[0,-(h+6)],[w*.55+4,-(h*.55)],[-(w*.55+4),-(h*.55)],[w*.55+4,-(h*1.6)],[-(w*.55+4),-(h*1.6)],[0,-(2*h+12)],[w+8,0],[-(w+8),0],[0,h+26],[w*.55+4,h+26],[-(w*.55+4),h+26],[0,2*h+32]];
+  let pos=null;
+  for(const [dx,dy] of C){
+   const r={x:bx+dx,y:by+dy,w,h};
+   if(r.y<0||r.x<0||r.x+w>size||r.y+h>size)continue;
+   if(!placed.some(q=>r.x<q.x+q.w+3&&r.x+w+3>q.x&&r.y<q.y+q.h+3&&r.y+h+3>q.y)){pos=r;break}
+  }
+  if(!pos)pos={x:bx,y:by,w,h};
+  placed.push(pos);
+  if(Math.abs(pos.x-bx)>1||Math.abs(pos.y-by)>1)lines.push([xy[0],xy[1],pos.x+w/2,pos.y>xy[1]?pos.y:pos.y+h+6]);
+  e.d.style.opacity=1;e.d.style.transform=`translate(${xy[0]}px,${xy[1]}px)`;
+  e.b.style.opacity=Math.min(1,depth*2.2);
+  e.b.style.pointerEvents=depth>.25?'auto':'none';
+  e.b.style.zIndex=Math.round(depth*100);
+  e.b.style.transform=`translate(${pos.x}px,${pos.y}px) scale(${sc})`;
+ }
+ ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.5;
+ for(const [x1,y1,x2,y2] of lines){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+}
+
+function tick(){
+ if(running){
+  if(!dragging){
+   if(target){
+    const dx=((target[0]-rot[0]+540)%360)-180,dy=target[1]-rot[1];
+    rot[0]+=dx*.08;rot[1]+=dy*.08;
+    if(Math.abs(dx)<.3&&Math.abs(dy)<.3)target=null;
+   }else{
+    rot[0]+=vel;vel*=.95;
+    if(Math.abs(vel)<.05&&!reduce)rot[0]+=.12;
+    rot[1]+=(-18-rot[1])*.01;
+   }
+   if(!reduce&&++idle>60*9){// tour: next language every ~9 seconds (silent)
+    const i=(LANGS.findIndex(l=>l.k===active)+1)%LANGS.length;select(LANGS[i],false);
+   }
+  }
+  draw();
+ }
+ requestAnimationFrame(tick);
+}
+// pause drawing when the hero is off-screen (saves battery)
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{running=es[0].isIntersecting}).observe(stage);
+
+// drag to rotate (horizontal drags only on phones, so the page still scrolls)
+cv.addEventListener('pointerdown',e=>{dragging=true;moved=0;last=[e.clientX,e.clientY];target=null;idle=0});
+cv.addEventListener('pointermove',e=>{
+ if(!dragging)return;const k=75/proj.scale();
+ const dx=e.clientX-last[0],dy=e.clientY-last[1];moved+=Math.abs(dx)+Math.abs(dy);
+ rot[0]+=dx*k;if(e.pointerType==='mouse')rot[1]=Math.max(-60,Math.min(60,rot[1]-dy*k));
+ vel=dx*k*.5;last=[e.clientX,e.clientY];
+});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{dragging=false}));
+
+resize();requestAnimationFrame(tick);
+fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r=>r.json()).then(w=>{
+ countries=topojson.feature(w,w.objects.countries).features;
+}).catch(()=>{});
+setTimeout(()=>select(LANGS[0],false),900);
+})();
+
+</script>
 <script type="module">
 {
 /* ---------- data ---------- */
@@ -753,8 +960,8 @@ const langBoxes=(name,checked=[],dis=false)=>L.map(([k,ar])=>`<label><input type
 $('langs').innerHTML=L.map(([k,ar,nat,hi],i)=>
  `<button type="button" class="lang" data-li="${i}" aria-label="عن اللغة ${ar}"><span class="hi">${hi}</span><h3>${ar}</h3><span class="native">${nat}</span><span class="more-l">تعرّف على ${ar} ←</span></button>`).join('');
 
-/* hero map */
-{
+/* hero map (fallback when the globe can't load) */
+window.drawOldMap=()=>{
 const pts=[[70,80],[230,60],[390,95],[560,70],[620,200],[470,250],[300,230],[130,290],[200,430],[420,470]];
 const d=pts.map((p,i)=>i?`S ${(pts[i-1][0]+p[0])/2+(i%2?40:-40)} ${p[1]+(i%2?-30:30)} ${p[0]} ${p[1]}`:`M ${p[0]} ${p[1]}`).join(' ');
 const stops=pts.map(([x,y],i)=>{
@@ -768,7 +975,8 @@ $('mapsvg').innerHTML=`<defs><radialGradient id="g" cx=".5" cy=".4" r=".7"><stop
  ${stops}
  <g class="walker" transform="translate(520 500)"><ellipse cx="0" cy="62" rx="44" ry="9" fill="#14307e"/><rect x="-34" y="-6" width="68" height="64" rx="14" fill="#ff5a3c"/><rect x="-34" y="-6" width="68" height="16" rx="8" fill="#ff8a70"/><rect x="-20" y="16" width="40" height="26" rx="6" fill="#fff" opacity=".9"/><text x="0" y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#1d3fd8" font-family="Sora,sans-serif">A·文</text><path d="M-16 -6v-12a16 16 0 0 1 32 0v12" fill="none" stroke="#ffc93c" stroke-width="7"/></g>
  <text x="560" y="590" text-anchor="middle" font-size="16" fill="#c9d3ff" font-family="Cairo,sans-serif">رحلتك · 10 محطات</text>`;
-}
+};
+if(window.globeFailed)window.drawOldMap();
 
 /* ---------- plans ---------- */
 const ck=c=>`<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="${c}"/><path d="M5 9.3l2.6 2.6L13 6.5" stroke="#121633" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
