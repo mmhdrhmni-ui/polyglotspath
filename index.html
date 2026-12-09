@@ -304,6 +304,7 @@ fieldset.f legend{padding:0;margin-bottom:8px}
 .bkrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px}
 .bkrow .del{width:40px;height:40px;border:0;border-radius:10px;background:#ffd5cc;color:#7a1d0c;font-size:20px;cursor:pointer}
 
+a.btn.wa{background:#1fa855;color:#fff;border-color:#1fa855}
 footer{background:#0b1030;color:#c9cff2;padding:28px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
@@ -498,7 +499,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  <div class="wrap">
   <div>
    <h2>عندك سؤال؟ نحن هنا لمساعدتك.</h2>
-   <p>راسلنا للاشتراك في باقة، أو للسؤال عن لغة، أو لمساعدتك في اختيار الباقة المناسبة.</p>
+   <p>راسلنا على الإيميل أو واتساب للاشتراك في باقة، أو للسؤال عن لغة، أو لإرسال إيصال التحويل.</p>
   </div>
   <div class="mailbox">
    <span style="font-size:14px;font-weight:600">راسلنا على</span>
@@ -508,6 +509,11 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <button class="btn ghost" id="copy" type="button">انسخ العنوان</button>
    </div>
    <span id="copied" role="status"></span>
+   <span style="font-size:14px;font-weight:600;margin-top:14px">أو واتساب</span>
+   <span class="addr" dir="ltr">+966 59 701 8454</span>
+   <div class="row">
+    <a class="btn wa" href="https://wa.me/966597018454" target="_blank" rel="noopener">راسلنا على واتساب</a>
+   </div>
   </div>
  </div>
 </section>
@@ -676,7 +682,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  <div class="wrap">
   <span>© <span id="yr"></span> Polyglot Path · ١٠ لغات، طريق واحد.</span>
   <nav class="flinks" aria-label="روابط قانونية"><a href="#terms">الشروط والأحكام</a><a href="#privacy">سياسة الخصوصية</a><a href="#refund">سياسة الاسترجاع</a><a href="#faq">الأسئلة الشائعة</a></nav>
-  <span class="ltr">polyglotepath@gmail.com</span>
+  <span class="ltr">polyglotepath@gmail.com · <a href="https://wa.me/966597018454" style="color:inherit">WhatsApp +966 59 701 8454</a></span>
  </div>
 </footer>
 
@@ -684,6 +690,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 {
 /* ---------- data ---------- */
 const EMAIL='polyglotepath@gmail.com';
+const WA='966597018454';
 /* key (stored in database), Arabic name, native name, hello */
 const L=[
  ["Spanish","الإسبانية","Español","Hola"],["Portuguese","البرتغالية","Português","Olá"],["Italian","الإيطالية","Italiano","Ciao"],
@@ -1113,7 +1120,7 @@ function mode(m){
 const PRICE={Starter:'449',Plus:'749',Premium:'1,999'};
 function payHelp(p){
  const plan=PLAN[p.requestedPlan]?p.requestedPlan:null;if(!plan)return '';
- const P=pay||{},wa=(P.wa||'').replace(/\D/g,'');
+ const P=pay||{},wa=(P.wa||WA).replace(/\D/g,'');
  const langs=plan==='Premium'?'كل اللغات':arList(p.requestedLanguages)||'';
  const txt=`السلام عليكم، حوّلت مبلغ باقة ${plan} (${PRICE[plan]} ريال)\nالاسم: ${p.name||''}\nالإيميل: ${user?.email||''}\nاللغات: ${langs}\nمرفق إيصال التحويل.`;
  return `<div class="paybox"><h4>لتفعيل حسابك</h4>
@@ -1402,7 +1409,7 @@ async function saveAdminBooks(){
  }catch(e){$('abmsg').textContent='لم يُحفظ: '+(e.code||e.message)}
 }
 
-function fillPay(){const p=pay||{};$('pbank').value=p.bank||'';$('pholder').value=p.holder||'';$('piban').value=p.iban||'';$('pwa').value=p.wa||''}
+function fillPay(){const p=pay||{};$('pbank').value=p.bank||'';$('pholder').value=p.holder||'';$('piban').value=p.iban||'';$('pwa').value=p.wa||WA}
 async function savePay(){
  const d={bank:$('pbank').value.trim(),holder:$('pholder').value.trim(),iban:$('piban').value.replace(/\s/g,'').toUpperCase(),wa:$('pwa').value.replace(/\D/g,'')};
  if(d.iban&&!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(d.iban)){$('pmsg').textContent='رقم الآيبان غير صحيح.';return}
