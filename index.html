@@ -14,7 +14,12 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d3fd8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='17' fill='%23ffc93c'/%3E%3Cpath d='M8 24c4-10 14-2 18-14' stroke='%231d3fd8' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='10' r='3.5' fill='%23ff5a3c'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Sora:wght@700;800&family=Noto+Sans+JP:wght@700&family=Noto+Sans+KR:wght@700&family=Noto+Sans+SC:wght@700&display=swap" rel="stylesheet">
@@ -317,6 +322,7 @@ fieldset.f legend{padding:0;margin-bottom:8px}
 .paybox .iban{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
 .paybox code{direction:ltr;font:600 15px ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
 .paybox .amt{font:800 22px var(--fh);color:var(--blue2)}
+.paybox .safe{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff6dc;color:#5a4300;font-size:14px;line-height:1.7}
 .payline{margin-top:18px;color:var(--mute);font-size:15px}
 .arow{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:16px 0}
 .arow input[type=search]{flex:1 1 240px;font:16px var(--fb);min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
@@ -324,6 +330,9 @@ fieldset.f legend{padding:0;margin-bottom:8px}
 .alist{display:grid;gap:12px}
 .stu{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
 .stu .who b{display:block;font-family:var(--fh)}
+.paychk{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.6;background:#fff6dc;color:#5a4300;border-radius:12px;padding:10px 12px;margin:4px 0 12px;cursor:pointer}
+.paychk input{width:20px;height:20px;flex:none;margin-top:2px}
+.paychk.warn{outline:2px solid #ff5a3c}
 .stu .who .badge{display:inline-block;margin-inline-start:6px;vertical-align:2px}
 .stu .who span.em{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere;direction:ltr;text-align:right}
 .stu .who small{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
@@ -400,7 +409,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <li><b>10</b><span>لغات</span></li>
     <li><b>5</b><span>مستويات لكل لغة</span></li>
     <li><b>150</b><span>درس فيديو لكل لغة</span></li>
-    <li><b>449</b><span>ريال تبدأ منها الأسعار</span></li>
+    <li><b>99</b><span>ريال تبدأ منها الأسعار</span></li>
    </ul>
   </div>
   <div class="gwrap">
@@ -475,7 +484,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <section class="band books" id="books">
  <div class="wrap">
   <h2>الكتب الرقمية</h2>
-  <p class="lead">كتب كل لغة تُفتح وتُقرأ داخل الموقع. متاحة لمشتركي باقتي Plus وPremium.</p>
+  <p class="lead">كتب كل لغة تُفتح وتُقرأ داخل الموقع. متاحة لكل المشتركين في لغتهم.</p>
   <div class="bookbox">
    <span class="lbl" style="color:var(--mute)">اللغة</span>
    <div class="chips" id="blang" role="tablist" aria-label="اختر لغة الكتب"></div>
@@ -489,9 +498,9 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h2>كيف تبدأ؟</h2>
   <p class="lead">ثلاث خطوات بسيطة.</p>
   <div class="steps">
-   <div class="step"><div class="n">1</div><h3>اختر باقتك</h3><p>لغة واحدة، أو ثلاث لغات، أو كل اللغات العشر مع Premium.</p></div>
+   <div class="step"><div class="n">1</div><h3>اختر باقتك</h3><p>اختر لغتك ومدة اشتراكك: شهر، أو 3 أشهر، أو 6 أشهر.</p></div>
    <div class="step"><div class="n">2</div><h3>أنشئ حسابك</h3><p>اضغط على الباقة وسجّل حسابك، ثم حوّل المبلغ إلى حسابنا البنكي وأرسل الإيصال على واتساب. يتفعّل حسابك خلال 12 ساعة.</p></div>
-   <div class="step"><div class="n">3</div><h3>ابدأ التعلّم</h3><p>شاهد درسًا كل يوم، وكرّر المحادثات، واقرأ الكتب، ولاحظ تقدّمك.</p></div>
+   <div class="step"><div class="n">3</div><h3>ابدأ التعلّم</h3><p>شاهد الدرس، وكرّر المحادثات، وبعد ساعة يُفتح الدرس التالي. اقرأ الكتب ولاحظ تقدّمك.</p></div>
   </div>
  </div>
 </section>
@@ -499,13 +508,13 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <section class="band plans-band" id="plans">
  <div class="wrap">
   <h2>باقات واضحة وأسعار واضحة</h2>
-  <p class="lead">الأسعار بالريال السعودي. ينتهي الاشتراك تلقائيًا عند انتهاء مدة الباقة، وباقة Premium وصولها غير محدود.</p>
+  <p class="lead">الأسعار بالريال السعودي. كل باقة تشمل لغة واحدة بكل دروسها وكتبها، والفرق في المدة فقط. بعد إنهاء أي درس يُفتح الدرس التالي بعد ساعة، حتى تراجع ما تعلّمته قبل أن تنتقل. ينتهي الاشتراك تلقائيًا بانتهاء مدته.</p>
   <div class="plans" id="plans-grid"></div>
-  <p class="guar">🎯 <b>ضماننا:</b> تصل إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة.</p>
+  <p class="guar">🎯 <b>ضماننا:</b> تصل إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة، وباقة <b>6 أشهر</b> تعطيك وقتًا مريحًا لإنهائها كلها.</p>
   <p class="payline">🏦 الدفع بتحويل بنكي: اضغط على الباقة وسجّل حسابك، فتظهر لك بيانات التحويل. بعد التحويل أرسل الإيصال على واتساب، ويتفعّل اشتراكك خلال 12 ساعة.</p>
   <div class="scroll">
    <table aria-label="مقارنة الباقات">
-    <thead><tr><th>المزايا</th><th>Starter</th><th>Plus</th><th>Premium</th></tr></thead>
+    <thead><tr><th>المزايا</th><th>شهر</th><th>3 أشهر</th><th>6 أشهر</th></tr></thead>
     <tbody id="cmp"></tbody>
    </table>
   </div>
@@ -526,14 +535,14 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h2>الأسئلة الشائعة</h2>
   <div class="faqs">
    <details><summary>متى يتفعّل حسابي بعد الدفع؟</summary><p>خلال <b>12 ساعة</b> من إرسال إيصال التحويل على واتساب. اكتب في الرسالة الإيميل الذي سجّلت به في الموقع حتى نتعرّف على دفعتك بسرعة.</p></details>
-   <details><summary>كيف أدفع؟</summary><p>اضغط على زر الباقة التي تريدها وسجّل حسابك، فتظهر لك بيانات التحويل البنكي. حوّل المبلغ، ثم أرسل صورة الإيصال على واتساب <span dir="ltr">+966 59 701 8454</span>.</p></details>
+   <details><summary>كيف أدفع؟</summary><p>اضغط على زر الباقة التي تريدها وسجّل حسابك، فتظهر لك بيانات التحويل البنكي. حوّل المبلغ واكتب <b>رمز الدفع</b> الخاص بك في ملاحظة التحويل، ثم أرسل صورة الإيصال على رقمنا الرسمي في واتساب <span dir="ltr">+966 59 701 8454</span>. لا نطلب منك أبدًا رمز التحقق أو بيانات بطاقتك.</p></details>
    <details><summary>هل يمكنني تعلّم لغتين أو 3 لغات في نفس الوقت؟</summary><p>نعم، يمكنك تعلّم لغتين وحتى 3 لغات في نفس الوقت، بشرط أن تكون <b>من عائلات لغوية مختلفة</b>، مثل الإسبانية مع اليابانية مع الألمانية. أما تعلّم لغتين متقاربتين معًا، مثل <b>الإسبانية والبرتغالية</b>، فهو ممكن، لكنه سيأخذ منك وقتًا أطول لأنك ستخلط بين كلماتهما، ولذلك لا ننصح به. الأفضل أن تُتقن واحدة منهما أولًا، ثم تبدأ الأخرى.</p></details>
    <details><summary>هل أستطيع تغيير اللغة بعد الاشتراك؟</summary><p>لا. اللغة التي تختارها عند الاشتراك ثابتة ولا يمكن تغييرها، لذلك ننصحك بمشاهدة الدرس الأول المجاني قبل أن تختار.</p></details>
    <details><summary>ماذا أتعلّم في كل مستوى؟</summary><p>كل مستوى عبارة عن محادثات حقيقية مع تكرار مدروس للعبارات بين الدروس (التكرار المتباعد)، بدون عناوين نظرية أو قواعد جافة. 30 درسًا في كل مستوى، مدة كل درس 30 دقيقة.</p></details>
-   <details><summary>ما المستوى الذي سأصل إليه؟</summary><p>نضمن لك الوصول إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة.</p></details>
+   <details><summary>ما المستوى الذي سأصل إليه؟</summary><p>نضمن لك الوصول إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة (150 درسًا). باقة 6 أشهر تعطيك وقتًا مريحًا لإنهائها.</p></details>
    <details><summary>هل أحصل على شهادة؟</summary><p>نعم. عند إنهاء كل دروس المستوى تظهر لك شهادة إتمام باسمك من Polyglot Path، تحمّلها كصورة.</p></details>
    <details><summary>هل يمكنني استرجاع المبلغ؟</summary><p>نعم، خلال <b>يومين (48 ساعة)</b> من الدفع. راسلنا على polyglotepath@gmail.com وسنعيد المبلغ بنفس طريقة الدفع. اقرأ <a href="#refund">سياسة الاسترجاع</a>.</p></details>
-   <details><summary>كم مدة الاشتراك؟</summary><p>Starter لمدة 6 أشهر، وPlus لمدة 18 شهرًا، وPremium وصول غير محدود. ينتهي الاشتراك تلقائيًا عند انتهاء مدته.</p></details>
+   <details><summary>كم مدة الاشتراك؟</summary><p>شهر واحد (99 ريال)، أو 3 أشهر (229 ريال)، أو 6 أشهر (300 ريال). بعد إنهاء أي درس يُفتح الدرس التالي بعد ساعة واحدة، فتتقدّم بالسرعة التي تناسبك. ينتهي الاشتراك تلقائيًا عند انتهاء مدته، وتقدر تجدده من قسم الباقات.</p></details>
    <details><summary>إذا خرجت من الدرس في منتصفه، هل أبدأ من جديد؟</summary><p>لا. يحفظ الموقع الدقيقة التي توقفت عندها، ويظهرها على مربع الدرس، وعندما تعود يكمل الفيديو من نفس الدقيقة. وعندما تنهي الدرس كاملًا تظهر عليه علامة «تمت المشاهدة».</p></details>
    <details><summary>هل أستطيع التعلّم من الجوال؟</summary><p>نعم، الموقع يعمل على الجوال والتابلت والكمبيوتر، وتقدّمك محفوظ في حسابك على كل الأجهزة.</p></details>
   </div>
@@ -605,6 +614,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
    <div class="arow">
     <input id="asearch" type="search" placeholder="ابحث بالاسم أو الإيميل" aria-label="ابحث عن طالب">
     <button type="button" class="btn sm blue" id="areload">تحديث</button>
+    <button type="button" class="btn sm ghost" id="aexport">⬇ تصدير نسخة احتياطية (Excel)</button>
    </div>
    <p class="msg" id="acount"></p>
    <div id="alist" class="alist"></div>
@@ -660,7 +670,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
    <span class="pw"><input id="fpass" type="password" autocomplete="current-password" required minlength="6"><button type="button" id="showpw">إظهار</button></span>
   </label>
   <label class="f su">الباقة
-   <select id="fplan"><option value="Starter">Starter — 449 ريال</option><option value="Plus">Plus — 749 ريال</option><option value="Premium">Premium — 1,999 ريال</option></select>
+   <select id="fplan"><option value="Month1">شهر — 99 ريال</option><option value="Month3">3 أشهر — 229 ريال</option><option value="Month6" selected>6 أشهر — 300 ريال</option></select>
   </label>
   <fieldset class="f su" id="flangs-wrap"><legend id="flangs-lbl">اختر لغتك</legend><div class="pick-langs" id="flangs"></div></fieldset>
   <button type="button" class="forgot si" id="forgot">نسيت كلمة المرور؟</button>
@@ -721,12 +731,12 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <p>آخر تحديث: ديسمبر 2026. باستخدامك موقع Polyglot Path أو اشتراكك فيه فأنت توافق على هذه الشروط.</p>
   <h4>١. مقدّم الخدمة</h4><p>تقدّم الخدمة منصة <b>Polyglot Path</b> (polyglotpath)، المملكة العربية السعودية. للتواصل: <span class="ltr">polyglotepath@gmail.com</span>.</p>
   <h4>٢. الخدمة</h4><p>دروس فيديو لتعلّم اللغات قائمة على المحادثة ومنهجية التكرار المتباعد، وكتب رقمية حسب الباقة، وشهادة إتمام لكل مستوى.</p>
-  <h4>٣. الباقات ومدة الاشتراك</h4><p>Starter: لغة واحدة لمدة 6 أشهر. Plus: 3 لغات مع الكتب الرقمية لمدة 18 شهرًا. Premium: كل اللغات مع الكتب بوصول غير محدود. ينتهي الاشتراك تلقائيًا عند انتهاء مدته، ولا يتجدد إلا بطلب ودفع جديد.</p>
-  <h4>٤. الدفع والتفعيل</h4><p>يتم الدفع بتحويل بنكي إلى حساب Polyglot Path، ثم يُرسل الطالب إيصال التحويل على واتساب. يُفعَّل الحساب خلال 12 ساعة من استلام الإيصال.</p>
+  <h4>٣. الباقات ومدة الاشتراك</h4><p>كل باقة تشمل لغة واحدة مع دروسها وكتبها الرقمية: شهر واحد (99 ريال)، أو 3 أشهر (229 ريال)، أو 6 أشهر (300 ريال). يُفتح الدرس التالي بعد ساعة من إنهاء الدرس السابق. تبقى الباقات السابقة للمشتركين القدامى سارية حتى نهاية مدتها. ينتهي الاشتراك تلقائيًا عند انتهاء مدته، ولا يتجدد إلا بطلب ودفع جديد.</p>
+  <h4>٤. الدفع والتفعيل</h4><p>يتم الدفع بتحويل بنكي إلى الحساب الظاهر في صفحة «حسابي» فقط، مع كتابة رمز الدفع الخاص بالمشترك في ملاحظة التحويل، ثم يُرسل المشترك صورة الإيصال على رقم واتساب الرسمي. يُفعَّل الحساب خلال 12 ساعة بعد التأكد من وصول المبلغ فعليًا إلى حسابنا. لا نطلب أبدًا رمز التحقق (OTP) أو كلمات المرور أو بيانات البطاقات، ولا نتحمل أي مبلغ يُحوَّل إلى حساب أو رقم غير الظاهرين في الموقع.</p><h4>٤ب. الإيصالات المزوّرة</h4><p>إرسال إيصال مزوّر أو معدّل يؤدي إلى إيقاف الحساب نهائيًا، ويحق لنا اتخاذ الإجراءات النظامية.</p>
   <h4>٥. اختيار اللغة</h4><p>اللغة أو اللغات التي يختارها المشترك عند الاشتراك نهائية، ولا يمكن تغييرها بعد التفعيل.</p>
   <h4>٦. الحساب</h4><p>الحساب شخصي ولا يجوز مشاركته مع غيرك. يحق لنا إيقاف الحساب دون استرجاع المبلغ عند مشاركة الحساب أو نشر المحتوى.</p>
   <h4>٧. حقوق المحتوى</h4><p>جميع الدروس والكتب والمواد ملك لـ Polyglot Path أو لأصحابها، ويُمنع تحميلها أو تسجيلها أو إعادة نشرها أو بيعها بأي شكل.</p>
-  <h4>٨. ضمان المستوى</h4><p>نضمن وصول المشترك إلى مستوى B1 في المحادثة والتطبيق العملي، بشرط إكمال جميع دروس المستويات الخمسة في اللغة المشترك فيها.</p>
+  <h4>٨. ضمان المستوى</h4><p>نضمن وصول المشترك إلى مستوى B1 في المحادثة والتطبيق العملي، بشرط إكمال جميع دروس المستويات الخمسة (150 درسًا) في اللغة المشترك فيها خلال مدة اشتراك فعّالة.</p>
   <h4>٩. الاسترجاع</h4><p>يحق للمشترك طلب استرجاع المبلغ خلال يومين (48 ساعة) من الدفع، حسب <a href="#refund">سياسة الاسترجاع</a>.</p>
   <h4>١٠. التعديلات</h4><p>قد نعدّل هذه الشروط، ونعلن أي تعديل في هذه الصفحة. استمرارك في استخدام الموقع يعني موافقتك على الشروط المعدّلة.</p>
  </div>
@@ -736,7 +746,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h4>ما البيانات التي نجمعها؟</h4><p>اسمك، وبريدك الإلكتروني، والباقة واللغات التي تختارها، وتاريخ انتهاء اشتراكك، وتقدّمك في الدروس (الدقيقة التي توقفت عندها والدروس التي أكملتها).</p>
   <h4>لماذا نجمعها؟</h4><p>لإنشاء حسابك وتفعيل اشتراكك، ولحفظ تقدّمك وإكمال الدروس من حيث توقفت، ولإصدار شهادات الإتمام، وللتواصل معك بخصوص حسابك.</p>
   <h4>أين تُحفظ؟</h4><p>تُحفظ بيانات الحساب لدى خدمة Firebase من Google. تُعرض الفيديوهات والكتب عبر خدمات خارجية مثل YouTube وGoogle Drive، ولكل منها سياسة خصوصية خاصة.</p>
-  <h4>بيانات الدفع</h4><p>يتم الدفع بتحويل بنكي. نستخدم إيصال التحويل الذي ترسله على واتساب فقط للتأكد من الدفع وتفعيل اشتراكك.</p>
+  <h4>بيانات الدفع</h4><p>يتم الدفع بتحويل بنكي. نحتفظ برمز الدفع وملاحظة التحويل وتاريخ التفعيل في سجلاتنا، ونستخدم إيصال التحويل الذي ترسله على واتساب فقط للتأكد من الدفع وتفعيل اشتراكك. لا نطلب ولا نحفظ أي بيانات بطاقات بنكية.</p>
   <h4>مشاركة البيانات</h4><p>لا نبيع بياناتك ولا نشاركها مع أي جهة لأغراض تسويقية.</p>
   <h4>حقوقك</h4><p>يمكنك طلب الاطلاع على بياناتك أو تعديلها أو حذف حسابك بمراسلتنا على <span class="ltr">polyglotepath@gmail.com</span>.</p>
  </div>
@@ -744,8 +754,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h3>سياسة الاسترجاع</h3>
   <p>آخر تحديث: ديسمبر 2026.</p>
   <h4>مدة الاسترجاع</h4><p>يمكنك طلب استرجاع المبلغ كاملًا خلال <b>يومين (48 ساعة)</b> من وقت الدفع.</p>
-  <h4>كيف أطلب الاسترجاع؟</h4><p>راسلنا على <span class="ltr">polyglotepath@gmail.com</span> من الإيميل الذي دفعت به، مع ذكر الباقة وتاريخ الدفع.</p>
-  <h4>طريقة الإرجاع</h4><p>يُعاد المبلغ إلى نفس البطاقة التي دفعت بها، ويُلغى اشتراكك عند الاسترجاع. قد يستغرق ظهور المبلغ في حسابك عدة أيام حسب البنك.</p>
+  <h4>كيف أطلب الاسترجاع؟</h4><p>راسلنا على <span class="ltr">polyglotepath@gmail.com</span> من الإيميل المسجّل في حسابك، أو على رقم واتساب الرسمي، مع ذكر رمز الدفع والباقة وتاريخ التحويل.</p>
+  <h4>طريقة الإرجاع</h4><p>يُعاد المبلغ بتحويل بنكي إلى نفس الحساب الذي حوّلت منه فقط، ويُلغى اشتراكك عند الاسترجاع. قد يستغرق ظهور المبلغ في حسابك عدة أيام حسب البنك.</p>
   <h4>بعد مرور يومين</h4><p>لا يمكن استرجاع المبلغ بعد مرور 48 ساعة من الدفع.</p>
  </div>
 </dialog>
@@ -944,15 +954,21 @@ const L=[
 const KEYS=L.map(l=>l[0]);
 const AR=Object.fromEntries(L.map(l=>[l[0],l[1]]));
 const arList=a=>(a||[]).map(k=>AR[k]||k).join('، ');
-const PLAN={Starter:{n:1,months:6,books:false,price:"449",dur:"لمدة 6 أشهر",langs:"لغة واحدة"},
-            Plus:{n:3,months:18,books:true,price:"749",dur:"لمدة 18 شهرًا",langs:"3 لغات"},
-            Premium:{n:10,months:null,books:true,price:"1,999",dur:"وصول غير محدود",langs:"كل اللغات العشر"}};
+const PLAN={Month1:{name:"شهر",n:1,months:1,books:true,price:"99",dur:"لمدة شهر",langs:"لغة واحدة",lv:"مناسبة لتجربة المستوى الأول"},
+            Month3:{name:"3 أشهر",n:1,months:3,books:true,price:"229",dur:"لمدة 3 أشهر",langs:"لغة واحدة",lv:"وقت مريح لعدة مستويات",save:"وفّر 23%"},
+            Month6:{name:"6 أشهر",n:1,months:6,books:true,price:"300",dur:"لمدة 6 أشهر",langs:"لغة واحدة",lv:"وقت كافٍ لإنهاء المستويات الخمسة حتى B1",save:"وفّر 49%"},
+            /* old plans: no longer sold, kept so existing subscribers keep access */
+            Starter:{name:"Starter",n:1,months:6,books:false,price:"449",dur:"لمدة 6 أشهر",langs:"لغة واحدة",legacy:1},
+            Plus:{name:"Plus",n:3,months:18,books:true,price:"749",dur:"لمدة 18 شهرًا",langs:"3 لغات",legacy:1},
+            Premium:{name:"Premium",n:10,months:null,books:true,price:"1,999",dur:"وصول غير محدود",langs:"كل اللغات العشر",legacy:1}};
+const SELL=['Month1','Month3','Month6'];
+const pName=k=>PLAN[k]?PLAN[k].name:k;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const addMonths=m=>{const d=new Date();d.setMonth(d.getMonth()+m);return d};
+const addMonths=(m,from)=>{const d=from?new Date(from):new Date();d.setMonth(d.getMonth()+m);return d};
 const fmtDate=d=>d?d.toLocaleDateString('ar-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'—';
 const langBoxes=(name,checked=[],dis=false)=>L.map(([k,ar])=>`<label><input type="checkbox" name="${name}" value="${k}"${checked.includes(k)?' checked':''}${dis?' disabled':''}>${ar}</label>`).join('');
 
@@ -980,21 +996,21 @@ if(window.globeFailed)window.drawOldMap();
 
 /* ---------- plans ---------- */
 const ck=c=>`<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="${c}"/><path d="M5 9.3l2.6 2.6L13 6.5" stroke="#121633" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
-const FEAT={Starter:["الوصول لجميع الفيديوهات","شهادة إتمام لكل مستوى"],
- Plus:["الوصول لجميع الفيديوهات","الوصول للكتب الرقمية","شهادة إتمام لكل مستوى"],
- Premium:["جميع الفيديوهات لكل اللغات","جميع الكتب الرقمية لكل اللغات","شهادة إتمام لكل مستوى","وصول غير محدود بلا تاريخ انتهاء"]};
-$('plans-grid').innerHTML=Object.entries(PLAN).map(([k,p])=>{const top=k==='Premium';return `
- <article class="plan${top?' top':k==='Plus'?' popular':''}">
-  ${top?'<span class="tag">الأفضل قيمة</span>':k==='Plus'?'<span class="tag pop">⭐ الخطة الأشهر</span>':''}
-  <h3>${k}</h3>
-  <div class="langcount">${p.langs}</div>
+const FEAT=["كل دروس الفيديو للغة التي تختارها","الكتب الرقمية للغة","درس جديد بعد ساعة من إنهاء السابق","شهادة إتمام لكل مستوى"];
+$('plans-grid').innerHTML=SELL.map(k=>{const p=PLAN[k],top=k==='Month6',pop=k==='Month3';return `
+ <article class="plan${top?' top':pop?' popular':''}">
+  ${top?'<span class="tag">الأفضل قيمة · حتى B1</span>':pop?'<span class="tag pop">⭐ الخطة الأشهر</span>':''}
+  <h3>${p.name}</h3>
+  <div class="langcount">${p.langs}${p.save?` · <b>${p.save}</b>`:''}</div>
   <div class="price"><b>${p.price}</b><span>ريال</span></div>
-  <div class="per">${p.dur}</div>
-  <ul>${FEAT[k].map(f=>`<li>${ck(top?'#ffc93c':'#c9f2d8')}<span>${f}</span></li>`).join('')}</ul>
-  <button type="button" class="btn ${top?'sun':'blue'}" data-plan="${k}">اختر ${k}</button>
+  <div class="per">${p.dur} · ${p.lv}</div>
+  <ul>${FEAT.concat(top?['يشمل ضمان الوصول إلى B1']:[]).map(f=>`<li>${ck(top?'#ffc93c':'#c9f2d8')}<span>${f}</span></li>`).join('')}</ul>
+  <button type="button" class="btn ${top?'sun':'blue'}" data-plan="${k}">اشترك ${p.name}</button>
  </article>`}).join('');
-const rows=[["عدد اللغات","1","3","كل اللغات العشر"],["مدة الاشتراك","6 أشهر","18 شهرًا","غير محدود"],
- ["جميع الفيديوهات (5 مستويات × 30 درسًا)",1,1,1],["شهادة إتمام لكل مستوى",1,1,1],["الكتب الرقمية",0,1,1],["السعر (ريال)","449","749","1,999"]];
+const rows=[["مدة الاشتراك","شهر","3 أشهر","6 أشهر"],["عدد اللغات","1","1","1"],
+ ["كل الفيديوهات + الكتب الرقمية",1,1,1],["شهادة إتمام لكل مستوى",1,1,1],
+ ["الدرس التالي يُفتح بعد","ساعة","ساعة","ساعة"],["ضمان الوصول إلى B1",0,0,1],
+ ["السعر (ريال)","99","229","300"],["تكلفة الشهر (ريال)","99","≈ 76","50"]];
 $('cmp').innerHTML=rows.map(r=>`<tr><th scope="row" style="text-align:start;font-weight:600">${r[0]}</th>${r.slice(1).map(v=>
  v===1?'<td class="y" aria-label="متاح">✓</td>':v===0?'<td class="n" aria-label="غير متاح">—</td>':`<td>${v}</td>`).join('')}</tr>`).join('');
 
@@ -1019,7 +1035,7 @@ const ic={
 function statusNote(){
  if(!user)return 'تُفتح الدروس بعد تسجيل الدخول باشتراك مفعّل.';
  if(isAdmin())return 'أنت مسجّل كمدير، وتستطيع مشاهدة كل الدروس. أضف الفيديوهات من لوحة المدير.';
- if(isActive(profile))return profile.plan==='Premium'?'اشتراكك Premium مفعّل بوصول غير محدود.':`اشتراكك ${profile.plan} مفعّل حتى ${fmtDate(expDate(profile))}.`;
+ if(isActive(profile))return profile.plan==='Premium'?'اشتراكك Premium مفعّل بوصول غير محدود.':`اشتراكك (${pName(profile.plan)}) مفعّل حتى ${fmtDate(expDate(profile))}.`;
  if(profile&&PLAN[profile.plan])return 'انتهى اشتراكك. جدّده من قسم الباقات.';
  return 'لفتح الدروس: حوّل مبلغ باقتك وأرسل الإيصال على واتساب من «حسابي». سيتم تفعيل حسابك خلال 12 ساعة.';
 }
@@ -1027,15 +1043,18 @@ const pkey=(k,l,n)=>`${k}_${l}_${n}`;
 const mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 /* ---------- daily unlock & streak ---------- */
 const todayStr=()=>ymd(new Date());
+const GAP=60*60*1000;// next lesson opens 1 hour after the previous one is finished
+const waitLeft=p=>p&&p.done&&p.ts?Math.max(0,p.ts+GAP-Date.now()):0;
 const seqKey=(k,i)=>pkey(k,Math.floor((i-1)/30)+1,(i-1)%30+1);
 function unlockedMax(k){
  let i=1;
- while(i<150){const p=prog[seqKey(k,i)];if(p&&p.done&&(!p.at||p.at<todayStr()))i++;else break}
+ while(i<150){const p=prog[seqKey(k,i)];if(p&&p.done&&!waitLeft(p))i++;else break}
  return i;
 }
 function lockReason(k,i){
  const p=prog[seqKey(k,i-1)];
- return p&&p.done?'يُفتح غدًا':'أكمل الدرس السابق';
+ if(!(p&&p.done))return 'أكمل الدرس السابق';
+ const m=Math.ceil(waitLeft(p)/60000);return m>1?`يُفتح بعد ${m} دقيقة`:'يُفتح بعد دقيقة';
 }
 function streak(){
  const days=new Set(Object.values(prog).filter(p=>p&&p.done&&p.at).map(p=>p.at));
@@ -1057,6 +1076,7 @@ function lessonBtn(k,n,cls,sub){
  else if(p&&p.t>5){c+=' going';st=`<small class="st go">◐ قيد المشاهدة · ${mmss(p.t)}</small>`;bar=`<span class="pbar"><i style="width:${Math.min(100,Math.round(100*p.t/(p.d||1)))}%"></i></span>`}
  return `<button type="button" class="${c.trim()}" data-n="${n}" aria-label="الدرس ${n}">${p&&p.done?ic.done:ic.play}الدرس ${n}${st||`<small>${sub}</small>`}${bar}</button>`;
 }
+setInterval(()=>{if(document.hidden||!user||isAdmin())return;const k=KEYS[vl];const mx=unlockedMax(k),p=prog[seqKey(k,mx)];if(p&&p.done&&waitLeft(p)>=0)drawV()},60000);
 function drawV(){
  const k=KEYS[vl];
  vlang.innerHTML=L.map((l,i)=>`<button type="button" role="tab" aria-selected="${i===vl}" data-l="${i}">${l[1]}</button>`).join('');
@@ -1073,7 +1093,7 @@ function drawV(){
    const i=(lv-1)*30+n,mx=isAdmin()?999:unlockedMax(k);
    if(i>mx)return `<button type="button" class="lock day" data-n="${n}" aria-label="الدرس ${n}، ${lockReason(k,i)}">${ic.lock}الدرس ${n}<small>🔒 ${i===mx+1?lockReason(k,i):'أكمل الدروس السابقة'}</small></button>`;
    const p=prog[pkey(k,lv,n)];
-   return lessonBtn(k,n,i===mx&&!(p&&p.done)&&!isAdmin()?'today':'',i===mx&&!isAdmin()?'درس اليوم ▶':'30 دقيقة · محادثة');
+   return lessonBtn(k,n,i===mx&&!(p&&p.done)&&!isAdmin()?'today':'',i===mx&&!isAdmin()?'درسك التالي ▶':'30 دقيقة · محادثة');
   }
   if(isAdmin())return `<button type="button" class="soon" data-n="${n}" aria-label="الدرس ${n}، لم يُضف بعد">${ic.soon}الدرس ${n}<small>لم يُضف بعد</small></button>`;
   return `<button type="button" class="lock day" data-n="${n}" aria-label="الدرس ${n}، مغلق">${ic.lock}الدرس ${n}<small>🔒 مغلق</small></button>`;
@@ -1155,9 +1175,9 @@ vgrid.addEventListener('click',e=>{
  if(!canSee(k))return openAccount();
  if(items[n]){
   const i=(lv-1)*30+n,mx=isAdmin()?999:unlockedMax(k);
-  if(i>mx){$('vnote').textContent=i===mx+1&&prog[seqKey(k,i-1)]?.done?'أحسنت! أنهيت درس اليوم. الدرس التالي يُفتح غدًا 🔥':'الدروس تُفتح درسًا كل يوم بالترتيب. أكمل الدرس المفتوح أولًا.';return}
+  if(i>mx){$('vnote').textContent=i===mx+1&&prog[seqKey(k,i-1)]?.done?`أحسنت! أنهيت الدرس. الدرس التالي ${lockReason(k,i)} 🔥`:'الدروس تُفتح بالترتيب. أكمل الدرس المفتوح أولًا.';return}
   openMedia(items[n],`${AR[k]} · المستوى ${lv} · الدرس ${n}`,false,pkey(k,lv,n));
- }else if(!isAdmin())$('vnote').textContent='هذا الدرس مغلق حاليًا. الدروس تُفتح درسًا كل يوم بالترتيب.';
+ }else if(!isAdmin())$('vnote').textContent='هذا الدرس مغلق حاليًا. الدروس تُفتح بالترتيب، والدرس التالي بعد ساعة من إنهاء السابق.';
 });
 
 async function loadFree(){
@@ -1181,7 +1201,7 @@ function drawB(){
  if(!user)h=`<div class="bempty">سجّل الدخول لقراءة كتب ${AR[k]}. <button type="button" class="forgot" data-open="signin" style="margin:0">تسجيل الدخول</button></div>`;
  else if(!canRead(k)){
   const p=profile;
-  h=`<div class="bempty">${isActive(p)&&p.plan==='Starter'?'الكتب الرقمية متاحة في باقتي Plus وPremium.':isActive(p)?`كتب ${AR[k]} ليست ضمن لغات باقتك.`:statusNote()}</div>`;
+  h=`<div class="bempty">${isActive(p)&&!PLAN[p.plan].books?'الكتب الرقمية غير مشمولة في باقتك القديمة. جدّد بإحدى الباقات الجديدة لتحصل عليها.':isActive(p)?`كتب ${AR[k]} ليست ضمن لغات باقتك.`:statusNote()}</div>`;
  }
  else if(!books.length)h=`<div class="bempty">كتب ${AR[k]} ستُضاف قريبًا.</div>`;
  else h=`<div class="blist">${books.map((b,i)=>`<button type="button" class="book" data-bk="${i}">${ic.book}<span>${esc(b.t||'كتاب '+(i+1))}</span></button>`).join('')}</div>`;
@@ -1243,13 +1263,13 @@ function onTime(t,d){
  const delta=t-(trk.last==null?t:trk.last);trk.last=t;
  if(delta>0&&delta<=3)p.w=Math.min(d,(p.w||0)+delta);
  p.t=t;p.d=d;
- if(!p.done&&t>=d-60&&p.w>=0.85*d){p.done=true;p.at=ymd(new Date())}
+ if(!p.done&&t>=d-60&&p.w>=0.85*d){p.done=true;p.at=ymd(new Date());p.ts=Date.now()}
  prog[trk.key]=p;progDirty=true;
  if(!progTimer)progTimer=setTimeout(flushProg,15000);
 }
 function onEnd(){
  if(!trk)return;const p=prog[trk.key];
- if(p&&p.d&&p.w>=0.85*p.d){if(!p.done)p.at=ymd(new Date());p.done=true;p.t=p.d}
+ if(p&&p.d&&p.w>=0.85*p.d){if(!p.done){p.at=ymd(new Date());p.ts=Date.now()}p.done=true;p.t=p.d}
  progDirty=true;flushProg();drawV();
 }
 function startAt(key){const p=key&&prog[key];return p&&!p.done&&p.t>5&&p.t<(p.d||1e9)-5?Math.floor(p.t-3):0}
@@ -1362,46 +1382,56 @@ function mode(m){
  $('fpass').autocomplete=m==='signup'?'new-password':'current-password';
  err.textContent='';msg.textContent='';syncLangPick();
 }
-const PRICE={Starter:'449',Plus:'749',Premium:'1,999'};
+const PRICE=Object.fromEntries(Object.entries(PLAN).map(([k,p])=>[k,p.price]));
+const payRef=uid=>'PP-'+String(uid||'').replace(/[^a-z0-9]/gi,'').slice(0,6).toUpperCase();
 function payHelp(p){
  const plan=PLAN[p.requestedPlan]?p.requestedPlan:null;if(!plan)return '';
- const P=pay||{},wa=(P.wa||WA).replace(/\D/g,'');
+ const P=pay||{},wa=(P.wa||WA).replace(/\D/g,''),ref=payRef(user?.uid);
  const langs=plan==='Premium'?'كل اللغات':arList(p.requestedLanguages)||'';
- const txt=`السلام عليكم، حوّلت مبلغ باقة ${plan} (${PRICE[plan]} ريال)\nالاسم: ${p.name||''}\nالإيميل: ${user?.email||''}\nاللغات: ${langs}\nمرفق إيصال التحويل.`;
+ const txt=`السلام عليكم، حوّلت مبلغ باقة ${pName(plan)} (${PRICE[plan]} ريال)\nرمز الدفع: ${ref}\nالاسم: ${p.name||''}\nالإيميل: ${user?.email||''}\nاللغات: ${langs}\nمرفق إيصال التحويل.`;
  return `<div class="paybox"><h4>لتفعيل حسابك</h4>
-  <p style="margin:0 0 8px">١. حوّل مبلغ <span class="amt">${PRICE[plan]} ريال</span> (باقة ${esc(plan)}) إلى الحساب التالي:</p>
+  <p style="margin:0 0 8px">١. حوّل مبلغ <span class="amt">${PRICE[plan]} ريال</span> (باقة ${esc(pName(plan))}) إلى الحساب التالي:</p>
   ${P.bank?`<div>البنك: <b>${esc(P.bank)}</b></div>`:''}
   ${P.holder?`<div>اسم صاحب الحساب: <b>${esc(P.holder)}</b></div>`:''}
-  ${P.iban?`<div class="iban"><code id="ibancode">${esc(P.iban)}</code><button type="button" class="btn sm ghost" id="ibancopy">نسخ الآيبان</button></div>`:'<p class="msg">بيانات التحويل ستُضاف قريبًا. تواصل معنا.</p>'}
-  <p style="margin:10px 0 8px">٢. أرسل صورة إيصال التحويل على واتساب:</p>
+  ${P.iban?`<div class="iban"><code id="ibancode">${esc(P.iban)}</code><button type="button" class="btn sm ghost" id="ibancopy">نسخ الآيبان</button></div>`:`<p class="msg">${pay===null?'جارٍ تحميل بيانات التحويل…':'بيانات التحويل ستُضاف قريبًا. تواصل معنا.'}</p>`}
+  <p style="margin:12px 0 6px">٢. اكتب <b>رمز الدفع</b> الخاص بك في خانة «ملاحظة / الغرض من التحويل»:</p>
+  <div class="iban"><code id="refcode">${ref}</code><button type="button" class="btn sm ghost" id="refcopy">نسخ الرمز</button></div>
+  <p style="margin:12px 0 8px">٣. أرسل صورة إيصال التحويل على واتساب:</p>
   ${wa?`<a class="btn blue" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(txt)}">أرسل الإيصال على واتساب</a>`:`<a class="btn blue" href="mailto:${EMAIL}?subject=${encodeURIComponent('إيصال تحويل - '+plan)}&body=${encodeURIComponent(txt)}">أرسل الإيصال بالإيميل</a>`}
-  <p class="msg" style="margin-top:10px">⏱ سيتم تفعيل حسابك خلال 12 ساعة من استلام الإيصال.</p>
+  <p class="msg" style="margin-top:10px">⏱ يتفعّل حسابك خلال 12 ساعة بعد أن نتأكد من وصول المبلغ إلى حسابنا البنكي.</p>
+  <p class="safe">🔒 للأمان: حوّل فقط إلى الحساب الظاهر هنا${P.holder?` باسم <b>${esc(P.holder)}</b>`:''}، وتواصل فقط مع رقمنا الرسمي <span dir="ltr">+${esc(wa)}</span>. لن نطلب منك أبدًا رمز التحقق (OTP) أو كلمة مرور أو بيانات بطاقتك.</p>
  </div>`;
 }
 function openAuth(m,plan){if(plan)$('fplan').value=plan;mode(m);showD(dlg)}
 function openAccount(){
+ if(user&&!pay&&!isAdmin()){loadPay().then(()=>{if(pay&&$('account').open)openAccount()})}
  const p=profile||{},exp=expDate(p);
  const st=isAdmin()?'<span class="badge on">مدير</span>':isActive(p)?'<span class="badge on">مفعّل</span>':PLAN[p.plan]?'<span class="badge off">منتهي</span>':'<span class="badge wait">بانتظار التفعيل</span>';
  const langs=p.plan==='Premium'?'كل اللغات العشر':arList(p.languages)||'—';
  const ends=p.plan==='Premium'?'غير محدود':fmtDate(exp);
- const help=(!isAdmin()&&!isActive(p))?payHelp(p):'';
+ const help=(!isAdmin()&&(!isActive(p)||renewMode))?(isActive(p)?'<p class="msg" style="margin:14px 0 0">🔁 <b>تجديد الاشتراك:</b> بعد التحويل تُضاف المدة الجديدة إلى نهاية اشتراكك الحالي، فلا تخسر أي يوم.</p>':'')+payHelp(p):'';
  $('accbody').innerHTML=`<dl class="kv">
   <dt>الاسم</dt><dd>${esc(p.name||user?.displayName||'—')}</dd>
   <dt>الإيميل</dt><dd class="ltr" style="overflow-wrap:anywhere">${esc(user?.email)}</dd>
   <dt>الحالة</dt><dd>${st}</dd>
-  <dt>الباقة</dt><dd>${esc(PLAN[p.plan]?p.plan:'—')}</dd>
+  <dt>الباقة</dt><dd>${esc(PLAN[p.plan]?pName(p.plan):'—')}</dd>
   <dt>اللغات</dt><dd>${esc(langs)}</dd>
   <dt>ينتهي في</dt><dd>${esc(ends)}</dd>
   ${isActive(p)?`<dt>السلسلة</dt><dd>🔥 ${streak().n?dayWord(streak().n):'لم تبدأ بعد'}</dd>`:''}
-  ${p.requestedPlan&&!isActive(p)?`<dt>طلبت</dt><dd>${esc(p.requestedPlan)}${p.requestedLanguages?.length&&p.requestedPlan!=='Premium'?' · '+esc(arList(p.requestedLanguages)):''}</dd>`:''}
+  ${p.requestedPlan&&!isActive(p)?`<dt>طلبت</dt><dd>${esc(pName(p.requestedPlan))}${p.requestedLanguages?.length&&p.requestedPlan!=='Premium'?' · '+esc(arList(p.requestedLanguages)):''}</dd>`:''}
  </dl>${help}`;
  $('accadmin').hidden=!isAdmin();
  showD($('account'));
  const cb=$('ibancopy');if(cb)cb.onclick=async()=>{try{await navigator.clipboard.writeText($('ibancode').textContent.replace(/\s/g,''));cb.textContent='تم النسخ ✓'}catch(e){}};
+ const rb=$('refcopy');if(rb)rb.onclick=async()=>{try{await navigator.clipboard.writeText($('refcode').textContent);rb.textContent='تم النسخ ✓'}catch(e){}};
 }
 $('accadmin').addEventListener('click',()=>$('account').close());
+let renewMode=false;
 async function choosePlan(plan){
- if(isAdmin()||isActive(profile)||!fb||!profile){openAccount();return}
+ if(isAdmin()||!fb||!profile){openAccount();return}
+ if(isActive(profile)){renewMode=true;const langs=(profile.languages||[]).slice(0,PLAN[plan].n);
+  try{await fb.F.updateDoc(fb.F.doc(fb.db,'users',user.uid),{requestedPlan:plan,requestedLanguages:langs});profile.requestedPlan=plan;profile.requestedLanguages=langs}catch(e){}
+  openAccount();return}
  const n=PLAN[plan].n,cur=(profile.requestedLanguages||[]).filter(k=>KEYS.includes(k));
  const langs=plan==='Premium'?KEYS.slice():cur.length>=n?cur.slice(0,n):(profile.languages||[]).length?profile.languages.slice(0,n):cur;
  if(plan!=='Premium'&&langs.length!==n){$('fplan').value=plan;openAccount();return}
@@ -1519,6 +1549,7 @@ function initAdmin(){
   if(t.dataset.at==='books')loadAdminBooks();
  });
  $('areload').addEventListener('click',loadStudents);
+ $('aexport').addEventListener('click',exportStudents);
  $('asearch').addEventListener('input',drawStudents);
  $('avlang').addEventListener('change',loadAdminVideos);
  $('avlevel').addEventListener('change',loadAdminVideos);
@@ -1553,7 +1584,9 @@ function syncCard(card,reset){
  if(reset)boxes.forEach(b=>{b.checked=p==='Premium'});
  boxes.forEach(b=>{b.disabled=p==='Premium'||p==='none'});
  if(p==='Premium'){se.disabled=true;se.type='text';se.value='غير محدود'}
- else{se.disabled=p==='none';if(se.type!=='date'){se.type='date'}if(reset||!se.value||se.value==='غير محدود')se.value=PLAN[p]?ymd(addMonths(PLAN[p].months)):''}
+ else{se.disabled=p==='none';if(se.type!=='date'){se.type='date'}if(reset||!se.value||se.value==='غير محدود'){
+  const st=students.find(x=>x.id===card.dataset.uid),cur=st&&isActive(st)&&expDate(st);
+  se.value=PLAN[p]?ymd(addMonths(PLAN[p].months,cur||undefined)):''}}
 }
 function limitBoxes(card){
  const p=card.querySelector('.sp')?.value;if(!PLAN[p]||p==='Premium')return;
@@ -1570,7 +1603,7 @@ async function loadStudents(){
 }
 function drawStudents(){
  const q=$('asearch').value.trim().toLowerCase();
- const list=students.filter(s=>!q||(s.name||'').toLowerCase().includes(q)||(s.email||'').toLowerCase().includes(q));
+ const list=students.filter(s=>!q||(s.name||'').toLowerCase().includes(q)||(s.email||'').toLowerCase().includes(q)||payRef(s.id).toLowerCase().includes(q));
  const waiting=students.filter(s=>s.role!=='admin'&&!isActive(s)).length;
  $('acount').textContent=`${students.length} حساب · ${waiting} بانتظار التفعيل أو منتهي`;
  $('alist').innerHTML=list.map(s=>{
@@ -1581,18 +1614,33 @@ function drawStudents(){
   const end=active&&s.plan!=='Premium'?ymd(expDate(s)):'';
   return `<div class="stu" data-uid="${esc(s.id)}">
    <div class="who"><b>${esc(s.name||'—')} ${badge}</b><span class="em">${esc(s.email)}</span>
-    <small>طلب: ${esc(s.requestedPlan||'—')}${s.requestedLanguages?.length&&s.requestedPlan!=='Premium'?' · '+esc(arList(s.requestedLanguages)):''}</small>
+    <small>رمز الدفع: <b dir="ltr">${payRef(s.id)}</b>${!admin&&!active&&PLAN[s.requestedPlan]?` · المبلغ المطلوب: <b>${PRICE[s.requestedPlan]} ريال</b>`:''}</small>
+    ${s.payNote?`<small>ملاحظة الدفع: ${esc(s.payNote)}</small>`:''}
+    <small>طلب: ${esc(s.requestedPlan?pName(s.requestedPlan):'—')}${s.requestedLanguages?.length&&s.requestedPlan!=='Premium'?' · '+esc(arList(s.requestedLanguages)):''}</small>
     ${active?`<small>${s.plan==='Premium'?'وصول غير محدود':'مفعّل حتى '+fmtDate(expDate(s))}</small>`:''}</div>
    ${admin?'<div class="ctl"><p class="msg">حساب المدير — وصول كامل لكل الدروس والكتب.</p></div>':`<div class="ctl">
     <div class="two">
-     <label class="f">الباقة<select class="sp">${['none','Starter','Plus','Premium'].map(p=>`<option value="${p}"${p===plan?' selected':''}>${p==='none'?'بدون باقة':p}</option>`).join('')}</select></label>
+     <label class="f">الباقة<select class="sp">${['none',...SELL,...(PLAN[plan]?.legacy?[plan]:[])].map(p=>`<option value="${p}"${p===plan?' selected':''}>${p==='none'?'بدون باقة':pName(p)+(PLAN[p].legacy?' (قديمة)':'')}</option>`).join('')}</select></label>
      <label class="f">ينتهي تلقائيًا في<input type="date" class="se" value="${end}"></label>
     </div>
     <div class="pick-langs">${langBoxes('sl-'+esc(s.id),plan==='Premium'?KEYS:langs)}</div>
+    ${active?'':`<label class="f">رقم العملية أو ملاحظة الدفع (اختياري)<input class="snote" maxlength="120" value="${esc(s.payNote||'')}" placeholder="مثال: تحويل الراجحي 12/9 رقم 5521"></label>
+    <label class="paychk"><input type="checkbox" class="sok"> تأكدت من وصول المبلغ في <b>تطبيق البنك</b> (وليس من صورة الإيصال فقط)، ومعه رمز الدفع <b dir="ltr">${payRef(s.id)}</b></label>`}
     <div class="two"><button type="button" class="btn sm blue ssave">${active?'احفظ التغييرات':'فعّل'}</button><span class="msg smsg" role="status"></span></div>
    </div>`}</div>`;
  }).join('')||'<p class="msg">لا يوجد طلاب بعد.</p>';
  document.querySelectorAll('#alist .stu').forEach(c=>{if(c.querySelector('.sp')){syncCard(c,false);limitBoxes(c)}});
+}
+function exportStudents(){
+ if(!students.length){$('acount').textContent='اضغط «تحديث» أولًا لتحميل الطلاب.';return}
+ const d=v=>{const t=v?.toDate?v.toDate():v?.seconds?new Date(v.seconds*1000):null;return t?ymd(t):''};
+ const rows=[['الاسم','الإيميل','رمز الدفع','الحالة','الباقة','اللغات','ينتهي في','الباقة المطلوبة','اللغات المطلوبة','ملاحظة الدفع','تاريخ التفعيل','تاريخ التسجيل']];
+ for(const s of students)rows.push([s.name||'',s.email||'',payRef(s.id),s.role==='admin'?'مدير':isActive(s)?'مفعّل':PLAN[s.plan]?'منتهي':'بانتظار التفعيل',
+  PLAN[s.plan]?pName(s.plan):'',arList(s.languages),s.plan==='Premium'?'غير محدود':d(s.expires),s.requestedPlan?pName(s.requestedPlan):'',arList(s.requestedLanguages),s.payNote||'',d(s.activatedAt),d(s.createdAt)]);
+ const csv='﻿'+rows.map(r=>r.map(c=>{c=String(c);if(/^[=+\-@]/.test(c))c="'"+c;return '"'+c.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download=`polyglotpath-students-${ymd(new Date())}.csv`;document.body.appendChild(a);a.click();a.remove();
+ $('acount').textContent=`تم تنزيل ${students.length} حساب ✓ احفظ الملف في مكان آمن.`;
 }
 async function saveStudent(card){
  const id=card.dataset.uid,m=card.querySelector('.smsg'),p=card.querySelector('.sp').value;
@@ -1601,12 +1649,16 @@ async function saveStudent(card){
  m.className='msg smsg';
  if(PLAN[p]&&p!=='Premium'&&langs.length!==PLAN[p].n){m.textContent=PLAN[p].n===1?'اختر لغة واحدة.':`اختر ${PLAN[p].n} لغات.`;return}
  if(PLAN[p]&&p!=='Premium'&&!/^\d{4}-\d{2}-\d{2}$/.test(dv)){m.textContent='اختر تاريخ الانتهاء.';return}
+ const st=students.find(x=>x.id===id),wasActive=st&&isActive(st),ok=card.querySelector('.sok');
+ if(PLAN[p]&&!wasActive&&ok&&!ok.checked){m.textContent='أكّد أولًا أنك رأيت المبلغ في تطبيق البنك.';ok.closest('.paychk').classList.add('warn');return}
  let expires=null;
  if(PLAN[p]&&p!=='Premium'){const [y,mo,d]=dv.split('-').map(Number);expires=fb.F.Timestamp.fromDate(new Date(y,mo-1,d,23,59,59))}
  const data={plan:p,languages:langs,expires};
+ const nt=card.querySelector('.snote');if(nt)data.payNote=nt.value.trim().slice(0,120);
+ if(PLAN[p]&&!wasActive){data.activatedAt=fb.F.serverTimestamp();data.activatedPlan=p}
  try{
   await fb.F.updateDoc(fb.F.doc(fb.db,'users',id),data);
-  Object.assign(students.find(x=>x.id===id),data);
+  Object.assign(students.find(x=>x.id===id),data,data.activatedAt?{activatedAt:{seconds:Date.now()/1000}}:{});
   drawStudents();
   const nm=document.querySelector(`.stu[data-uid="${CSS.escape(id)}"] .smsg`);if(nm){nm.textContent='تم الحفظ ✓';nm.classList.add('ok')}
   if(id===user.uid)refreshProfile();
