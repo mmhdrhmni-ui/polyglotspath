@@ -377,91 +377,24 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <body>
 <header>
  <div class="nav">
-  <a class="logo" href="#top" aria-label="Polyglot Path">
+  <a class="logo" href="#videos" aria-label="Polyglot Path">
    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#ffc93c"/><path d="M8 24c4-10 14-2 18-14" stroke="#1d3fd8" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="26" cy="10" r="3.5" fill="#ff5a3c"/></svg>
    Polyglot Path
   </a>
   <nav aria-label="القائمة الرئيسية">
-   <a href="#languages">اللغات</a>
    <a href="#videos">الفيديوهات</a>
-   <a href="#reviews">آراء الطلاب</a>
-   <a href="#faq">الأسئلة الشائعة</a>
-   <a href="#contact">تواصل معنا</a>
+   <a href="#books">الكتب</a>
    <a href="#admin" id="adminlink" hidden>لوحة المدير</a>
   </nav>
   <div class="acts">
-   <a class="btn sm sun" href="#plans">الباقات</a>
    <button class="btn sm ghost" type="button" data-open="signin" id="signbtn">تسجيل الدخول</button>
   </div>
  </div>
 </header>
 
-<section class="hero" id="top">
- <div class="wrap">
-  <div>
-   <h1>تعلّم لغة جديدة، خطوة واضحة في كل مرة.</h1>
-   <p>Polyglot Path يعلّمك ١٠ لغات عالمية من خلال دروس فيديو قائمة على المحادثة ومنهجية التكرار المتباعد، مع كتب رقمية لكل لغة.</p>
-   <div class="cta">
-    <a class="btn sun" href="#plans">اطّلع على الباقات</a>
-    <a class="btn ghost" href="#languages">اكتشف اللغات</a>
-   </div>
-   <ul class="facts">
-    <li><b>10</b><span>لغات</span></li>
-    <li><b>5</b><span>مستويات لكل لغة</span></li>
-    <li><b>150</b><span>درس فيديو لكل لغة</span></li>
-    <li><b>99</b><span>ريال تبدأ منها الأسعار</span></li>
-   </ul>
-  </div>
-  <div class="gwrap">
-   <div class="stage" id="gstage" hidden>
-    <div class="halo"></div>
-    <canvas id="globe" aria-label="كرة أرضية تدور، عليها تحيات بعشر لغات"></canvas>
-    <div class="bubbles" id="gbubbles"></div>
-    <div class="gcard hide" id="gcard" role="status" aria-live="polite"><div class="big" id="gbig"></div><div class="t" id="gtxt"></div></div>
-   </div>
-   <p class="ghint" id="ghint" hidden>اسحب الكرة لتديرها · المس الفقاعة لتسمع النطق 🔊</p>
-   <div class="map" id="gfallback" aria-hidden="true"><svg viewBox="0 0 700 600" id="mapsvg"></svg></div>
-  </div>
- </div>
-</section>
-
-<section class="band why" id="why">
- <div class="wrap">
-  <h2>لماذا Polyglot Path مختلف؟</h2>
-  <p class="lead">لا حفظ ممل ولا دروس مثل المدرسة. تتعلّم اللغة كما يستخدمها الناس فعلًا.</p>
-  <div class="whys">
-   <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1d3fd8"/><path d="M11 27c3-9 6-13 9-13s4 6 9 6" stroke="#ffc93c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="11" cy="27" r="2.5" fill="#fff"/><circle cx="20" cy="14" r="2.5" fill="#fff"/><circle cx="29" cy="20" r="2.5" fill="#fff"/></svg></span><h3>التكرار المتباعد</h3><p>منهجية مدعومة بالأبحاث العلمية، وهي أساس دروسنا: نفس العبارات والمحادثات تعود إليك في دروس لاحقة على فترات مدروسة، قبل أن تنساها، فتثبت في ذاكرتك لمدة طويلة.</p></div>
-   <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff5a3c"/><rect x="9" y="11" width="15" height="11" rx="4" fill="#fff"/><rect x="16" y="18" width="15" height="11" rx="4" fill="#ffc93c"/></svg></span><h3>محادثة عملية من أول يوم</h3><p>كل درس محادثة حقيقية تسمعها وتطبّقها. لا قواعد جافة ولا تلقين، بل لغة تستخدمها في حياتك.</p></div>
-   <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffc93c"/><rect x="10" y="12" width="20" height="17" rx="3" fill="#fff"/><rect x="10" y="12" width="20" height="5" rx="2" fill="#1d3fd8"/><path d="M15 23l3 3 6-6" stroke="#1d3fd8" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span><h3>درس يومي</h3><p>خطوة صغيرة كل يوم، ٣٠ دقيقة فقط، تبني عادة تعلّم ثابتة بدون ضغط.</p></div>
-   <div class="wcard"><span class="wic"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1aa055"/><rect x="11" y="10" width="8" height="20" rx="1.5" fill="#fff"/><rect x="21" y="10" width="8" height="20" rx="1.5" fill="#ffc93c"/></svg></span><h3>أشهر الكتب العالمية</h3><p>مكتبة رقمية تضم أشهر الكتب العالمية لتعلّم كل لغة من لغاتنا، تقرؤها داخل الموقع.</p></div>
-  </div>
-  <div class="wcta">
-   <p><b>والنتيجة؟</b> تلاحظ تقدّمك من الدروس الأولى، و<b>نضمن لك الوصول إلى مستوى B1</b> في المحادثة والتطبيق العملي بعد إنهاء كل المستويات.</p>
-   <button type="button" class="btn sun big" id="freebtn">▶ شاهد أول درس مجانًا</button>
-   <span class="wsmall">بدون تسجيل · متاح في كل اللغات العشر</span>
-  </div>
- </div>
-</section>
-
-<section class="band" id="languages">
- <div class="wrap">
-  <h2>١٠ لغات تختار منها</h2>
-  <p class="lead">اضغط على أي لغة لتعرف عدد المتحدثين بها وأهميتها. كل لغة فيها ٥ مستويات من دروس المحادثة.</p>
-  <div class="langs" id="langs"></div>
-  <div class="more"><a class="btn blue" href="#plans">اطّلع على الباقات</a></div>
- </div>
-</section>
-
 <section class="band vids" id="videos">
  <div class="wrap">
-  <h2>دروس الفيديو: ٥ مستويات لكل لغة</h2>
-  <p class="lead">كل مستوى محادثات حقيقية مع تكرار مدروس للعبارات بين الدروس، فتتعلّم الفهم والكلام من اليوم الأول. تبدأ كل لغة من المستوى ١ وتنتهي بالمستوى ٥، ومع كل مستوى تكمله تحصل على شهادة إتمام.</p>
-  <ul class="vstats">
-   <li><b>5</b><span>مستويات</span></li>
-   <li><b>30</b><span>درسًا في كل مستوى</span></li>
-   <li><b>30 دقيقة</b><span>لكل درس</span></li>
-   <li><b>75 ساعة</b><span>محادثة لكل لغة</span></li>
-  </ul>
+  <h2>دروسي</h2>
   <div class="player">
    <div>
     <span class="lbl">اللغة</span>
@@ -477,15 +410,13 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <p class="pnote" id="vnote"></p>
    </div>
   </div>
-  <div class="more"><a class="btn sun" href="#plans">اطّلع على الباقات</a></div>
  </div>
 </section>
 
 <section class="band books" id="books">
  <div class="wrap">
   <h2>الكتب الرقمية</h2>
-  <p class="lead">كتب كل لغة تُفتح وتُقرأ داخل الموقع. متاحة لكل المشتركين في لغتهم.</p>
-  <div class="bookbox">
+    <div class="bookbox">
    <span class="lbl" style="color:var(--mute)">اللغة</span>
    <div class="chips" id="blang" role="tablist" aria-label="اختر لغة الكتب"></div>
    <div id="bbody"></div>
@@ -493,134 +424,20 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  </div>
 </section>
 
-<section class="band" id="how">
- <div class="wrap">
-  <h2>كيف تبدأ؟</h2>
-  <p class="lead">ثلاث خطوات بسيطة.</p>
-  <div class="steps">
-   <div class="step"><div class="n">1</div><h3>اختر باقتك</h3><p>اختر لغتك ومدة اشتراكك: شهر، أو 3 أشهر، أو 6 أشهر.</p></div>
-   <div class="step"><div class="n">2</div><h3>أنشئ حسابك</h3><p>اضغط على الباقة وسجّل حسابك، ثم حوّل المبلغ إلى حسابنا البنكي وأرسل الإيصال على واتساب. يتفعّل حسابك خلال 12 ساعة.</p></div>
-   <div class="step"><div class="n">3</div><h3>ابدأ التعلّم</h3><p>شاهد الدرس، وكرّر المحادثات، وبعد ساعة يُفتح الدرس التالي. اقرأ الكتب ولاحظ تقدّمك.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="band plans-band" id="plans">
- <div class="wrap">
-  <h2>باقات واضحة وأسعار واضحة</h2>
-  <p class="lead">الأسعار بالريال السعودي. كل باقة تشمل لغة واحدة بكل دروسها وكتبها، والفرق في المدة فقط. بعد إنهاء أي درس يُفتح الدرس التالي بعد ساعة، حتى تراجع ما تعلّمته قبل أن تنتقل. ينتهي الاشتراك تلقائيًا بانتهاء مدته.</p>
-  <div class="plans" id="plans-grid"></div>
-  <p class="guar">🎯 <b>ضماننا:</b> تصل إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة، وباقة <b>6 أشهر</b> تعطيك وقتًا مريحًا لإنهائها كلها.</p>
-  <p class="payline">🏦 الدفع بتحويل بنكي: اضغط على الباقة وسجّل حسابك، فتظهر لك بيانات التحويل. بعد التحويل أرسل الإيصال على واتساب، ويتفعّل اشتراكك خلال 12 ساعة.</p>
-  <div class="scroll">
-   <table aria-label="مقارنة الباقات">
-    <thead><tr><th>المزايا</th><th>شهر</th><th>3 أشهر</th><th>6 أشهر</th></tr></thead>
-    <tbody id="cmp"></tbody>
-   </table>
-  </div>
- </div>
-</section>
-
-<section class="band reviews" id="reviews">
- <div class="wrap">
-  <h2>آراء طلابنا</h2>
-  <p class="lead" id="rvsum">آراء حقيقية من طلاب مشتركين في Polyglot Path.</p>
-  <div class="rvlist" id="rvlist"></div>
-  <div class="rvform" id="rvform"></div>
- </div>
-</section>
-
-<section class="band faq" id="faq">
- <div class="wrap">
-  <h2>الأسئلة الشائعة</h2>
-  <div class="faqs">
-   <details><summary>متى يتفعّل حسابي بعد الدفع؟</summary><p>خلال <b>12 ساعة</b> من إرسال إيصال التحويل على واتساب. اكتب في الرسالة الإيميل الذي سجّلت به في الموقع حتى نتعرّف على دفعتك بسرعة.</p></details>
-   <details><summary>كيف أدفع؟</summary><p>اضغط على زر الباقة التي تريدها وسجّل حسابك، فتظهر لك بيانات التحويل البنكي. حوّل المبلغ واكتب <b>رمز الدفع</b> الخاص بك في ملاحظة التحويل، ثم أرسل صورة الإيصال على رقمنا الرسمي في واتساب <span dir="ltr">+966 59 701 8454</span>. لا نطلب منك أبدًا رمز التحقق أو بيانات بطاقتك.</p></details>
-   <details><summary>هل يمكنني تعلّم لغتين أو 3 لغات في نفس الوقت؟</summary><p>نعم، يمكنك تعلّم لغتين وحتى 3 لغات في نفس الوقت، بشرط أن تكون <b>من عائلات لغوية مختلفة</b>، مثل الإسبانية مع اليابانية مع الألمانية. أما تعلّم لغتين متقاربتين معًا، مثل <b>الإسبانية والبرتغالية</b>، فهو ممكن، لكنه سيأخذ منك وقتًا أطول لأنك ستخلط بين كلماتهما، ولذلك لا ننصح به. الأفضل أن تُتقن واحدة منهما أولًا، ثم تبدأ الأخرى.</p></details>
-   <details><summary>هل أستطيع تغيير اللغة بعد الاشتراك؟</summary><p>لا. اللغة التي تختارها عند الاشتراك ثابتة ولا يمكن تغييرها، لذلك ننصحك بمشاهدة الدرس الأول المجاني قبل أن تختار.</p></details>
-   <details><summary>ماذا أتعلّم في كل مستوى؟</summary><p>كل مستوى عبارة عن محادثات حقيقية مع تكرار مدروس للعبارات بين الدروس (التكرار المتباعد)، بدون عناوين نظرية أو قواعد جافة. 30 درسًا في كل مستوى، مدة كل درس 30 دقيقة.</p></details>
-   <details><summary>ما المستوى الذي سأصل إليه؟</summary><p>نضمن لك الوصول إلى مستوى <b>B1</b> في المحادثة والتطبيق العملي بعد إنهاء جميع المستويات الخمسة (150 درسًا). باقة 6 أشهر تعطيك وقتًا مريحًا لإنهائها.</p></details>
-   <details><summary>هل أحصل على شهادة؟</summary><p>نعم. عند إنهاء كل دروس المستوى تظهر لك شهادة إتمام باسمك من Polyglot Path، تحمّلها كصورة.</p></details>
-   <details><summary>هل يمكنني استرجاع المبلغ؟</summary><p>نعم، خلال <b>يومين (48 ساعة)</b> من الدفع. راسلنا على polyglotepath@gmail.com وسنعيد المبلغ بنفس طريقة الدفع. اقرأ <a href="#refund">سياسة الاسترجاع</a>.</p></details>
-   <details><summary>كم مدة الاشتراك؟</summary><p>شهر واحد (99 ريال)، أو 3 أشهر (229 ريال)، أو 6 أشهر (300 ريال). بعد إنهاء أي درس يُفتح الدرس التالي بعد ساعة واحدة، فتتقدّم بالسرعة التي تناسبك. ينتهي الاشتراك تلقائيًا عند انتهاء مدته، وتقدر تجدده من قسم الباقات.</p></details>
-   <details><summary>إذا خرجت من الدرس في منتصفه، هل أبدأ من جديد؟</summary><p>لا. يحفظ الموقع الدقيقة التي توقفت عندها، ويظهرها على مربع الدرس، وعندما تعود يكمل الفيديو من نفس الدقيقة. وعندما تنهي الدرس كاملًا تظهر عليه علامة «تمت المشاهدة».</p></details>
-   <details><summary>هل أستطيع التعلّم من الجوال؟</summary><p>نعم، الموقع يعمل على الجوال والتابلت والكمبيوتر، وتقدّمك محفوظ في حسابك على كل الأجهزة.</p></details>
-  </div>
- </div>
-</section>
-
-<section class="band report" id="report">
- <div class="wrap">
-  <h2>البلاغات</h2>
-  <p class="lead">واجهت مشكلة في فيديو، أو في حسابك، أو في الدفع؟ أو عندك شكوى أو اقتراح؟ أرسل بلاغك هنا، وسنراجعه ونرد عليك في أقرب وقت.</p>
-  <form class="rvform" id="rpform" novalidate style="display:block">
-   <label class="f">نوع البلاغ<select id="rptype">
-    <option value="video">مشكلة في فيديو أو درس</option>
-    <option value="tech">مشكلة تقنية في الموقع</option>
-    <option value="account">مشكلة في الحساب أو تسجيل الدخول</option>
-    <option value="payment">مشكلة في الدفع أو التفعيل</option>
-    <option value="complaint">شكوى</option>
-    <option value="other">اقتراح أو أخرى</option>
-   </select></label>
-   <label class="f">اشرح المشكلة<textarea id="rptext" maxlength="1000" placeholder="مثال: الدرس 5 من المستوى 1 في الإسبانية لا يعمل."></textarea></label>
-   <label class="f">إيميلك أو رقم واتساب (للرد عليك)<input id="rpcontact" maxlength="120" class="ltrin" dir="ltr"></label>
-   <div class="arow" style="margin:6px 0 0"><button type="submit" class="btn blue" id="rpsend">أرسل البلاغ</button><span class="msg" id="rpmsg" role="status" style="margin:0"></span></div>
-  </form>
- </div>
-</section>
-
-<section class="band contact" id="contact">
- <div class="wrap">
-  <div>
-   <h2>عندك سؤال؟ نحن هنا لمساعدتك.</h2>
-   <p>راسلنا على الإيميل أو واتساب للاشتراك في باقة، أو للسؤال عن لغة، أو لإرسال إيصال التحويل.</p>
-  </div>
-  <div class="mailbox">
-   <span style="font-size:14px;font-weight:600">راسلنا على</span>
-   <span class="addr">polyglotepath@gmail.com</span>
-   <div class="row">
-    <a class="btn blue" href="mailto:polyglotepath@gmail.com">أرسل بريدًا</a>
-    <button class="btn ghost" id="copy" type="button">انسخ العنوان</button>
-   </div>
-   <span id="copied" role="status"></span>
-   <span style="font-size:14px;font-weight:600;margin-top:14px">أو واتساب</span>
-   <span class="addr" dir="ltr">+966 59 701 8454</span>
-   <div class="row">
-    <a class="btn wa" href="https://wa.me/966597018454" target="_blank" rel="noopener">راسلنا على واتساب</a>
-    <a class="btn ghost" href="#report">أرسل بلاغًا</a>
-   </div>
-  </div>
- </div>
-</section>
-
 <section class="band admin" id="admin" hidden>
  <div class="wrap">
   <h2>لوحة المدير</h2>
-  <p class="lead">لا يراها إلا المدير. فعّل الطلاب بعد الدفع، وأضف روابط الفيديوهات والكتب.</p>
+  <p class="lead">أضف روابط الفيديوهات والكتب.</p>
   <div class="tabs atabs" role="tablist">
-   <button type="button" role="tab" data-at="students" aria-selected="true">الطلاب</button>
-   <button type="button" role="tab" data-at="videos" aria-selected="false">الفيديوهات</button>
+   <button type="button" role="tab" data-at="videos" aria-selected="true">الفيديوهات</button>
    <button type="button" role="tab" data-at="books" aria-selected="false">الكتب</button>
-   <button type="button" role="tab" data-at="pay" aria-selected="false">الدفع</button>
-   <button type="button" role="tab" data-at="reports" aria-selected="false">البلاغات <span id="rpcount"></span></button>
   </div>
 
-  <div id="a-reports" hidden>
-   <div class="arow"><label class="f">عرض<select id="rpfilter"><option value="new">الجديدة فقط</option><option value="all">الكل</option></select></label><button type="button" class="btn sm blue" id="rpreload">تحديث</button></div>
-   <div id="rplist" class="alist"></div>
-  </div>
+  
 
-  <div id="a-students">
-   <div class="arow">
-    <input id="asearch" type="search" placeholder="ابحث بالاسم أو الإيميل" aria-label="ابحث عن طالب">
-    <button type="button" class="btn sm blue" id="areload">تحديث</button>
-    <button type="button" class="btn sm ghost" id="aexport">⬇ تصدير نسخة احتياطية (Excel)</button>
-   </div>
-   <p class="msg" id="acount"></p>
-   <div id="alist" class="alist"></div>
-  </div>
+  
 
-  <div id="a-videos" hidden>
+  <div id="a-videos">
    <div class="arow">
     <label class="f">اللغة<select id="avlang"></select></label>
     <label class="f">المستوى<select id="avlevel"></select></label>
@@ -631,17 +448,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
    <div class="arow"><button type="button" class="btn blue" id="avsave">احفظ الفيديوهات</button><span class="msg" id="avmsg" role="status"></span></div>
   </div>
 
-  <div id="a-pay" hidden>
-   <h3 style="margin:0 0 4px">بيانات التحويل البنكي وواتساب</h3>
-   <p class="msg" style="margin-top:0">تظهر للطالب في نافذة «حسابي» بعد إنشاء حسابه، مع زر لإرسال الإيصال على واتساب.</p>
-   <div class="paygrid">
-    <label class="f">اسم البنك<input id="pbank" placeholder="مصرف الراجحي"></label>
-    <label class="f">اسم صاحب الحساب<input id="pholder"></label>
-    <label class="f">رقم الآيبان IBAN<input id="piban" class="ltrin" placeholder="SA…"></label>
-    <label class="f">رقم واتساب (مع رمز الدولة)<input id="pwa" class="ltrin" inputmode="tel" placeholder="9665XXXXXXXX"></label>
-   </div>
-   <div class="arow"><button type="button" class="btn blue" id="psave">احفظ بيانات الدفع</button><span class="msg" id="pmsg" role="status"></span></div>
-  </div>
+  
 
   <div id="a-books" hidden>
    <div class="arow"><label class="f">اللغة<select id="ablang"></select></label></div>
@@ -680,16 +487,6 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  </form>
 </dialog>
 
-<dialog id="langinfo" aria-labelledby="lititle">
- <form method="dialog" class="x"><button class="close" aria-label="إغلاق">×</button></form>
- <div class="li-head"><span class="li-hi" id="lihi"></span><div><h3 id="lititle"></h3><span id="linat" style="color:var(--mute)"></span></div></div>
- <div class="li-stats" id="listats"></div>
- <p id="lisum"></p>
- <h4>لماذا تتعلّمها؟</h4>
- <ul class="li-why" id="liwhy"></ul>
- <p class="li-src">أعداد المتحدثين: تقديرات Ethnologue لعام 2025، مقرّبة.</p>
- <div class="row2"><button type="button" class="btn blue" id="liwatch">شاهد الدروس</button><a class="btn ghost" href="#plans" id="liplans">الباقات</a></div>
-</dialog>
 
 <dialog id="remind" aria-labelledby="rmttl">
  <form method="dialog" class="x"><button class="close" aria-label="إغلاق">×</button></form>
@@ -719,225 +516,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  <div class="vid" id="pbox"></div>
 </dialog>
 
-<dialog id="legal" class="wide" aria-labelledby="lgtitle">
- <form method="dialog" class="x"><button class="close" aria-label="إغلاق">×</button></form>
- <div class="tabs ltabs" role="tablist">
-  <button type="button" role="tab" data-lg="terms">الشروط والأحكام</button>
-  <button type="button" role="tab" data-lg="privacy">سياسة الخصوصية</button>
-  <button type="button" role="tab" data-lg="refund">سياسة الاسترجاع</button>
- </div>
- <div class="legal" id="lg-terms">
-  <h3 id="lgtitle">الشروط والأحكام</h3>
-  <p>آخر تحديث: ديسمبر 2026. باستخدامك موقع Polyglot Path أو اشتراكك فيه فأنت توافق على هذه الشروط.</p>
-  <h4>١. مقدّم الخدمة</h4><p>تقدّم الخدمة منصة <b>Polyglot Path</b> (polyglotpath)، المملكة العربية السعودية. للتواصل: <span class="ltr">polyglotepath@gmail.com</span>.</p>
-  <h4>٢. الخدمة</h4><p>دروس فيديو لتعلّم اللغات قائمة على المحادثة ومنهجية التكرار المتباعد، وكتب رقمية حسب الباقة، وشهادة إتمام لكل مستوى.</p>
-  <h4>٣. الباقات ومدة الاشتراك</h4><p>كل باقة تشمل لغة واحدة مع دروسها وكتبها الرقمية: شهر واحد (99 ريال)، أو 3 أشهر (229 ريال)، أو 6 أشهر (300 ريال). يُفتح الدرس التالي بعد ساعة من إنهاء الدرس السابق. تبقى الباقات السابقة للمشتركين القدامى سارية حتى نهاية مدتها. ينتهي الاشتراك تلقائيًا عند انتهاء مدته، ولا يتجدد إلا بطلب ودفع جديد.</p>
-  <h4>٤. الدفع والتفعيل</h4><p>يتم الدفع بتحويل بنكي إلى الحساب الظاهر في صفحة «حسابي» فقط، مع كتابة رمز الدفع الخاص بالمشترك في ملاحظة التحويل، ثم يُرسل المشترك صورة الإيصال على رقم واتساب الرسمي. يُفعَّل الحساب خلال 12 ساعة بعد التأكد من وصول المبلغ فعليًا إلى حسابنا. لا نطلب أبدًا رمز التحقق (OTP) أو كلمات المرور أو بيانات البطاقات، ولا نتحمل أي مبلغ يُحوَّل إلى حساب أو رقم غير الظاهرين في الموقع.</p><h4>٤ب. الإيصالات المزوّرة</h4><p>إرسال إيصال مزوّر أو معدّل يؤدي إلى إيقاف الحساب نهائيًا، ويحق لنا اتخاذ الإجراءات النظامية.</p>
-  <h4>٥. اختيار اللغة</h4><p>اللغة أو اللغات التي يختارها المشترك عند الاشتراك نهائية، ولا يمكن تغييرها بعد التفعيل.</p>
-  <h4>٦. الحساب</h4><p>الحساب شخصي ولا يجوز مشاركته مع غيرك. يحق لنا إيقاف الحساب دون استرجاع المبلغ عند مشاركة الحساب أو نشر المحتوى.</p>
-  <h4>٧. حقوق المحتوى</h4><p>جميع الدروس والكتب والمواد ملك لـ Polyglot Path أو لأصحابها، ويُمنع تحميلها أو تسجيلها أو إعادة نشرها أو بيعها بأي شكل.</p>
-  <h4>٨. ضمان المستوى</h4><p>نضمن وصول المشترك إلى مستوى B1 في المحادثة والتطبيق العملي، بشرط إكمال جميع دروس المستويات الخمسة (150 درسًا) في اللغة المشترك فيها خلال مدة اشتراك فعّالة.</p>
-  <h4>٩. الاسترجاع</h4><p>يحق للمشترك طلب استرجاع المبلغ خلال يومين (48 ساعة) من الدفع، حسب <a href="#refund">سياسة الاسترجاع</a>.</p>
-  <h4>١٠. التعديلات</h4><p>قد نعدّل هذه الشروط، ونعلن أي تعديل في هذه الصفحة. استمرارك في استخدام الموقع يعني موافقتك على الشروط المعدّلة.</p>
- </div>
- <div class="legal" id="lg-privacy" hidden>
-  <h3>سياسة الخصوصية</h3>
-  <p>آخر تحديث: ديسمبر 2026.</p>
-  <h4>ما البيانات التي نجمعها؟</h4><p>اسمك، وبريدك الإلكتروني، والباقة واللغات التي تختارها، وتاريخ انتهاء اشتراكك، وتقدّمك في الدروس (الدقيقة التي توقفت عندها والدروس التي أكملتها).</p>
-  <h4>لماذا نجمعها؟</h4><p>لإنشاء حسابك وتفعيل اشتراكك، ولحفظ تقدّمك وإكمال الدروس من حيث توقفت، ولإصدار شهادات الإتمام، وللتواصل معك بخصوص حسابك.</p>
-  <h4>أين تُحفظ؟</h4><p>تُحفظ بيانات الحساب لدى خدمة Firebase من Google. تُعرض الفيديوهات والكتب عبر خدمات خارجية مثل YouTube وGoogle Drive، ولكل منها سياسة خصوصية خاصة.</p>
-  <h4>بيانات الدفع</h4><p>يتم الدفع بتحويل بنكي. نحتفظ برمز الدفع وملاحظة التحويل وتاريخ التفعيل في سجلاتنا، ونستخدم إيصال التحويل الذي ترسله على واتساب فقط للتأكد من الدفع وتفعيل اشتراكك. لا نطلب ولا نحفظ أي بيانات بطاقات بنكية.</p>
-  <h4>مشاركة البيانات</h4><p>لا نبيع بياناتك ولا نشاركها مع أي جهة لأغراض تسويقية.</p>
-  <h4>حقوقك</h4><p>يمكنك طلب الاطلاع على بياناتك أو تعديلها أو حذف حسابك بمراسلتنا على <span class="ltr">polyglotepath@gmail.com</span>.</p>
- </div>
- <div class="legal" id="lg-refund" hidden>
-  <h3>سياسة الاسترجاع</h3>
-  <p>آخر تحديث: ديسمبر 2026.</p>
-  <h4>مدة الاسترجاع</h4><p>يمكنك طلب استرجاع المبلغ كاملًا خلال <b>يومين (48 ساعة)</b> من وقت الدفع.</p>
-  <h4>كيف أطلب الاسترجاع؟</h4><p>راسلنا على <span class="ltr">polyglotepath@gmail.com</span> من الإيميل المسجّل في حسابك، أو على رقم واتساب الرسمي، مع ذكر رمز الدفع والباقة وتاريخ التحويل.</p>
-  <h4>طريقة الإرجاع</h4><p>يُعاد المبلغ بتحويل بنكي إلى نفس الحساب الذي حوّلت منه فقط، ويُلغى اشتراكك عند الاسترجاع. قد يستغرق ظهور المبلغ في حسابك عدة أيام حسب البنك.</p>
-  <h4>بعد مرور يومين</h4><p>لا يمكن استرجاع المبلغ بعد مرور 48 ساعة من الدفع.</p>
- </div>
-</dialog>
 
-<footer>
- <div class="wrap">
-  <span>© <span id="yr"></span> Polyglot Path · ١٠ لغات، طريق واحد.</span>
-  <nav class="flinks" aria-label="روابط قانونية"><a href="#terms">الشروط والأحكام</a><a href="#privacy">سياسة الخصوصية</a><a href="#refund">سياسة الاسترجاع</a><a href="#faq">الأسئلة الشائعة</a><a href="#report">البلاغات</a></nav>
-  <span class="ltr">polyglotepath@gmail.com · <a href="https://wa.me/966597018454" style="color:inherit">WhatsApp +966 59 701 8454</a></span>
- </div>
-</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-<script>
-/* ---------- hero globe: greetings in 10 languages, tap to hear ---------- */
-(function(){
-const stage=document.getElementById('gstage'),fb=document.getElementById('gfallback');
-const fail=()=>{window.globeFailed=true;if(window.drawOldMap)window.drawOldMap();};
-if(!window.d3||!d3.geoOrthographic||!window.topojson||!stage){fail();return}
-stage.hidden=false;document.getElementById('ghint').hidden=false;fb.hidden=true;
-
-const LANGS=[
- {k:'es',ar:'الإسبانية',w:'Hola',r:'أولا',m:'مرحبًا',lang:'es-ES',lon:-3.7,lat:40.4,ids:[724]},
- {k:'pt',ar:'البرتغالية - البرازيلية',w:'Olá',r:'أولا',m:'مرحبًا',lang:'pt-BR',lon:-47.9,lat:-15.8,ids:[76]},
- {k:'it',ar:'الإيطالية',w:'Ciao',r:'تشاو',m:'أهلًا',lang:'it-IT',lon:12.5,lat:41.9,ids:[380]},
- {k:'fr',ar:'الفرنسية',w:'Bonjour',r:'بونجور',m:'مرحبًا / صباح الخير',lang:'fr-FR',lon:2.35,lat:48.85,ids:[250]},
- {k:'de',ar:'الألمانية',w:'Hallo',r:'هالو',m:'مرحبًا',lang:'de-DE',lon:13.4,lat:52.5,ids:[276]},
- {k:'ru',ar:'الروسية',w:'Привет',r:'بريفيت',m:'مرحبًا',lang:'ru-RU',lon:37.6,lat:55.75,ids:[643]},
- {k:'tr',ar:'التركية',w:'Merhaba',r:'مرحبا',m:'مرحبًا',lang:'tr-TR',lon:32.85,lat:39.93,ids:[792]},
- {k:'ko',ar:'الكورية',w:'안녕하세요',r:'أنيونغ هاسيو',m:'مرحبًا',lang:'ko-KR',lon:126.98,lat:37.57,ids:[410]},
- {k:'ja',ar:'اليابانية',w:'こんにちは',r:'كونيتشيوا',m:'مرحبًا',lang:'ja-JP',lon:139.7,lat:35.7,ids:[392]},
- {k:'zh',ar:'الصينية - الماندرين',w:'你好',r:'ني هاو',m:'مرحبًا',lang:'zh-CN',lon:116.4,lat:39.9,ids:[156]}
-];
-const HL=new Set(LANGS.flatMap(l=>l.ids));
-const cv=document.getElementById('globe'),ctx=cv.getContext('2d'),wrap=document.getElementById('gbubbles');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let countries=null,size=0,dpr=1,rot=[-20,-18],dragging=false,moved=0,last=null,vel=0,active=null,idle=0,target=null,running=true;
-const proj=d3.geoOrthographic().clipAngle(90).precision(.5);
-const path=d3.geoPath(proj,ctx),grat=d3.geoGraticule10();
-
-/* ---- speech: called directly inside the tap, so phones allow the sound ---- */
-const SS=window.speechSynthesis;let utter=null,voices=[];
-const loadVoices=()=>{try{voices=SS?SS.getVoices():[]}catch(e){}};
-if(SS){loadVoices();if('onvoiceschanged' in SS)SS.onvoiceschanged=loadVoices}
-function speak(l){
- if(!SS||!window.SpeechSynthesisUtterance){warn('المتصفح لا يدعم النطق. جرّب Chrome أو Safari.');return}
- try{
-  if(SS.speaking||SS.pending)SS.cancel();
-  SS.resume();
-  const u=new SpeechSynthesisUtterance(l.w);
-  u.lang=l.lang;u.rate=.8;u.pitch=1;u.volume=1;
-  if(!voices.length)loadVoices();
-  const low=l.lang.toLowerCase(),two=low.slice(0,2);
-  const v=voices.find(x=>(x.lang||'').replace('_','-').toLowerCase()===low)||voices.find(x=>(x.lang||'').toLowerCase().startsWith(two));
-  if(v)u.voice=v;
-  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')warn('لم يشتغل الصوت. ارفع صوت الجهاز وأوقف الوضع الصامت، ثم اضغط 🔊.')};
-  utter=u;// keep a reference so the browser doesn't drop it
-  SS.speak(u);
-  // some Chrome versions pause long-idle speech: nudge it
-  setTimeout(()=>{try{if(SS.paused)SS.resume()}catch(e){}},250);
- }catch(e){warn('لم يشتغل الصوت على هذا الجهاز.')}
-}
-function warn(t){const w=document.querySelector('#gtxt .warn');if(w)w.textContent=t}
-
-/* ---- bubbles ---- */
-const els=LANGS.map(l=>{
- const b=document.createElement('button');b.type='button';b.className='bub';b.lang=l.lang.slice(0,2);
- b.setAttribute('aria-label',`${l.ar}: ${l.w}، اضغط لسماع النطق`);
- b.innerHTML=`${l.w}<span class="spk" aria-hidden="true">🔊</span>`;
- b.addEventListener('click',e=>{e.stopPropagation();select(l,true)});
- const d=document.createElement('span');d.className='gdot';
- wrap.append(d,b);return{l,b,d};
-});
-function select(l,sound){
- active=l.k;idle=0;
- els.forEach(e=>e.b.classList.toggle('on',e.l.k===l.k));
- const b=els.find(e=>e.l.k===l.k).b;
- if(sound){b.classList.remove('talk');void b.offsetWidth;b.classList.add('talk')}
- document.getElementById('gbig').textContent=l.w;
- document.getElementById('gtxt').innerHTML=`<b>${l.ar}</b><br>تُنطق «${l.r}»، ومعناها: ${l.m}<div class="warn"></div>`;
- const c=document.getElementById('gcard');c.classList.remove('hide');
- let again=c.querySelector('.again');
- if(!again){again=document.createElement('button');again.type='button';again.className='again';again.textContent='🔊';c.appendChild(again);
-  again.addEventListener('click',()=>{const L=LANGS.find(x=>x.k===active);if(L)speak(L)})}
- again.setAttribute('aria-label','استمع إلى '+l.w);
- target=[-l.lon,-Math.max(-35,Math.min(35,l.lat))+5];
- if(sound)speak(l);
-}
-
-function resize(){
- const r=stage.getBoundingClientRect();size=r.width;dpr=Math.min(2,window.devicePixelRatio||1);
- cv.width=size*dpr;cv.height=size*dpr;proj.translate([size/2,size/2]).scale(size*.43);
- els.forEach(e=>{e.w=0});
-}
-addEventListener('resize',resize);
-
-function draw(){
- ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,size,size);
- proj.rotate(rot);
- const c=size/2,R=proj.scale();
- const g=ctx.createRadialGradient(c-R*.35,c-R*.4,R*.1,c,c,R);
- g.addColorStop(0,'#4f74ff');g.addColorStop(.7,'#2447d9');g.addColorStop(1,'#132e9a');
- ctx.beginPath();path({type:'Sphere'});ctx.fillStyle=g;ctx.fill();
- ctx.beginPath();path(grat);ctx.strokeStyle='rgba(255,255,255,.10)';ctx.lineWidth=1;ctx.stroke();
- if(countries){
-  const act=active&&LANGS.find(l=>l.k===active).ids;
-  for(const f of countries){
-   ctx.beginPath();path(f);
-   ctx.fillStyle=act&&act.includes(+f.id)?'#ffc93c':HL.has(+f.id)?'#c9d6ff':'#7f98ff';
-   ctx.fill();ctx.strokeStyle='rgba(20,48,126,.55)';ctx.lineWidth=.5;ctx.stroke();
-  }
- }
- ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1.5;ctx.stroke();
- // bubbles: nearest first, others pushed aside so they never overlap
- const center=[-rot[0],-rot[1]],placed=[],lines=[];
- const vis=els.map(e=>{const p=[e.l.lon,e.l.lat];return{e,xy:proj(p),dist:d3.geoDistance(p,center)}}).sort((a,b)=>a.dist-b.dist);
- for(const {e,xy,dist} of vis){
-  if(!xy||dist>Math.PI/2-.12){e.b.style.opacity=0;e.b.style.pointerEvents='none';e.d.style.opacity=0;continue}
-  const depth=Math.cos(dist),sc=(.72+.32*depth)*(size<440?.86:1);
-  if(!e.w){e.w=e.b.offsetWidth;e.h=e.b.offsetHeight}
-  const w=e.w*sc,h=e.h*sc,bx=xy[0]-w/2,by=xy[1]-h-12;
-  const C=[[0,0],[0,-(h+6)],[w*.55+4,-(h*.55)],[-(w*.55+4),-(h*.55)],[w*.55+4,-(h*1.6)],[-(w*.55+4),-(h*1.6)],[0,-(2*h+12)],[w+8,0],[-(w+8),0],[0,h+26],[w*.55+4,h+26],[-(w*.55+4),h+26],[0,2*h+32]];
-  let pos=null;
-  for(const [dx,dy] of C){
-   const r={x:bx+dx,y:by+dy,w,h};
-   if(r.y<0||r.x<0||r.x+w>size||r.y+h>size)continue;
-   if(!placed.some(q=>r.x<q.x+q.w+3&&r.x+w+3>q.x&&r.y<q.y+q.h+3&&r.y+h+3>q.y)){pos=r;break}
-  }
-  if(!pos)pos={x:bx,y:by,w,h};
-  placed.push(pos);
-  if(Math.abs(pos.x-bx)>1||Math.abs(pos.y-by)>1)lines.push([xy[0],xy[1],pos.x+w/2,pos.y>xy[1]?pos.y:pos.y+h+6]);
-  e.d.style.opacity=1;e.d.style.transform=`translate(${xy[0]}px,${xy[1]}px)`;
-  e.b.style.opacity=Math.min(1,depth*2.2);
-  e.b.style.pointerEvents=depth>.25?'auto':'none';
-  e.b.style.zIndex=Math.round(depth*100);
-  e.b.style.transform=`translate(${pos.x}px,${pos.y}px) scale(${sc})`;
- }
- ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.5;
- for(const [x1,y1,x2,y2] of lines){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
-}
-
-function tick(){
- if(running){
-  if(!dragging){
-   if(target){
-    const dx=((target[0]-rot[0]+540)%360)-180,dy=target[1]-rot[1];
-    rot[0]+=dx*.08;rot[1]+=dy*.08;
-    if(Math.abs(dx)<.3&&Math.abs(dy)<.3)target=null;
-   }else{
-    rot[0]+=vel;vel*=.95;
-    if(Math.abs(vel)<.05&&!reduce)rot[0]+=.12;
-    rot[1]+=(-18-rot[1])*.01;
-   }
-   if(!reduce&&++idle>60*9){// tour: next language every ~9 seconds (silent)
-    const i=(LANGS.findIndex(l=>l.k===active)+1)%LANGS.length;select(LANGS[i],false);
-   }
-  }
-  draw();
- }
- requestAnimationFrame(tick);
-}
-// pause drawing when the hero is off-screen (saves battery)
-if('IntersectionObserver' in window)new IntersectionObserver(es=>{running=es[0].isIntersecting}).observe(stage);
-
-// drag to rotate (horizontal drags only on phones, so the page still scrolls)
-cv.addEventListener('pointerdown',e=>{dragging=true;moved=0;last=[e.clientX,e.clientY];target=null;idle=0});
-cv.addEventListener('pointermove',e=>{
- if(!dragging)return;const k=75/proj.scale();
- const dx=e.clientX-last[0],dy=e.clientY-last[1];moved+=Math.abs(dx)+Math.abs(dy);
- rot[0]+=dx*k;if(e.pointerType==='mouse')rot[1]=Math.max(-60,Math.min(60,rot[1]-dy*k));
- vel=dx*k*.5;last=[e.clientX,e.clientY];
-});
-['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{dragging=false}));
-
-resize();requestAnimationFrame(tick);
-fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r=>r.json()).then(w=>{
- countries=topojson.feature(w,w.objects.countries).features;
-}).catch(()=>{});
-setTimeout(()=>select(LANGS[0],false),900);
-})();
 
 </script>
 <script type="module">
@@ -964,7 +544,7 @@ const PLAN={Month1:{name:"شهر",n:1,months:1,books:true,price:"99",dur:"لمد
 const SELL=['Month1','Month3','Month6'];
 const pName=k=>PLAN[k]?PLAN[k].name:k;
 
-const $=id=>document.getElementById(id);
+const GHOST={};const $=id=>document.getElementById(id)||(GHOST[id]||=Object.assign(document.createElement(id==='plans-grid'||id==='cmp'?'div':'div'),{id:'ghost-'+id}));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -1037,7 +617,7 @@ function statusNote(){
  if(isAdmin())return 'أنت مسجّل كمدير، وتستطيع مشاهدة كل الدروس. أضف الفيديوهات من لوحة المدير.';
  if(isActive(profile))return profile.plan==='Premium'?'اشتراكك Premium مفعّل بوصول غير محدود.':`اشتراكك (${pName(profile.plan)}) مفعّل حتى ${fmtDate(expDate(profile))}.`;
  if(profile&&PLAN[profile.plan])return 'انتهى اشتراكك. جدّده من قسم الباقات.';
- return 'لفتح الدروس: حوّل مبلغ باقتك وأرسل الإيصال على واتساب من «حسابي». سيتم تفعيل حسابك خلال 12 ساعة.';
+ return 'هذا الموقع للاستخدام الشخصي. سجّل الدخول بحساب المدير لفتح كل الدروس.';
 }
 const pkey=(k,l,n)=>`${k}_${l}_${n}`;
 const mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
@@ -1542,7 +1122,7 @@ function initAdmin(){
  document.querySelector('.atabs').addEventListener('click',e=>{
   const t=e.target.closest('[data-at]');if(!t)return;
   document.querySelectorAll('.atabs [data-at]').forEach(x=>x.setAttribute('aria-selected',x===t));
-  ['students','videos','books','pay','reports'].forEach(n=>$('a-'+n).hidden=t.dataset.at!==n);
+  ['videos','books'].forEach(n=>$('a-'+n).hidden=t.dataset.at!==n);
   if(t.dataset.at==='reports')loadReports();
   if(t.dataset.at==='pay')fillPay();
   if(t.dataset.at==='videos')loadAdminVideos();
@@ -1814,17 +1394,6 @@ async function reportAction(e){
  if(x){if(x.dataset.confirm!=='1'){x.dataset.confirm='1';x.textContent='تأكيد الحذف؟';setTimeout(()=>{if(x.isConnected){x.dataset.confirm='';x.textContent='حذف'}},4000);return}
   try{await fb.F.deleteDoc(fb.F.doc(fb.db,'reports',x.dataset.rpdel));reports=reports.filter(q=>q.id!==x.dataset.rpdel);drawReports()}catch(err){x.textContent='تعذّر الحذف'}}
 }
-
-/* ---------- legal pages ---------- */
-function showLegal(t){
- ['terms','privacy','refund'].forEach(n=>{$('lg-'+n).hidden=n!==t});
- document.querySelectorAll('.ltabs [data-lg]').forEach(b=>b.setAttribute('aria-selected',b.dataset.lg===t));
- const d=$('legal');if(!d.open)showD(d);d.scrollTop=0;
-}
-document.querySelector('.ltabs').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b)showLegal(b.dataset.lg)});
-function routeHash(){const h=location.hash.slice(1);if(['terms','privacy','refund'].includes(h))showLegal(h)}
-addEventListener('hashchange',routeHash);routeHash();
-$('legal').addEventListener('close',()=>{if(['#terms','#privacy','#refund'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 
 /* ---------- init ---------- */
 drawV();drawB();
